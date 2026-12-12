@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+*.py[cod]
+tests
+pipeline_output
+api_data
+qdrant_data
+.env
+*.pdf

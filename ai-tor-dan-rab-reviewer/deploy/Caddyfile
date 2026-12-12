@@ -1,0 +1,23 @@
+# Pintu masuk tunggal di server produksi: HTTPS otomatis (Let's Encrypt) lalu
+# diteruskan ke container frontend. Nginx di frontend sudah meneruskan /api/v1/
+# dan /health ke backend, jadi Caddy cukup tahu satu alamat.
+#
+# SITE_ADDRESS diisi di .env server, mis. "tor-rab.contoh.go.id". Domain harus
+# sudah mengarah (DNS A record) ke IP server agar sertifikat HTTPS bisa terbit.
+{$SITE_ADDRESS} {
+	encode gzip
+
+	# Dokumen acuan sampai 100 MB (REFERENCE_DOCUMENT_MAX_FILE_SIZE_MB) ditambah sisa multipart.
+	request_body {
+		max_size 110MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	reverse_proxy frontend:80
+}

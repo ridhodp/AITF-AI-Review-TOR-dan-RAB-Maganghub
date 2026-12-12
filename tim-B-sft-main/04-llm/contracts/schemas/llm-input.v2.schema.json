@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aitf.llm-input.v2",
+  "title": "AITF fixed input LLM v2",
+  "description": "Satu berkas untuk satu review. Dipakai sebelum dan sesudah Presidio; checklist ditambahkan saat merakit prompt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "review_id", "tor_sections", "reference_pairs", "metadata"],
+  "properties": {
+    "schema_version": { "const": "aitf.llm-input.v2" },
+    "review_id": { "type": "string", "minLength": 1 },
+    "tor_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["section_id", "canonical_section", "title", "pages", "text"],
+        "properties": {
+          "section_id": { "type": "string", "minLength": 1 },
+          "canonical_section": {
+            "enum": [
+              "dasar_hukum",
+              "latar_belakang",
+              "gambaran_umum",
+              "penerima_manfaat",
+              "metode_pelaksanaan",
+              "tahapan_waktu_pelaksanaan",
+              "kurun_waktu_pencapaian",
+              "manajemen_risiko",
+              "lainnya"
+            ]
+          },
+          "title": { "type": "string" },
+          "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "reference_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pair_id", "reference_group", "decision", "level", "rank", "score", "tor_section_id", "tor_text", "reference"],
+        "properties": {
+          "pair_id": { "type": "string", "minLength": 1 },
+          "reference_group": { "enum": ["RKP", "Renstra", "PKPN", "Direktif", "SBPI", "Kepmen"] },
+          "decision": { "enum": ["terkait", "ragu", "tidak_terkait"] },
+          "level": { "enum": ["kuat", "lemah", "tidak"] },
+          "rank": { "type": ["integer", "null"], "minimum": 1 },
+          "score": { "type": ["number", "null"] },
+          "tor_section_id": { "type": ["string", "null"] },
+          "tor_text": { "type": "string" },
+          "reference": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["chunk_id", "document", "path", "pages", "authority", "text"],
+                "properties": {
+                  "chunk_id": { "type": "string", "minLength": 1 },
+                  "document": { "type": "string", "minLength": 1 },
+                  "path": { "type": "string" },
+                  "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+                  "authority": { "enum": ["final", "draft", "unknown"] },
+                  "text": { "type": "string", "minLength": 1 }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extraction_status", "retrieval_version", "masked", "masking_version"],
+      "properties": {
+        "extraction_status": { "enum": ["ok", "partial", "failed"] },
+        "retrieval_version": { "type": "string", "minLength": 1 },
+        "masked": { "type": "boolean" },
+        "masking_version": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

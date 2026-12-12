@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aitf/tim-b/registry.v1",
+  "title": "Registry checklist (diubah admin, disimpan backend)",
+  "description": "Sumber isi checklist S1 dan kategori S2. Backend memakainya untuk menyusun request; tim retrieval memakai peta_bab dan query_retrieval.",
+  "type": "object",
+  "required": ["versi", "screening_1", "screening_2"],
+  "additionalProperties": false,
+  "properties": {
+    "versi": {"type": "string"},
+    "screening_1": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kode", "nama", "aktif"],
+        "additionalProperties": false,
+        "properties": {
+          "kode": {"type": "string"},
+          "nama": {"type": "string"},
+          "induk": {"type": "string"},
+          "anak": {"type": "array", "items": {"type": "string"}, "description": "Diisi hanya untuk checklist induk"},
+          "gabung_anak": {"enum": ["AND", "OR"]},
+          "pertanyaan": {"type": "string"},
+          "syarat_lolos": {"type": "string"},
+          "peta_bab": {"type": "array", "items": {"type": "string"}, "description": "Pola judul bab (regex, huruf kecil)"},
+          "query_retrieval": {"type": "string"},
+          "acuan": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "object", "required": ["koleksi", "filter"], "additionalProperties": false,
+               "properties": {"koleksi": {"type": "string"}, "filter": {"type": "array", "items": {"type": "string"}},
+                              "top_k": {"type": "integer", "minimum": 1}, "maks_token": {"type": "integer", "minimum": 1}}}
+            ]
+          },
+          "operator_jendela": {"enum": ["OR", "AND"]},
+          "aktif": {"type": "boolean"},
+          "urutan": {"type": "integer"}
+        }
+      }
+    },
+    "screening_2": {
+      "type": "object",
+      "required": ["kode", "kategori", "sisa"],
+      "additionalProperties": false,
+      "properties": {
+        "kode": {"type": "string"},
+        "nama": {"type": "string"},
+        "peta_bab": {"type": "array", "items": {"type": "string"}},
+        "kategori": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["kode", "nama", "ciri"], "additionalProperties": false,
+                     "properties": {"kode": {"type": "string"}, "nama": {"type": "string"}, "ciri": {"type": "string"}, "contoh": {"type": "string"}}}},
+        "sisa": {"type": "object", "required": ["kode", "nama"], "additionalProperties": false,
+                 "properties": {"kode": {"type": "string"}, "nama": {"type": "string"}}},
+        "bukan_ciri": {"type": "string"},
+        "aturan": {"const": "pertama_yang_ada"}
+      }
+    }
+  }
+}

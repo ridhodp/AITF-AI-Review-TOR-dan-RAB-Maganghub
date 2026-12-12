@@ -1,0 +1,23 @@
+{
+  "schema_version":"aitf.llm-output.v1",
+  "review_id":"REV-001",
+  "criterion_id":"II.C.2",
+  "status":"PASS",
+  "analysis":{
+    "requirement":"TOR harus memuat identifikasi risiko dan strategi mitigasi.",
+    "object_findings":["TOR mengidentifikasi risiko kesalahan administrasi dan strategi antisipasinya."],
+    "reference_findings":["Acuan mensyaratkan identifikasi risiko dan strategi mitigasi."],
+    "gaps":[],
+    "decision_basis":"Dua unsur utama ditemukan pada evidence objek."
+  },
+  "reason":"TOR memuat identifikasi risiko dan strategi antisipasi yang memenuhi unsur rubrik.",
+  "recommendation":"",
+  "citations":[
+    {"evidence_id":"TOR1","quote":"R1 Kesalahan administrasi"},
+    {"evidence_id":"REF1","quote":"identifikasi risiko dan strategi mitigasi"}
+  ],
+  "rab_item_ids":[],
+  "confidence":0.82,
+  "candidate_only":true,
+  "human_review_required":true
+}

@@ -1,0 +1,118 @@
+{
+ "registry_versi": "2026-11-21",
+ "induk": [
+  {
+   "kode": "II.B.1",
+   "nama": "Rincian Output dalam aspek 5W+1H",
+   "gabung_anak": "AND",
+   "anak": [
+    "II.B.1-WHAT",
+    "II.B.1-WHY",
+    "II.B.1-WHO",
+    "II.B.1-WHEN",
+    "II.B.1-WHERE",
+    "II.B.1-HOW"
+   ]
+  }
+ ],
+ "screening_1": [
+  {
+   "kode": "II.A.1",
+   "nama": "Keterkaitan dengan PKPN/PN/Renstra/Direktif",
+   "pertanyaan": "Apakah RO memiliki keterkaitan dengan PKPN, prioritas nasional, Renstra, serta arahan atau direktif Presiden dan arahan atau keputusan Menteri?",
+   "syarat_lolos": "Gambaran Umum menyebut minimal satu keterkaitan spesifik: nama klaster PKPN, nomor atau nama PN, sasaran atau indikator Renstra, atau Inpres/Perpres/Keputusan Menteri tertentu. Kalimat umum seperti mendukung pembangunan nasional belum cukup. RPJMN dan RKP bukan syarat.",
+   "operator_jendela": "OR",
+   "sumber": "contoh_request.json"
+  },
+  {
+   "kode": "II.B.1-WHAT",
+   "nama": "WHAT",
+   "pertanyaan": "Apakah TOR menjelaskan apa RO yang dihasilkan?",
+   "syarat_lolos": "Menyebut keluaran atau kegiatan yang spesifik untuk RO ini. Nama Program atau Kegiatan saja belum cukup.",
+   "operator_jendela": "OR",
+   "induk": "II.B.1",
+   "sumber": "DRAF, belum disetujui"
+  },
+  {
+   "kode": "II.B.1-WHY",
+   "nama": "WHY",
+   "pertanyaan": "Apakah TOR menjelaskan mengapa RO dilaksanakan?",
+   "syarat_lolos": "Menyebut masalah, kebutuhan, atau tujuan spesifik RO. Tujuan umum pembangunan nasional belum cukup.",
+   "operator_jendela": "OR",
+   "induk": "II.B.1",
+   "sumber": "DRAF, belum disetujui"
+  },
+  {
+   "kode": "II.B.1-WHO",
+   "nama": "WHO",
+   "pertanyaan": "Apakah TOR menjelaskan siapa penerima manfaat RO?",
+   "syarat_lolos": "Menyebut penerima manfaat atau pihak pelaksana yang spesifik. Kata masyarakat atau pihak terkait saja belum cukup.",
+   "operator_jendela": "OR",
+   "induk": "II.B.1",
+   "sumber": "DRAF, belum disetujui"
+  },
+  {
+   "kode": "II.B.1-WHEN",
+   "nama": "WHEN: waktu pelaksanaan RO",
+   "pertanyaan": "Apakah TOR menjelaskan kapan RO dilaksanakan?",
+   "syarat_lolos": "Ada bulan, triwulan, tanggal, atau jadwal per tahap di Strategi Pencapaian, Kurun Waktu, atau tabel jadwal. Hanya tahun anggaran, sepanjang tahun, atau sesuai kebutuhan belum cukup.",
+   "operator_jendela": "OR",
+   "induk": "II.B.1",
+   "sumber": "contoh_request.json"
+  },
+  {
+   "kode": "II.B.1-WHERE",
+   "nama": "WHERE",
+   "pertanyaan": "Apakah TOR menjelaskan di mana RO dilaksanakan?",
+   "syarat_lolos": "Menyebut lokasi atau tempat pelaksanaan yang spesifik, atau cakupan wilayah yang jelas.",
+   "operator_jendela": "OR",
+   "induk": "II.B.1",
+   "sumber": "DRAF, belum disetujui"
+  },
+  {
+   "kode": "II.B.1-HOW",
+   "nama": "HOW",
+   "pertanyaan": "Apakah TOR menjelaskan bagaimana RO dilaksanakan?",
+   "syarat_lolos": "Menyebut metode atau tahapan pelaksanaan yang konkret.",
+   "operator_jendela": "OR",
+   "induk": "II.B.1",
+   "sumber": "DRAF, belum disetujui"
+  },
+  {
+   "kode": "II.B.2",
+   "nama": "Manajemen risiko program",
+   "pertanyaan": "Apakah TOR menjelaskan risiko yang dapat memengaruhi pencapaian output beserta strategi mitigasinya?",
+   "syarat_lolos": "Bab Manajemen Risiko (atau bagian lain) menyebut risiko spesifik beserta strategi mitigasinya.",
+   "operator_jendela": "OR",
+   "sumber": "contoh_request.json"
+  }
+ ],
+ "screening_2": {
+  "kode": "S2",
+  "kategori": [
+   {
+    "kode": "K1",
+    "nama": "RO Wajib",
+    "ciri": "Operational Maintenance atau pemeliharaan rutin sarana yang sudah ada, belanja pegawai atau operasional dasar kantor, layanan inti PNBP, layanan publik esensial yang wajib terus berjalan, atau penugasan langsung lewat Inpres, Perpres, atau arahan Presiden.",
+    "contoh": "pemeliharaan rutin server pusat data yang sudah beroperasi"
+   },
+   {
+    "kode": "K2",
+    "nama": "RO Prioritas Strategis",
+    "ciri": "Ditetapkan sebagai prioritas Menteri (Keputusan Menteri), kontrak tahun jamak, pengembangan layanan publik esensial atau pendukung PNBP, atau amanat Perpres/Inpres khusus untuk RO ini.",
+    "contoh": "ditetapkan sebagai program prioritas melalui Keputusan Menteri"
+   },
+   {
+    "kode": "K3",
+    "nama": "RO Strategis/Diskresioner",
+    "ciri": "Terkait sasaran atau indikator Renstra Komdigi, layanan dukungan manajemen internal (keuangan, kepegawaian, umum, perencanaan) dan bukan sekadar nama Program, atau mendukung prioritas Presiden secara tidak langsung.",
+    "contoh": "mendukung indikator Renstra: persentase talenta digital"
+   }
+  ],
+  "sisa": {
+   "kode": "K4",
+   "nama": "RO Non-Strategis"
+  },
+  "bukan_ciri": "daftar peraturan umum di Dasar Hukum, sumber dana APBN atau DIPA, manfaat umum, kalimat umum seperti mendukung pembangunan nasional"
+ }
+}

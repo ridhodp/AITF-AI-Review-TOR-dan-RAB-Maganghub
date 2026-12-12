@@ -1,0 +1,53 @@
+.master-ro-context {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: 0.75rem;
+  background: var(--latar);
+}
+
+.master-ro-context p {
+  margin: 0;
+}
+
+.master-ro-form legend {
+  margin-bottom: 0.55rem;
+}
+
+.tingkat-hierarki {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.tingkat-hierarki + .tingkat-hierarki {
+  border-top: 1px dashed var(--garis);
+}
+
+.tingkat-hierarki > .button-polos {
+  justify-self: start;
+}
+
+.ubah-struktur {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: 0.75rem;
+  background: var(--latar);
+}
+
+.ubah-struktur .aksi {
+  justify-content: flex-end;
+}
+
+.master-ro-footer {
+  justify-content: flex-end;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--garis);
+}
+
+.kode-terpakai .button-polos {
+  color: inherit;
+}

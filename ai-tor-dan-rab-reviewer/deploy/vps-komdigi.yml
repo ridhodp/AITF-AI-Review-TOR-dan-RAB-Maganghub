@@ -1,0 +1,38 @@
+# VPS bersama Komdigi (dipakai beberapa tim, satu Docker). Lapisan ketiga di atas
+# docker-compose.yml + docker-compose.prod.yml; aktifkan lewat .env server:
+#
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.prod.yml:deploy/vps-komdigi.yml
+#
+# - Port 80 dipegang nginx milik server dan belum ada domain, jadi Caddy tidak
+#   dinyalakan; frontend dibuka langsung di APP_PORT (bawaan 8081), tanpa HTTPS.
+# - Nama project, volume, dan jaringan berawalan timb- agar tidak tertukar dengan
+#   aplikasi tim lain di Docker yang sama.
+name: timb-tor-rab
+
+services:
+  caddy:
+    profiles: ["https"]   # mati sampai ada domain dan port 80/443 untuk kita
+
+  frontend:
+    ports: !override
+      - "${APP_PORT:-8081}:80"
+
+volumes:
+  postgres_data:
+    name: timb-tor-rab_postgres_data
+  qdrant_data:
+    name: timb-tor-rab_qdrant_data
+  redis_data:
+    name: timb-tor-rab_redis_data
+  file_storage:
+    name: timb-tor-rab_file_storage
+  hf_cache:
+    name: timb-tor-rab_hf_cache
+  caddy_data:
+    name: timb-tor-rab_caddy_data
+  caddy_config:
+    name: timb-tor-rab_caddy_config
+
+networks:
+  app_net:
+    name: timb-tor-rab_net

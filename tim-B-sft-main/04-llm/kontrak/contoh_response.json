@@ -1,0 +1,34 @@
+{
+  "tor": "059.XX.0000.ABC.001",
+  "versi": {"kontrak": "v1", "prompt": "v8.4", "registry": "2026-11-21", "model": "qwen3-4b-sft-v1"},
+  "screening_1": [
+    {"kode": "II.A.1", "nama": "Keterkaitan dengan PKPN/PN/Renstra/Direktif", "lolos": true,
+     "alasan": "Gambaran Umum menautkan RO ke indikator Renstra jumlah talenta digital tersertifikasi (Renstra Komdigi 2025-2029, Matriks Kinerja, hlm. 17).",
+     "saran": "",
+     "bukti": [
+       {"sumber": "TOR", "bagian": "2. Gambaran Umum", "isi": "Pelatihan mendukung indikator Renstra jumlah talenta digital tersertifikasi."},
+       {"sumber": "acuan", "bagian": "Renstra Komdigi 2025-2029, Matriks Kinerja, hlm. 17", "isi": "Indikator jumlah talenta digital tersertifikasi."}],
+     "tanda": [], "sub": []},
+    {"kode": "II.B.1", "nama": "Rincian Output dalam aspek 5W+1H", "lolos": false,
+     "alasan": "Unsur belum terpenuhi: WHAT, WHY, WHO, WHERE, HOW (tidak dinilai dalam contoh ini).",
+     "saran": "Lengkapi unsur yang belum terpenuhi.",
+     "bukti": [], "tanda": [],
+     "sub": [
+       {"kode": "II.B.1-WHEN", "nama": "WHEN: waktu pelaksanaan RO", "lolos": true,
+        "alasan": "Tabel Timeline menyebut bulan setiap tahap: rekrutmen Februari, pelatihan Maret sampai Juni.", "saran": "",
+        "bukti": [{"sumber": "TOR", "bagian": "G. Timeline", "isi": "Rekrutmen Februari; pelatihan Maret sampai Juni."}],
+        "tanda": [], "sub": []}]},
+    {"kode": "II.B.2", "nama": "Manajemen risiko program", "lolos": false,
+     "alasan": "Tidak ada bagian TOR yang memuat risiko dan mitigasinya.",
+     "saran": "Tambahkan bab Manajemen Risiko berisi risiko spesifik dan strategi mitigasi masing-masing.",
+     "bukti": [], "tanda": [], "sub": []}
+  ],
+  "screening_2": {
+    "kode": "S2", "kategori": "K3", "nama": "RO Strategis/Diskresioner",
+    "alasan": "RO ditautkan ke indikator Renstra; tidak ada ciri wajib atau prioritas Menteri.",
+    "bukti": [{"sumber": "TOR", "bagian": "2. Gambaran Umum", "isi": "Pelatihan mendukung indikator Renstra jumlah talenta digital tersertifikasi."}],
+    "tanda": [],
+    "sub": [{"kode": "K1", "ada": false}, {"kode": "K2", "ada": false}, {"kode": "K3", "ada": true}]
+  },
+  "error": []
+}

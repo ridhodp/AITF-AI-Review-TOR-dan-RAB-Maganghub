@@ -1,0 +1,81 @@
+ISI FOLDER
+  sintetis/*.jsonl                 TOR sintetis lama tim (grok, chatgpt, haiku5.5, gemini)
+  sft/bahan.jsonl                  TOR asli hasil ekstraktor
+  REKAP_EVALUASI.xlsx              rekap checklist rule-based
+  sysprompts_kelompok.json         system prompt per kelompok (dipakai plan)
+  audit_review.csv, audit_review_kelompok.csv, audit_kelompok.jsonl   hasil & keputusan audit lama
+  alasan_kelompok.jsonl            alasan lama (dipakai ulang otomatis bila teks barisnya sama)
+  kelompok_out/test*.jsonl         TEST LAMA yang dibekukan (jangan dihapus/diubah)
+  kelompok_out_dedup/              dataset kemarin yang sudah dedup -> dipakai untuk evaluasi ulang 5 model
+                                   di test bersih (tanpa training ulang)
+  build_sft_kelompok.py            DIPERBARUI: --versi_unik, --bekukan_test
+  gen_tor_baru.py                  BARU: topik unik, TOR baru, cek file sintetis
+  dedup_kelompok.py                BARU: buang baris kembar, --test_dari
+  build_sft_perunsur.py, defect_tor.py, gen_alasan_kelompok.py, audit_benar.py   skrip lama (tidak berubah)
+  SFT_TOR_Kelompok_Qwen3_4B.ipynb  DIPERBARUI: evaluasi per dokumen membaca field "docs" dari data dedup
+  Tidak disertakan karena tidak dipakai lagi: kelompok_out train/val lama, kelompok_out_lama/, CARA_PAKAI.txt lama,
+  sysprompts.json & gen_alasan_perunsur.py (format per unsur).
+
+Semua perintah dijalankan dari folder ini. Sudah diuji: plan -> assemble -> dedup -> cek berjalan dengan file di folder ini
+(langkah yang memanggil OpenRouter belum diuji ke API sungguhan; mulai dengan --limit kecil).
+
+TAMBAH DATA KE ~15K BARIS UNIK (TOR BARU, BUKAN VERSI TAMBAHAN)
+===============================================================
+Aturan baru:
+  - Satu TOR = tepat 1 versi LOLOS + 1 versi REVISI (opsi --versi_unik di build_sft_kelompok.py).
+    Versi REVISI merusak satu sub-bagian di setiap kelompok, jadi tiap kelompok menghasilkan
+    1 baris benar + 1 baris salah yang unik (~11-12 baris unik per TOR sintetis).
+  - Test DIBEKUKAN: dipakai persis test lama (kelompok_out/test*.jsonl, setelah dedup 483 baris), supaya hasil
+    5 model kemarin tetap bisa dibandingkan. --bekukan_test menjaga TOR test lama tidak masuk train/val
+    walaupun pool bertambah, dan tidak membuat baris/alasan test baru.
+
+YANG DIPAKAI LAGI (jangan dihapus):
+  sintetis/*.jsonl, sft/bahan.jsonl          sumber TOR (jawaban asli sintetis dipakai untuk baris benar)
+  audit_review*.csv, audit_kelompok.jsonl    keputusan audit; hanya bagian baru yang diaudit
+  alasan_kelompok.jsonl                      alasan yang teksnya sama dipakai ulang otomatis (~1.300 dari ~5.100)
+  kelompok_out/                              sumber test beku; train/val lamanya simpan sebagai arsip
+  - Tambahan data = TOR sintetis BARU dengan topik baru (gen_tor_baru.py).
+
+Hitungan:
+  TOR yang sudah ada + --versi_unik  -> 8.458 baris unik (train 6.670, val 1.290, test 498), 50:50
+  15.000 - 8.458 = ~6.550 baris      -> ~560 TOR baru yang lolos; generate ~700 topik (sebagian dibuang di cek)
+
+Taruh file baru di folder yang sama dengan skrip lama (build_sft_kelompok.py di sini SUDAH diperbarui, timpa yang lama).
+PowerShell: {"prompt": [{"role": "system", "content": "Anda penilai TOR/KAK (Kerangka Acuan Kerja) Kementerian Komunikasi dan Digital berdasarkan checklist reviu PMK 41/2026. Nilai bagian Latar Belakang pada TOR berikut.\nIstilah: RO = Rincian Output, yaitu barang/jasa yang dihasilkan kegiatan (lihat identitas); volume = jumlah dan satuan RO.\nKriteria:\n- I.M.2 Dasar Hukum: ada dasar hukum tugas fungsi unit dan/atau ketentuan yang terkait langsung dengan RO. LOGIS bila menyebut minimal satu peraturan (UU, PP, Perpres, Permen, Kepmen, dsb.) yang relevan. TIDAK LOGIS bila tidak ada peraturan, atau semuanya milik kegiatan lain.\n- I.M.3 Gambaran Umum: ada gambaran RO dan volumenya. LOGIS bila menjelaskan apa yang dihasilkan RO dan menyebut volumenya (angka + satuan), atau volumenya sama dengan identitas. TIDAK LOGIS bila hanya latar umum, membahas kegiatan lain, atau tanpa volume.\n- I.M.1 Latar Belakang: LOGIS hanya bila I.M.2 dan I.M.3 keduanya LOGIS.\nKetentuan:\n- Nilai isi terhadap kriteria saja, bukan gaya bahasa, ejaan, atau panjang. [MASKED ...] dihitung sebagai isi. Tabel sama sahnya dengan paragraf.\n- Tabel rusak sehingga kriteria tak bisa dinilai: logis false, alasan \"Tabel tidak terbaca.\", saran \"Perbaiki struktur tabel.\"\n- Bila RO \"(tidak ditemukan)\", nilai keterkaitan dari nama kegiatan dan sebut hal ini di alasan.\n- Alasan 1-3 kalimat dengan kutipan bukti 5-10 kata persis dari isi bagian dalam petik tunggal '...'. Saran: satu kalimat perbaikan bila tidak logis, \"\" bila logis. Bahasa Indonesia baku.\nJawab HANYA satu objek JSON berkunci kode butir sesuai urutan \"Butir dinilai\": {\"<kode>\": {\"logis\": true/false, \"alasan\": \"...\", \"saran\": \"...\"}}."}, {"role": "user", "content": "Kegiatan: Penyusunan Standar Teknis Perangkat Telekomunikasi dan Ekosistem Internet of Things (IoT)\nRincian Output: Rancangan Standar Teknis Perangkat Pos dan Informatika\nVolume Rincian Output: 10 Dokumen\n\nButir dinilai: I.M.2 Dasar Hukum, I.M.3 Gambaran Umum, I.M.1 Latar Belakang\n\nBagian: Latar Belakang\n## 1. Dasar Hukum\n�����~~~ ??? ///ж§ΩЖ¿¡※‡ ¤§¶†‡•‰ж§ΩЖ¿¡※‡~~~ ??? ///@#$%^&*()_+ж§ΩЖ¿¡※‡@#$%^&*()_+ ж§ΩЖ¿¡※‡~~~ ??? ///Ω≈ç√∫˜µ≤≥Ω≈ç√∫˜µ≤≥\n\n## 2. Gambaran Umum\nPerkembangan teknologi komunikasi nirkabel generasi terbaru dan perangkat Internet of Things (IoT) menuntut pembaruan persyaratan teknis perangkat agar tidak menimbulkan interferensi frekuensi serta menjamin keamanan pengguna. Direktorat Standardisasi Perangkat Pos dan Informatika merumuskan spesifikasi teknis yang selaras dengan standar internasional (ITU dan ETSI).\n\nMelalui kajian rekayasa teknis, uji petik laboratorium, dan konsultasi publik bersama industri, kegiatan ini menghasilkan Rancangan Standar Teknis Perangkat Pos dan Informatika sebanyak 10 Dokumen dengan rincian kelompok perangkat sebagai berikut:\n\n| Kelompok Perangkat | Fokus Parameter Teknis | Target Keluaran |\n| --- | --- | --- |\n| Perangkat Komunikasi Nirkabel Pitalebar | Batas daya pancar, efisiensi spektrum, dan keamanan elektromagnetik | 4 Dokumen |\n| Perangkat Sensor dan Gerbang IoT | Protokol komunikasi daya rendah dan ketahanan interferensi | 4 Dokumen |\n| Perangkat Komunikasi Satelit Bergerak | Kesesuaian pita frekuensi dan kompatibilitas elektromagnetik | 2 Dokumen |\n| **Total Keluaran** | | **10 Dokumen** |"}], "completion": [{"role": "assistant", "content": "{\"I.M.2\": {\"logis\": false, \"alasan\": \"Bagian Dasar Hukum hanya berisi deretan karakter acak yang tidak bermakna, sehingga tidak ada peraturan yang disebutkan. Kalimat 'Ω≈ç√∫˜µ≤≥Ω≈ç√∫˜µ≤≥' tidak merujuk pada UU, PP, Perpres, Permen, atau Kepmen apa pun.\", \"saran\": \"Cantumkan peraturan perundang-undangan yang menjadi dasar tugas Direktorat Standardisasi Perangkat Pos dan Informatika dalam menyusun Rancangan Standar Teknis Perangkat Pos dan Informatika.\"}, \"I.M.3\": {\"logis\": true, \"alasan\": \"Gambaran Umum menjelaskan bahwa kegiatan menghasilkan Rancangan Standar Teknis Perangkat Pos dan Informatika dengan volume yang jelas, yaitu 'sebanyak 10 Dokumen'. Tabel rincian kelompok perangkat juga menyebut target keluaran per kelompok.\", \"saran\": \"\"}, \"I.M.1\": {\"logis\": false, \"alasan\": \"Sub-bagian Dasar Hukum tidak logis karena berisi karakter acak, sedangkan Gambaran Umum sudah logis. Karena I.M.2 tidak terpenuhi, Latar Belakang secara keseluruhan belum memenuhi kriteria.\", \"saran\": \"Perbaiki sub-bagian Dasar Hukum dengan mencantumkan peraturan yang relevan bagi penyusunan standar teknis perangkat telekomunikasi dan ekosistem IoT.\"}}"}]}
+{"prompt": [{"role": "system", "content": "Anda penilai TOR/KAK (Kerangka Acuan Kerja) Kementerian Komunikasi dan Digital berdasarkan checklist reviu PMK 41/2026. Nilai bagian Latar Belakang pada TOR berikut.\nIstilah: RO = Rincian Output, yaitu barang/jasa yang dihasilkan kegiatan (lihat identitas); volume = jumlah dan satuan RO.\nKriteria:\n- I.M.2 Dasar Hukum: ada dasar hukum tugas fungsi unit dan/atau ketentuan yang terkait langsung dengan RO. LOGIS bila menyebut minimal satu peraturan (UU, PP, Perpres, Permen, Kepmen, dsb.) yang relevan. TIDAK LOGIS bila tidak ada peraturan, atau semuanya milik kegiatan lain.\n- I.M.3 Gambaran Umum: ada gambaran RO dan volumenya. LOGIS bila menjelaskan apa yang dihasilkan RO dan menyebut volumenya (angka + satuan), atau volumenya sama dengan identitas. TIDAK LOGIS bila hanya latar umum, membahas kegiatan lain, atau tanpa volume.\n- I.M.1 Latar Belakang: LOGIS hanya bila I.M.2 dan I.M.3 keduanya LOGIS.\nKetentuan:\n- Nilai isi terhadap kriteria saja, bukan gaya bahasa, ejaan, atau panjang. [MASKED ...] dihitung sebagai isi. Tabel sama sahnya dengan paragraf.\n- Tabel rusak sehingga kriteria tak bisa dinilai: logis false, alasan \"Tabel tidak terbaca.\", saran \"Perbaiki struktur tabel.\"\n- Bila RO \"(tidak ditemukan)\", nilai keterkaitan dari nama kegiatan dan sebut hal ini di alasan.\n- Alasan 1-3 kalimat dengan kutipan bukti 5-10 kata persis dari isi bagian dalam petik tunggal '...'. Saran: satu kalimat perbaikan bila tidak logis, \"\" bila logis. Bahasa Indonesia baku.\nJawab HANYA satu objek JSON berkunci kode butir sesuai urutan \"Butir dinilai\": {\"<kode>\": {\"logis\": true/false, \"alasan\": \"...\", \"saran\": \"...\"}}."}, {"role": "user", "content": "Kegiatan: Penyusunan Standar Teknis Perangkat Telekomunikasi dan Ekosistem Internet of Things (IoT)\nRincian Output: Rancangan Standar Teknis Perangkat Pos dan Informatika\nVolume Rincian Output: 10 Dokumen\n\nButir dinilai: I.M.2 Dasar Hukum, I.M.3 Gambaran Umum, I.M.1 Latar Belakang\n\nBagian: Latar Belakang\n## 1. Dasar Hukum\n�����~~~ ??? ///ж§ΩЖ¿¡※‡ ¤§¶†‡•‰ж§ΩЖ¿¡※‡~~~ ??? ///@#$%^&*()_+ж§ΩЖ¿¡※‡@#$%^&*()_+ ж§ΩЖ¿¡※‡~~~ ??? ///Ω≈ç√∫˜µ≤≥Ω≈ç√∫˜µ≤≥\n\n## 2. Gambaran Umum\nPerkembangan teknologi komunikasi nirkabel generasi terbaru dan perangkat Internet of Things (IoT) menuntut pembaruan persyaratan teknis perangkat agar tidak menimbulkan interferensi frekuensi serta menjamin keamanan pengguna. Direktorat Standardisasi Perangkat Pos dan Informatika merumuskan spesifikasi teknis yang selaras dengan standar internasional (ITU dan ETSI).\n\nMelalui kajian rekayasa teknis, uji petik laboratorium, dan konsultasi publik bersama industri, kegiatan ini menghasilkan Rancangan Standar Teknis Perangkat Pos dan Informatika sebanyak 10 Dokumen dengan rincian kelompok perangkat sebagai berikut:\n\n| Kelompok Perangkat | Fokus Parameter Teknis | Target Keluaran |\n| --- | --- | --- |\n| Perangkat Komunikasi Nirkabel Pitalebar | Batas daya pancar, efisiensi spektrum, dan keamanan elektromagnetik | 4 Dokumen |\n| Perangkat Sensor dan Gerbang IoT | Protokol komunikasi daya rendah dan ketahanan interferensi | 4 Dokumen |\n| Perangkat Komunikasi Satelit Bergerak | Kesesuaian pita frekuensi dan kompatibilitas elektromagnetik | 2 Dokumen |\n| **Total Keluaran** | | **10 Dokumen** |"}], "completion": [{"role": "assistant", "content": "{\"I.M.2\": {\"logis\": false, \"alasan\": \"Bagian Dasar Hukum hanya berisi deretan karakter acak yang tidak bermakna, sehingga tidak ada peraturan yang disebutkan. Kalimat 'Ω≈ç√∫˜µ≤≥Ω≈ç√∫˜µ≤≥' tidak merujuk pada UU, PP, Perpres, Permen, atau Kepmen apa pun.\", \"saran\": \"Cantumkan peraturan perundang-undangan yang menjadi dasar tugas Direktorat Standardisasi Perangkat Pos dan Informatika dalam menyusun Rancangan Standar Teknis Perangkat Pos dan Informatika.\"}, \"I.M.3\": {\"logis\": true, \"alasan\": \"Gambaran Umum menjelaskan bahwa kegiatan menghasilkan Rancangan Standar Teknis Perangkat Pos dan Informatika dengan volume yang jelas, yaitu 'sebanyak 10 Dokumen'. Tabel rincian kelompok perangkat juga menyebut target keluaran per kelompok.\", \"saran\": \"\"}, \"I.M.1\": {\"logis\": false, \"alasan\": \"Sub-bagian Dasar Hukum tidak logis karena berisi karakter acak, sedangkan Gambaran Umum sudah logis. Karena I.M.2 tidak terpenuhi, Latar Belakang secara keseluruhan belum memenuhi kriteria.\", \"saran\": \"Perbaiki sub-bagian Dasar Hukum dengan mencantumkan peraturan yang relevan bagi penyusunan standar teknis perangkat telekomunikasi dan ekosistem IoT.\"}}"}]}
+sk-or-..."
+
+1) TOPIK UNIK (uji 3 request dulu, cek isi tor_baru/topik.jsonl)
+   python gen_tor_baru.py topik --lama sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl --state tor_baru --n 700 --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite --limit_calls 3
+   python gen_tor_baru.py topik --lama sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl --state tor_baru --n 700 --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite
+   - sel topik = 9 unit Komdigi x 14 jenis RO (+25% K/L lain); topik ditolak bila namanya mirip topik lama/baru
+   - kalau belum 700, jalankan lagi perintah yang sama
+
+2) TOR LENGKAP PER TOPIK (uji 10 dulu, baca hasilnya di tor_baru/sintetis_baru/*.jsonl)
+   python gen_tor_baru.py tor --lama sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl --state tor_baru --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite --limit 10
+   python gen_tor_baru.py tor --lama sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl --state tor_baru --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite
+   - gaya tiap TOR diacak: metode (swakelola/kontraktual/kombinasi), format tahapan & risiko (tabel/daftar/paragraf),
+     format biaya, gaya judul sub-bagian, panjang, tahun 2025-2027
+   - tiap bagian dicek dengan cek kriteria builder; gagal -> diminta perbaiki (maks 2x)
+   - bagian yang >=50% sama (5-gram) dengan TOR lama/baru lain -> TOR dibuang
+   - model dibagi bergiliran per TOR; makin beragam keluarga model makin bagus
+   - keluaran: tor_baru/sintetis_baru/<model>_baru.jsonl (tanpa completion; alasan dibuat di langkah 5)
+
+   File sintetis yang dibuat tim dengan cara lain (manual/ChatGPT web) cek dulu:
+   python gen_tor_baru.py cek --lama sintetis/*.jsonl tor_baru/sintetis_baru/*.jsonl --baru file_tim.jsonl --out file_tim_bersih.jsonl
+
+3) AUDIT BUTA hanya untuk bagian baru (sama seperti sebelumnya)
+   python build_sft_kelompok.py plan --sintetis sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl tor_baru/sintetis_baru/claude_haiku_5.5_baru.jsonl tor_baru/sintetis_baru/gemini_3.5_flash_lite_baru.jsonl --bahan sft/bahan.jsonl --rekap REKAP_EVALUASI.xlsx --audit audit_review.csv audit_review_kelompok.csv --sysprompts sysprompts_kelompok.json --test_asli 0.35 --versi_unik --bekukan_test kelompok_out --out kelompok_out_15k
+   python audit_benar.py --sections kelompok_out_15k/sections.jsonl --out audit_kelompok.jsonl --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite
+   (audit_kelompok.jsonl yang lama dipakai lagi, jadi hanya bagian baru yang dikirim) -> isi kolom keputusan di audit_review_kelompok.csv
+
+4) PLAN ULANG dengan hasil audit: perintah plan yang sama seperti langkah 3.
+   Cek kelompok_out_15k/plan_report.txt: total baris & jumlah request alasan.
+
+5) ALASAN + SARAN, lalu SUSUN, lalu DEDUP
+   python gen_alasan_kelompok.py --requests kelompok_out_15k/alasan_requests.jsonl --out alasan_kelompok.jsonl
+   python build_sft_kelompok.py assemble --out kelompok_out_15k --alasan alasan_kelompok.jsonl --allow_missing
+   python dedup_kelompok.py --inp kelompok_out_15k --out kelompok_out_15k_dedup --test_dari kelompok_out --drop_test_tor "059.WA.4513.EBA.969 TOR 2026 - Layanan Bantuan Hukum"
+   -> upload isi kelompok_out_15k_dedup ke Drive. Notebook SFT_TOR_Kelompok_Qwen3_4B.ipynb di paket ini sudah membaca field "docs".
+
+Catatan: --n_docs tidak dipakai untuk train/val bila --versi_unik aktif; jumlah data ditentukan jumlah TOR.

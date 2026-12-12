@@ -1,0 +1,87 @@
+  lewat: negatif tanpa tahapan (tahapan ada di teks lain): 47
+  lewat: negatif tanpa waktu (waktu masih ada di teks lain): 160
+  lewat: terlalu panjang: 1
+  test Kurun Wa baris: 286
+  test Kurun Wa sumber tabel jadwal (baris-per-bulan): 19
+  test Kurun Wa sumber tabel jadwal (kolom-waktu): 10
+  test Strategi baris: 239
+  test Strategi sumber tabel jadwal (baris-per-bulan): 1
+  test Strategi sumber tabel jadwal (kolom-bulan): 14
+  test Strategi sumber tabel jadwal (kolom-waktu): 52
+  test TAMBAH GANTT_FORMAT: 77
+  test TAMBAH GANTT_FORMAT (col_bln3_list): 16
+  test TAMBAH GANTT_FORMAT (col_bln_range): 4
+  test TAMBAH GANTT_FORMAT (col_bln_sd): 4
+  test TAMBAH GANTT_FORMAT (col_num_list): 18
+  test TAMBAH GANTT_FORMAT (col_num_range): 6
+  test TAMBAH GANTT_FORMAT (col_num_sd): 3
+  test TAMBAH GANTT_FORMAT (grid_2row): 11
+  test TAMBAH GANTT_FORMAT (grid_bln): 2
+  test TAMBAH GANTT_FORMAT (grid_num): 4
+  test TAMBAH GANTT_FORMAT (grid_tw): 3
+  test TAMBAH GANTT_FORMAT (rows_bln): 6
+  test TAMBAH GANTT_TANPA_WAKTU: 13
+  test TAMBAH GANTT_TANPA_WAKTU (col_bln3_list): 1
+  test TAMBAH GANTT_TANPA_WAKTU (col_num_list): 2
+  test TAMBAH GANTT_TANPA_WAKTU (col_num_range): 1
+  test TAMBAH GANTT_TANPA_WAKTU (grid_2row): 4
+  test TAMBAH GANTT_TANPA_WAKTU (grid_bln): 2
+  test TAMBAH GANTT_TANPA_WAKTU (grid_tw): 3
+  train Kurun Wa baris: 2264
+  train Kurun Wa sumber tabel jadwal (baris-per-bulan): 94
+  train Kurun Wa sumber tabel jadwal (kolom-waktu): 12
+  train Strategi baris: 2092
+  train Strategi sumber tabel jadwal (baris-per-bulan): 1
+  train Strategi sumber tabel jadwal (kolom-bulan): 143
+  train Strategi sumber tabel jadwal (kolom-waktu): 368
+  train TAMBAH GANTT_FORMAT: 496
+  train TAMBAH GANTT_FORMAT (col_bln3_list): 61
+  train TAMBAH GANTT_FORMAT (col_bln_range): 37
+  train TAMBAH GANTT_FORMAT (col_bln_sd): 31
+  train TAMBAH GANTT_FORMAT (col_num_list): 84
+  train TAMBAH GANTT_FORMAT (col_num_range): 59
+  train TAMBAH GANTT_FORMAT (col_num_sd): 40
+  train TAMBAH GANTT_FORMAT (grid_2row): 51
+  train TAMBAH GANTT_FORMAT (grid_bln): 28
+  train TAMBAH GANTT_FORMAT (grid_num): 41
+  train TAMBAH GANTT_FORMAT (grid_tw): 37
+  train TAMBAH GANTT_FORMAT (rows_bln): 27
+  train TAMBAH GANTT_TANPA_TAHAPAN: 18
+  train TAMBAH GANTT_TANPA_TAHAPAN (col_bln3_list): 7
+  train TAMBAH GANTT_TANPA_TAHAPAN (col_num_list): 6
+  train TAMBAH GANTT_TANPA_TAHAPAN (col_num_range): 5
+  train TAMBAH GANTT_TANPA_WAKTU: 100
+  train TAMBAH GANTT_TANPA_WAKTU (col_bln3_list): 11
+  train TAMBAH GANTT_TANPA_WAKTU (col_num_list): 17
+  train TAMBAH GANTT_TANPA_WAKTU (col_num_range): 25
+  train TAMBAH GANTT_TANPA_WAKTU (grid_2row): 14
+  train TAMBAH GANTT_TANPA_WAKTU (grid_bln): 8
+  train TAMBAH GANTT_TANPA_WAKTU (grid_num): 15
+  train TAMBAH GANTT_TANPA_WAKTU (grid_tw): 10
+  val Kurun Wa baris: 283
+  val Kurun Wa sumber tabel jadwal (baris-per-bulan): 7
+  val Strategi baris: 263
+  val Strategi sumber tabel jadwal (baris-per-bulan): 1
+  val Strategi sumber tabel jadwal (kolom-bulan): 22
+  val Strategi sumber tabel jadwal (kolom-waktu): 44
+  val TAMBAH GANTT_FORMAT: 61
+  val TAMBAH GANTT_FORMAT (col_bln3_list): 8
+  val TAMBAH GANTT_FORMAT (col_bln_range): 3
+  val TAMBAH GANTT_FORMAT (col_bln_sd): 4
+  val TAMBAH GANTT_FORMAT (col_num_list): 12
+  val TAMBAH GANTT_FORMAT (col_num_range): 8
+  val TAMBAH GANTT_FORMAT (col_num_sd): 3
+  val TAMBAH GANTT_FORMAT (grid_2row): 8
+  val TAMBAH GANTT_FORMAT (grid_bln): 6
+  val TAMBAH GANTT_FORMAT (grid_num): 2
+  val TAMBAH GANTT_FORMAT (grid_tw): 2
+  val TAMBAH GANTT_FORMAT (rows_bln): 5
+  val TAMBAH GANTT_TANPA_TAHAPAN: 1
+  val TAMBAH GANTT_TANPA_TAHAPAN (col_bln3_list): 1
+  val TAMBAH GANTT_TANPA_WAKTU: 15
+  val TAMBAH GANTT_TANPA_WAKTU (col_bln3_list): 3
+  val TAMBAH GANTT_TANPA_WAKTU (col_num_list): 3
+  val TAMBAH GANTT_TANPA_WAKTU (col_num_range): 5
+  val TAMBAH GANTT_TANPA_WAKTU (grid_2row): 3
+  val TAMBAH GANTT_TANPA_WAKTU (grid_bln): 1
+Baris tambahan (perlu alasan): 781

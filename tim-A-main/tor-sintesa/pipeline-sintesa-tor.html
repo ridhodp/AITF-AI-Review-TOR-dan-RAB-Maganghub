@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline Sintesa Dataset TOR Berlabel</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: white;
+    }
+    .container { max-width: 1200px; margin: 0; }
+    .header { margin-bottom: 2rem; }
+    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .pulse-dot { width: 12px; height: 12px; background: #22d3ee; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle { color: #94a3b8; font-size: 0.875rem; margin-left: 1.75rem; }
+    .diagram-container {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem;
+      border: 1px solid #1e293b;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 900px; display: block; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .card { background: rgba(15, 23, 42, 0.5); border-radius: 0.75rem; border: 1px solid #1e293b; padding: 1.25rem; }
+    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.emerald { background: #34d399; }
+    .card-dot.violet { background: #a78bfa; }
+    .card-dot.amber { background: #fbbf24; }
+    .card-dot.rose { background: #fb7185; }
+    .card h3 { font-size: 0.875rem; font-weight: 600; }
+    .card ul { list-style: none; color: #94a3b8; font-size: 0.75rem; }
+    .card li { margin-bottom: 0.375rem; }
+    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>Pipeline Sintesa Dataset TOR Berlabel</h1>
+      </div>
+      <p class="subtitle">Enam tahap reproducible (seed berversi) &#8226; dua kelas label: LOLOS | REVISI &#8226; TIDAK_LENGKAP = mode defect, bukan kelas</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1040 585">
+        <defs>
+          <marker id="arr-slate" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+          </marker>
+          <marker id="arr-emerald" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
+          </marker>
+          <marker id="arr-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee"/>
+          </marker>
+          <marker id="arr-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24"/>
+          </marker>
+          <marker id="arr-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185"/>
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+
+        <!-- ============ ARROWS (digambar dulu, di belakang box) ============ -->
+        <line x1="192" y1="125" x2="236" y2="125" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+        <line x1="392" y1="125" x2="436" y2="125" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+        <line x1="592" y1="125" x2="636" y2="125" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+        <line x1="848" y1="125" x2="794" y2="125" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+        <line x1="715" y1="157" x2="715" y2="281" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+        <line x1="638" y1="315" x2="594" y2="315" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+        <line x1="438" y1="315" x2="394" y2="315" stroke="#34d399" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+        <line x1="515" y1="347" x2="515" y2="391" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+        <line x1="315" y1="347" x2="315" y2="391" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+
+        <!-- umpan balik: tahap 6 -> tahap 3 -->
+        <path d="M 238 315 L 100 315 Q 88 315 88 303 L 88 222 Q 88 210 100 210 L 665 210 Q 680 210 680 198 L 680 159"
+              fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,5" marker-end="url(#arr-rose)"/>
+        <text x="140" y="204" fill="#fb7185" font-size="8">sengketa anotasi / &#954; &lt; 0.8 &#8594; perbaiki katalog &amp; guideline</text>
+
+        <!-- config -> validator (ambang QA) -->
+        <path d="M 930 157 L 930 226 Q 930 240 916 240 L 329 240 Q 315 240 315 254 L 315 281"
+              fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,5" marker-end="url(#arr-amber)"/>
+        <text x="500" y="234" fill="#fbbf24" font-size="8">ambang QA &#8226; pola PII (dibaca validator)</text>
+
+        <!-- ============ BOUNDARY ============ -->
+        <rect x="20" y="40" width="1000" height="430" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="34" y="58" fill="#fbbf24" font-size="9" font-weight="600">PIPELINE SINTESA &#8212; REPRODUCIBLE VIA SEED</text>
+
+        <!-- ============ INPUT ============ -->
+        <rect x="40" y="95" width="152" height="60" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="116" y="118" fill="white" font-size="10" font-weight="600" text-anchor="middle">Arsip TOR Lolos</text>
+        <text x="116" y="133" fill="#94a3b8" font-size="7.5" text-anchor="middle">status SELESAI</text>
+        <text x="116" y="145" fill="#94a3b8" font-size="7.5" text-anchor="middle">ter-masking</text>
+
+        <!-- ============ TAHAP 1 ============ -->
+        <rect x="240" y="95" width="152" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="316" y="118" fill="white" font-size="10" font-weight="600" text-anchor="middle">1 &#183; Pilih TOR Basis</text>
+        <text x="316" y="133" fill="#94a3b8" font-size="7.5" text-anchor="middle">kurasi + metadata</text>
+        <text x="316" y="145" fill="#94a3b8" font-size="7.5" text-anchor="middle">&#8805;3 instansi &#8226; &#8805;2 tahun</text>
+
+        <!-- ============ TAHAP 2 ============ -->
+        <rect x="440" y="95" width="152" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="516" y="118" fill="white" font-size="10" font-weight="600" text-anchor="middle">2 &#183; Ekstraksi &amp; Pemetaan</text>
+        <text x="516" y="133" fill="#94a3b8" font-size="7.5" text-anchor="middle">teks + tabel &#8594;</text>
+        <text x="516" y="145" fill="#94a3b8" font-size="7.5" text-anchor="middle">unsur 01-22 + RAB</text>
+
+        <!-- ============ TAHAP 3 ============ -->
+        <rect x="640" y="95" width="152" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="716" y="118" fill="white" font-size="10" font-weight="600" text-anchor="middle">3 &#183; Injeksi Defect</text>
+        <text x="716" y="133" fill="#94a3b8" font-size="7.5" text-anchor="middle">14 kode cacat &#8226; 1 cacat/varian</text>
+        <text x="716" y="145" fill="#94a3b8" font-size="7.5" text-anchor="middle">manifest &#8226; gagal = raise</text>
+
+        <!-- ============ KONFIGURASI ============ -->
+        <rect x="850" y="95" width="160" height="60" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="930" y="116" fill="white" font-size="10" font-weight="600" text-anchor="middle">injeksi.yaml</text>
+        <text x="930" y="130" fill="#94a3b8" font-size="7.5" text-anchor="middle">katalog defect &#8226; seed</text>
+        <text x="930" y="142" fill="#94a3b8" font-size="7.5" text-anchor="middle">ambang QA &#8226; pola PII</text>
+
+        <!-- ============ TAHAP 4 ============ -->
+        <rect x="640" y="285" width="152" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="716" y="308" fill="white" font-size="10" font-weight="600" text-anchor="middle">4 &#183; Label + Catatan</text>
+        <text x="716" y="323" fill="#94a3b8" font-size="7.5" text-anchor="middle">label dari manifest</text>
+        <text x="716" y="335" fill="#94a3b8" font-size="7.5" text-anchor="middle">catatan revisi manusiawi</text>
+
+        <!-- ============ TAHAP 5 ============ -->
+        <rect x="440" y="285" width="152" height="60" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="516" y="308" fill="white" font-size="10" font-weight="600" text-anchor="middle">5 &#183; JSONL + Split</text>
+        <text x="516" y="323" fill="#94a3b8" font-size="7.5" text-anchor="middle">train / dev / test</text>
+        <text x="516" y="335" fill="#94a3b8" font-size="7.5" text-anchor="middle">per basis_id &#8226; rasio 1:1</text>
+
+        <!-- ============ TAHAP 6 ============ -->
+        <rect x="240" y="285" width="152" height="60" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+        <text x="316" y="308" fill="white" font-size="10" font-weight="600" text-anchor="middle">6 &#183; Validasi</text>
+        <text x="316" y="323" fill="#94a3b8" font-size="7.5" text-anchor="middle">QA otomatis (validate.py)</text>
+        <text x="316" y="335" fill="#94a3b8" font-size="7.5" text-anchor="middle">blind 2 anotator &#8226; &#954; &#8805; 0.8</text>
+
+        <!-- ============ OUTPUT ============ -->
+        <rect x="440" y="395" width="152" height="50" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="516" y="415" fill="white" font-size="9.5" font-weight="600" text-anchor="middle">train / dev / test.jsonl</text>
+        <text x="516" y="430" fill="#94a3b8" font-size="7.5" text-anchor="middle">LOLOS : REVISI = 1:1</text>
+
+        <rect x="240" y="395" width="152" height="50" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="316" y="415" fill="white" font-size="9.5" font-weight="600" text-anchor="middle">sampling-blind.csv</text>
+        <text x="316" y="430" fill="#94a3b8" font-size="7.5" text-anchor="middle">+ kunci jawaban &#8226; qa-report.md</text>
+
+        <text x="40" y="462" fill="#64748b" font-size="8">1 varian = 1 defect (multi_defect &#8804; 7%) &#8226; label diturunkan dari manifest defect, bukan ditebak ulang</text>
+
+        <!-- ============ LEGEND ============ -->
+        <text x="40" y="508" fill="white" font-size="10" font-weight="600">Legenda</text>
+
+        <rect x="40" y="518" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+        <text x="62" y="526" fill="#94a3b8" font-size="8">Proses tahap (1-4)</text>
+
+        <rect x="40" y="536" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+        <text x="62" y="544" fill="#94a3b8" font-size="8">Data &amp; output</text>
+
+        <rect x="40" y="554" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+        <text x="62" y="562" fill="#94a3b8" font-size="8">Konfigurasi (injeksi.yaml)</text>
+
+        <rect x="300" y="518" width="16" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+        <text x="322" y="526" fill="#94a3b8" font-size="8">QA &amp; validasi</text>
+
+        <rect x="300" y="536" width="16" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+        <text x="322" y="544" fill="#94a3b8" font-size="8">Arsip input</text>
+
+        <line x1="300" y1="559" x2="316" y2="559" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="322" y="562" fill="#94a3b8" font-size="8">Umpan balik iterasi</text>
+
+        <text x="560" y="526" fill="#64748b" font-size="8">Regenerate = byte identik (seed)</text>
+        <text x="560" y="544" fill="#64748b" font-size="8">Split per basis_id &#8212; anti kebocoran</text>
+        <text x="560" y="562" fill="#64748b" font-size="8">Near-duplicate intra-basis = wajar (bukan ERROR)</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>Dua Kelas Label</h3>
+        </div>
+        <ul>
+          <li>&#8226; LOLOS &#8212; defect kosong, angka &amp; struktur konsisten</li>
+          <li>&#8226; REVISI &#8212; ada &#8805; 1 defect dari katalog</li>
+          <li>&#8226; TIDAK_LENGKAP = mode defect (missing / placeholder), bukan kelas</li>
+          <li>&#8226; Rasio target 1:1 (toleransi &#177;2%), dijaga saat generasi</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot amber"></div>
+          <h3>Katalog 14 Kode Defect</h3>
+        </div>
+        <ul>
+          <li>&#8226; Struktural: hapus unsur / dasar hukum / kurun waktu</li>
+          <li>&#8226; Placeholder: TIDAK_LENGKAP, "-", "belum diisi", TBD</li>
+          <li>&#8226; Numerik: RAB &#8800; narasi, tidak terjumlah, plafon harga, kode akun</li>
+          <li>&#8226; Teks: satuan, volume, kurun waktu, cacat 1 digit (hard negative)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Gerbang Mutu (validate.py)</h3>
+        </div>
+        <ul>
+          <li>&#8226; Menolak aritmetika rusak tanpa manifest defect</li>
+          <li>&#8226; Menolak REVISI tanpa defect / LOLOS dengan defect</li>
+          <li>&#8226; Kebocoran split, near-duplicate, PII &#8594; ERROR</li>
+          <li>&#8226; Operator gagal = raise &#8226; regenerate = byte identik</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer">
+      Tim AITF UGM &#8226; Sintesa Dataset TOR Berlabel &#8226; injeksi.yaml v1.0.0 &#8226; demo: 90 record (45 LOLOS : 45 REVISI)
+    </p>
+  </div>
+</body>
+</html>

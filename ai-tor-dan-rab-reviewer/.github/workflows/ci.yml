@@ -1,0 +1,125 @@
+# Tes, lint, dan build untuk setiap PR ke main dan setiap push ke main;
+# push ke main yang lulus langsung di-deploy ke VPS Komdigi.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:          # deploy ulang manual dari tab Actions (hanya di main)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Hanya PR yang dibatalkan; run di main bisa sedang deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24          # sama dengan frontend/Dockerfile
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build          # tsc + vite build + cek tidak ada data contoh di dist
+
+  landing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: landing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24          # sama dengan frontend/Dockerfile
+          cache: npm
+          cache-dependency-path: landing/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm audit --omit=dev --audit-level=high   # hanya dependensi yang ikut ke produksi (three, font)
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16-alpine   # sama dengan docker-compose.yml
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tor_rab_db
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Hanya untuk CI; tes integrasi membuat dan menghapus tor_rab_db_test sendiri.
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/tor_rab_db
+      JWT_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"    # sama dengan backend/Dockerfile
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Pasang dependensi (torch CPU, seperti Dockerfile)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+      # Pemecah kalimat llama_index (chunking TOR) butuh data NLTK; unduh di sini agar tidak bergantung pada unduhan
+      # otomatis llama_index saat tes berjalan. NLTK_DATA dipakai llama_index untuk mencari datanya.
+      - name: Data NLTK (stopwords, punkt_tab)
+        run: |
+          # Direktori privat: NLTK menolak membaca/mengunduh ke direktori yang bisa ditulis akun lain.
+          d="$HOME/nltk_data"
+          mkdir -p -m 700 "$d"
+          python -m nltk.downloader -d "$d" stopwords punkt_tab < /dev/null
+          python -c "import nltk, sys; [nltk.data.find(p, paths=[sys.argv[1]]) for p in ('corpora/stopwords', 'tokenizers/punkt_tab')]" "$d"
+          echo "NLTK_DATA=$d" >> "$GITHUB_ENV"
+      # -rs mencetak tes yang di-skip, agar tes integrasi yang diam-diam di-skip terlihat.
+      - run: pytest -q -rs --ignore=tests/test_ingestion_pipeline.py
+
+  deploy:
+    needs: [frontend, backend, landing]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: deploy-vps
+      cancel-in-progress: false   # build yang terputus di tengah meninggalkan server setengah jadi
+    env:
+      VPS: timb@187.124.141.143
+      # Host key server (bukan rahasia); mencegah kunci deploy dikirim ke server palsu.
+      VPS_HOST_KEY: 187.124.141.143 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJoj+31KUx7cpUIEpXh6sMMVjpSGDnANP8qxf8cinBpE
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kirim kode ke VPS dan deploy
+        env:
+          SSH_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_HOST_KEY" > ~/.ssh/known_hosts
+          # Di server kunci ini hanya bisa menjalankan deploy/vps-deploy.sh; argumennya SHA commit.
+          git archive --format=tar HEAD | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o ServerAliveInterval=30 "$VPS" "$GITHUB_SHA"

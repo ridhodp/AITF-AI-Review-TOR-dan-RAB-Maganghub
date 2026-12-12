@@ -1,0 +1,37 @@
+DATASET FORMAT KELOMPOK (I.M.1 - I.R) + AUDIT KETAT
+====================================================
+Isi folder:
+  sintetis/      grok.jsonl, chatgpt.jsonl, haiku5.5.jsonl, gemini.jsonl  (TOR sintetis tim, label semua logis)
+  sft/bahan.jsonl                    TOR asli Komdigi hasil ekstraktor
+  REKAP_EVALUASI.xlsx                rekap checklist rule-based
+  audit_review.csv                   keputusan audit TOR asli sebelumnya (dipakai lagi)
+  *.py                               skrip
+  SFT_TOR_Kelompok_Qwen3_4B.ipynb    notebook Colab (training + evaluasi)
+
+0) pip install openai openpyxl
+   PowerShell: $env:OPENROUTER_API_KEY="sk-or-..."   (jangan ditulis di file)
+
+1) PLAN AWAL (tanpa API) -> kelompok_out/sections.jsonl (semua kandidat bagian benar)
+   python build_sft_kelompok.py plan --sintetis sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl --bahan sft/bahan.jsonl --rekap REKAP_EVALUASI.xlsx --audit audit_review.csv --out kelompok_out --n_docs 3000
+
+2) AUDIT BUTA KETAT: dua model berbeda keluarga; bagian ditandai bila SALAH SATU menilai tidak logis
+   python audit_benar.py --sections kelompok_out/sections.jsonl --out audit_kelompok.jsonl --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite --limit 20
+   python audit_benar.py --sections kelompok_out/sections.jsonl --out audit_kelompok.jsonl --models anthropic/claude-haiku-5.5 google/gemini-3.5-flash-lite
+   -> audit_review_kelompok.csv : buka di Excel, isi kolom "keputusan"
+        simpan          = model keliru, bagian ini memang logis (tetap dipakai)
+        kosong / buang  = dibuang dari kandidat benar
+   Simpan tetap sebagai CSV.
+
+3) PLAN ULANG dengan hasil audit (tanpa API)
+   python build_sft_kelompok.py plan --sintetis sintetis/grok.jsonl sintetis/chatgpt.jsonl sintetis/haiku5.5.jsonl sintetis/gemini.jsonl --bahan sft/bahan.jsonl --rekap REKAP_EVALUASI.xlsx --audit audit_review.csv audit_review_kelompok.csv --out kelompok_out --n_docs 3000
+
+4) ALASAN + SARAN (Haiku) - uji 20 dulu, kirim hasilnya untuk dicek
+   python gen_alasan_kelompok.py --requests kelompok_out/alasan_requests.jsonl --out alasan_kelompok.jsonl --limit 20
+   python gen_alasan_kelompok.py --requests kelompok_out/alasan_requests.jsonl --out alasan_kelompok.jsonl
+
+5) SUSUN DATASET
+   python build_sft_kelompok.py assemble --out kelompok_out --alasan alasan_kelompok.jsonl --allow_missing
+   -> kelompok_out/train.jsonl, val.jsonl, test.jsonl + *_meta.jsonl -> upload ke Drive (MyDrive/telaah_kelompok/data/)
+
+Semua skrip yang memanggil API menampilkan jumlah request & perkiraan biaya lalu minta konfirmasi [y/N].
+Yang sudah berhasil tidak dikirim ulang bila perintah dijalankan lagi.

@@ -1,0 +1,42 @@
+{
+  "tor": {"kode": "059.XX.0000.ABC.001", "nama": "TOR contoh Pelatihan Talenta Digital 2027"},
+  "registry_versi": "2026-11-21",
+  "induk": [
+    {"kode": "II.B.1", "nama": "Rincian Output dalam aspek 5W+1H", "gabung_anak": "AND",
+     "anak": ["II.B.1-WHAT", "II.B.1-WHY", "II.B.1-WHO", "II.B.1-WHEN", "II.B.1-WHERE", "II.B.1-HOW"]}
+  ],
+  "screening_1": [
+    {"kode": "II.A.1", "nama": "Keterkaitan dengan PKPN/PN/Renstra/Direktif",
+     "pertanyaan": "Apakah RO memiliki keterkaitan dengan PKPN, prioritas nasional, Renstra, serta arahan atau direktif Presiden dan arahan atau keputusan Menteri?",
+     "syarat_lolos": "Gambaran Umum menyebut minimal satu keterkaitan spesifik: nama klaster PKPN, nomor atau nama PN, sasaran atau indikator Renstra, atau Inpres/Perpres/Keputusan Menteri tertentu. Kalimat umum seperti mendukung pembangunan nasional belum cukup. RPJMN dan RKP bukan syarat.",
+     "operator_jendela": "OR",
+     "evidence": [{"bagian": "2. Gambaran Umum", "jenis": "teks", "teks": "Pelatihan ini mendukung indikator Renstra Komdigi 2025-2029: jumlah talenta digital tersertifikasi."}],
+     "acuan": [{"dokumen": "Renstra Komdigi 2025-2029", "bagian": "Matriks Kinerja", "halaman": "17", "teks": "Indikator: jumlah talenta digital tersertifikasi."}]},
+    {"kode": "II.B.1-WHEN", "nama": "WHEN: waktu pelaksanaan RO", "induk": "II.B.1",
+     "pertanyaan": "Apakah TOR menjelaskan kapan RO dilaksanakan?",
+     "syarat_lolos": "Ada bulan, triwulan, tanggal, atau jadwal per tahap di Strategi Pencapaian, Kurun Waktu, atau tabel jadwal. Hanya tahun anggaran, sepanjang tahun, atau sesuai kebutuhan belum cukup.",
+     "operator_jendela": "OR",
+     "evidence": [{"bagian": "G. Timeline", "jenis": "tabel", "teks": "Kegiatan: Rekrutmen peserta; Bulan: Februari.\nKegiatan: Pelatihan; Bulan: Maret sampai Juni."}],
+     "acuan": []},
+    {"kode": "II.B.2", "nama": "Manajemen risiko program",
+     "pertanyaan": "Apakah TOR menjelaskan risiko yang dapat memengaruhi pencapaian output beserta strategi mitigasinya?",
+     "syarat_lolos": "Bab Manajemen Risiko (atau bagian lain) menyebut risiko spesifik beserta strategi mitigasinya.",
+     "operator_jendela": "OR",
+     "evidence": [],
+     "acuan": []}
+  ],
+  "screening_2": {
+    "kode": "S2",
+    "kategori": [
+      {"kode": "K1", "nama": "RO Wajib", "ciri": "Operational Maintenance atau pemeliharaan rutin sarana yang sudah ada, belanja pegawai atau operasional dasar kantor, layanan inti PNBP, layanan publik esensial yang wajib terus berjalan, atau penugasan langsung lewat Inpres, Perpres, atau arahan Presiden.", "contoh": "pemeliharaan rutin server pusat data yang sudah beroperasi"},
+      {"kode": "K2", "nama": "RO Prioritas Strategis", "ciri": "Ditetapkan sebagai prioritas Menteri (Keputusan Menteri), kontrak tahun jamak, pengembangan layanan publik esensial atau pendukung PNBP, atau amanat Perpres/Inpres khusus untuk RO ini.", "contoh": "ditetapkan sebagai program prioritas melalui Keputusan Menteri"},
+      {"kode": "K3", "nama": "RO Strategis/Diskresioner", "ciri": "Terkait sasaran atau indikator Renstra Komdigi, layanan dukungan manajemen internal (keuangan, kepegawaian, umum, perencanaan) dan bukan sekadar nama Program, atau mendukung prioritas Presiden secara tidak langsung.", "contoh": "mendukung indikator Renstra: persentase talenta digital"}
+    ],
+    "sisa": {"kode": "K4", "nama": "RO Non-Strategis"},
+    "bukan_ciri": "daftar peraturan umum di Dasar Hukum, sumber dana APBN atau DIPA, manfaat umum, kalimat umum seperti mendukung pembangunan nasional",
+    "evidence": [
+      {"bagian": "Sampul", "jenis": "teks", "teks": "Rincian Output: Pelatihan Talenta Digital. Volume: 500 Orang."},
+      {"bagian": "2. Gambaran Umum", "jenis": "teks", "teks": "Pelatihan ini mendukung indikator Renstra Komdigi 2025-2029: jumlah talenta digital tersertifikasi."}
+    ]
+  }
+}

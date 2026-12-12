@@ -1,0 +1,305 @@
+/* Editor verifikasi: dokumen di kiri, lembar periksa di kanan. */
+
+/* Kepala (judul, pilihan tampilan, revisi, status) menempel di bawah bilah atas; dokumen dan judul kolom tabel
+   menempel di bawah kepala ini (--tinggi-kepala diukur VerificationPage). */
+.halaman-verifikasi { --atas-tabel: calc(var(--atas-bilah, 0px) + var(--tinggi-kepala, 0px)); }
+.halaman-verifikasi > .kepala-menempel {
+  position: sticky;
+  top: var(--atas-bilah, 0px);
+  z-index: 4;
+  align-items: center;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--garis);
+  background: var(--latar);
+}
+.halaman-verifikasi > .kepala-menempel h1 { margin: 0; }
+.jejak { margin: 0 0 0.35rem; font-size: 0.875rem; }
+
+.verifikasi {
+  display: grid;
+  /* Dokumen sedikit lebih lebar dari lembar periksa: pada layar 1366px PDF dulu hanya sekitar 340px. */
+  grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.dokumen {
+  position: sticky;
+  top: calc(var(--atas-tabel, 0px) + 1rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  height: calc(100vh - var(--atas-tabel, 0px) - 2rem);
+  padding: 0.75rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+  background: var(--kertas);
+}
+.dokumen iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: var(--latar);
+}
+.dokumen-pilih {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+.dokumen-pilih button {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  background: var(--putih);
+  font-weight: 600;
+  cursor: pointer;
+}
+.dokumen-pilih button[aria-pressed='true'] { border-color: var(--stempel); background: var(--stempel); color: var(--putih); }
+/* Judul dokumen acuan bisa panjang: dipotong dengan elipsis, judul utuhnya di tooltip. */
+.dokumen-pilih .dokumen-acuan { min-width: 0; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Lembar periksa selebar kolomnya: tabel yang lebih lebar (mis. tabel Kategori di tampilan Daftar + dokumen) digeser
+   di dalam kotaknya sendiri, tidak memperlebar halaman (dulu halaman ikut melebar dan tergeser saat bukti diklik). */
+.lembar-periksa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.lembar-periksa > * { min-width: 0; }
+.lembar-periksa .kelompok {
+  margin: 0;
+  padding: 1rem 1.25rem 0.25rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+  background: var(--kertas);
+}
+.lembar-periksa .kelompok > h2 { margin-bottom: 0.25rem; }
+/* Kelompok checklist tanpa kotak luar: judulnya saja, lalu setiap item kartunya sendiri. */
+.lembar-periksa .kelompok-butir { padding: 0; border: 0; border-radius: 0; background: none; }
+.lembar-periksa .kelompok-butir > h2 { margin: 0.5rem 0 0; color: var(--navy); font-size: 1rem; }
+
+/* Setiap item checklist satu kotak, agar batas antar-item jelas. */
+.daftar-butir { display: grid; gap: 1rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.butir {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid #9aa7b6;
+  border-radius: var(--sudut);
+  background: var(--kertas);
+  box-shadow: 0 1px 2px rgb(0 51 108 / 6%);
+}
+.butir > .item-kepala { padding-bottom: 0.6rem; border-bottom: 1px solid var(--garis); }
+/* Perubahan yang belum disimpan: tepi kiri tebal berwarna. */
+/* Penilaian berbeda dari hasil AI: kuning, di tampilan daftar dan tabel. */
+.butir-beda-ai { border-color: var(--kuning); background: var(--kuning-pudar); box-shadow: inset 4px 0 0 var(--kuning); }
+.lembar-periksa .rincian { margin: 0.75rem 0; }
+
+/* Hasil AI (baca saja) dan penilaian ROCAN: dua panel terpisah per item. */
+.panel-ai,
+.panel-rocan { display: grid; gap: 0.45rem; padding: 0.75rem 0.9rem; border-radius: 10px; min-width: 0; }
+.panel-ai { background: var(--latar); }
+.panel-rocan { border: 1px solid var(--garis); background: var(--putih); }
+.panel-ai p,
+.panel-rocan p { margin: 0; }
+.panel-judul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tinta-redup);
+}
+.panel-judul .tanda { text-transform: none; letter-spacing: normal; font-size: 0.875rem; }
+
+/* Penilaian ROCAN: dua tombol berdampingan (juga di tabel), keterangan perbandingan dengan AI di bawahnya. */
+/* Penilaian ROCAN: dua tombol pil berdampingan dalam satu bingkai bulat; yang terpilih berwarna penuh. */
+.pilih-nilai { display: grid; justify-items: start; gap: 0.35rem; }
+.pilih-pil { display: inline-flex; flex-wrap: nowrap; gap: 0.15rem; padding: 3px; border: 1px solid var(--garis); border-radius: 999px; background: var(--putih); }
+.pilih-pil button {
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 0.3rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.pilih-pil .pilih-ok { color: var(--paraf); }
+.pilih-pil .pilih-bad { color: var(--merah); }
+.pilih-pil .pilih-ok:hover { background: var(--paraf-pudar); }
+.pilih-pil .pilih-bad:hover { background: var(--merah-pudar); }
+.pilih-pil .pilih-ok[aria-pressed='true'] { background: var(--paraf); color: var(--putih); }
+.pilih-pil .pilih-bad[aria-pressed='true'] { background: var(--merah); color: var(--putih); }
+.banding-ai { color: var(--tinta-redup); font-size: 0.8rem; }
+.banding-ai-beda { color: var(--merah); font-weight: 600; }
+
+/* Catatan bisa panjang: kotaknya lega dan membesar sendiri mengikuti isi (lihat NoteField). */
+.catatan-rocan textarea { min-height: 8rem; max-height: 60vh; resize: none; overflow-y: auto; }
+.catatan-rocan textarea[aria-invalid='true'] { border-color: var(--kuning); }
+.catatan-rocan textarea[aria-invalid='true'] + small { color: var(--kuning); font-weight: 600; }
+
+.kategori-final { margin: 1rem 0; }
+/* Selebar kartu, seperti isi lain di halaman ini. */
+.kategori-final select, .kategori-final textarea { width: 100%; }
+.kategori-final textarea { min-height: 6rem; }
+
+/* Bilah simpan melayang di bawah lembar. */
+.simpan {
+  position: sticky;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+  background: var(--kertas);
+  box-shadow: var(--bayang-lapis);
+}
+
+@media (max-width: 900px) {
+  .verifikasi { grid-template-columns: 1fr; }
+  .dokumen { position: static; height: 60vh; }
+}
+
+/* Rekap AI dan verifikator (seperti AIREN): angka verifikator ikut perubahan yang belum disimpan. */
+.rekap-baris { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.rekap {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--garis);
+  border-radius: var(--sudut);
+  background: var(--kertas);
+}
+.rekap-judul { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta-redup); }
+.rekap-angka { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.875rem; }
+.rekap-angka strong { font-size: 1.125rem; }
+.rekap-ok strong { color: var(--paraf); }
+.rekap-bad strong { color: var(--merah); }
+.rekap-wait strong { color: var(--kuning); }
+
+/* Penampil PDF bawaan (pdf.js): alat di atas, halaman bisa digulir, kutipan bukti disorot. */
+.pdf { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.5rem; min-height: 0; }
+.pdf-alat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; }
+.pdf-alat .button { min-width: 2.25rem; padding: 0.3rem 0.6rem; }
+.pdf-alat > a.button { margin-left: auto; }
+.pdf-halaman { display: inline-flex; align-items: center; gap: 0.35rem; }
+.pdf-halaman input { width: 3.5rem; padding: 0.3rem 0.4rem; text-align: center; }
+.pdf-kanvas { overflow: auto; border-radius: 10px; background: var(--latar); padding: 0.75rem; scrollbar-gutter: stable; }
+.pdf-lembar { position: relative; width: max-content; margin: 0 auto; box-shadow: 0 1px 4px rgb(0 0 0 / 15%); background: var(--putih); }
+.pdf-lembar canvas { display: block; }
+.pdf-sorot {
+  position: absolute;
+  border-radius: 2px;
+  background: rgb(235 186 28 / 38%);
+  outline: 2px solid rgb(235 186 28 / 80%);
+  pointer-events: none;
+  /* Terlihat sebentar, lalu memudar; klik bukti lagi untuk memunculkannya kembali. */
+  animation: sorot-pudar 1.2s ease-in 2.5s forwards;
+}
+@keyframes sorot-pudar {
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdf-sorot { animation-duration: 1ms; animation-delay: 4s; }
+}
+
+/* Pilihan tampilan: daftar dengan dokumen di sampingnya, atau tabel selebar halaman seperti AIREN. */
+.pilih-tampilan { display: inline-flex; border: 1px solid var(--garis); border-radius: 999px; overflow: hidden; }
+.pilih-tampilan button { padding: 0.35rem 0.9rem; border: 0; background: var(--putih); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.pilih-tampilan button[aria-pressed='true'] { background: var(--stempel); color: var(--putih); }
+.verifikasi-tabel { grid-template-columns: minmax(0, 1fr); }
+.tabel-verifikasi { min-width: 64rem; }
+/* Tampilan tabel: tabel biasa dengan garis tipis di setiap sel, sehingga kolom dan baris jelas terbaca. */
+/* Hanya garis antar baris; kolom dipisahkan oleh jarak, seperti tabel lain di aplikasi. */
+.tabel-verifikasi { --garis-tabel: #dde3ea; border-collapse: collapse; font-size: 0.875rem; }
+.tabel-verifikasi th,
+.tabel-verifikasi td,
+.table.tabel-verifikasi tbody tr:last-child td { border: 0; border-bottom: 1px solid var(--garis-tabel); }
+.tabel-verifikasi thead th {
+  border-top: 0;
+  padding: 0.75rem 0.85rem;
+  background: #f4f6f9;
+  color: var(--tinta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: normal;
+  vertical-align: middle;
+}
+.tabel-verifikasi tbody td { padding: 0.85rem; line-height: 1.5; }
+.tabel-verifikasi td.kode { font-weight: 600; white-space: nowrap; }
+/* Status AI dan penilaian ROCAN di tengah kolomnya, seperti tanda pada lembar periksa. */
+.tabel-verifikasi td.kol-status { padding-inline: 0.5rem; text-align: center; }
+/* Penilaian ROCAN selebar tombolnya; keterangan di bawahnya turun baris, tidak melebarkan kolom. */
+.tabel-verifikasi .kol-nilai { width: 1%; }
+.tabel-verifikasi .kol-nilai .banding-ai { display: block; max-width: 11rem; margin-inline: auto; white-space: normal; }
+.tabel-verifikasi .pilih-pil button { padding: 0.28rem 0.6rem; }
+/* Judul kolom menempel saat digulir; garis bawahnya digambar ulang karena border ikut bergulir. */
+.gulung > .tabel-verifikasi thead th { box-shadow: inset 0 -1px 0 var(--garis-tabel); }
+.table.tabel-verifikasi tbody tr:last-child td { border-bottom: 0; }
+.tabel-verifikasi tbody td { background: var(--kertas); }
+.tabel-verifikasi td { vertical-align: top; }
+.tabel-verifikasi .tabel-catatan { min-width: 16rem; max-width: 26rem; font-size: 0.875rem; }
+.tabel-verifikasi .tabel-catatan p { margin: 0 0 0.4rem; }
+.tabel-verifikasi .field { gap: 0.4rem; min-width: 0; }
+/* Baris dengan perubahan belum disimpan tetap berwarna saat di-hover (aturan hover .table tidak menimpanya). */
+.tabel-verifikasi tr.butir-beda-ai td,
+.tabel-verifikasi tr.butir-beda-ai:hover td { background: var(--kuning-pudar); }
+
+/* Tanda sudah/belum dinilai ROCAN per item dan progresnya; disimpan sebagai draf di server. */
+.tanda-nilai {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--paraf-pudar);
+  color: var(--paraf);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tanda-nilai-belum { border: 1px dashed var(--garis); background: none; color: var(--tinta-redup); }
+.item-kepala .tanda-nilai { margin-left: auto; }
+.tabel-verifikasi .pilih-nilai { justify-items: center; margin-bottom: 0.5rem; text-align: center; }
+/* Catatan AI lebih lebar (penjelasan dan bukti), Catatan ROCAN cukup sempit. */
+/* Catatan AI mengambil sisa lebar tabel. */
+.tabel-verifikasi .tabel-catatan-ai { min-width: 26rem; max-width: none; width: auto; }
+.tabel-verifikasi .tabel-catatan-rocan { min-width: 13rem; max-width: 17rem; width: 17%; }
+.progres-periksa { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.progres-periksa progress { flex: 1 1 8rem; max-width: 16rem; }
+
+/* Alasan item yang gagal dinilai AI: sekali di atas daftar, bukan diulang di setiap item. */
+.gagal-ai > summary { cursor: pointer; }
+.gagal-ai-daftar { display: grid; gap: 0.6rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.gagal-ai-daftar li { display: grid; gap: 0.3rem; padding-top: 0.6rem; border-top: 1px solid rgb(0 0 0 / 8%); }
+.gagal-ai-alasan { overflow-wrap: anywhere; }
+.gagal-ai-kode { display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; }
+.gagal-ai-kode .button-polos { padding: 0.1rem 0.45rem; }
+/* Item tujuan lompatan dari ringkasan item gagal. */
+.butir:focus, .tabel-verifikasi tr:focus { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+/* Kelompok checklist (mis. "I. Format dan kelengkapan TOR") sekali sebagai judul; pertanyaan checklist jadi teks utama item. */
+.tabel-verifikasi tr.baris-bagian th {
+  padding: 0.55rem 1rem;
+  background: var(--meja);
+  color: var(--navy);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  white-space: normal;
+}
+.tabel-verifikasi tr.baris-bagian:hover th { background: var(--meja); }
+.tabel-verifikasi .tabel-pertanyaan { width: 14%; min-width: 10rem; max-width: 15rem; }
+/* Status AI selebar tandanya saja; sisa lebar tabel untuk kolom catatan. */
+.tabel-verifikasi .kol-status-ai { width: 1%; white-space: nowrap; }
+.item-pertanyaan { flex: 1 1 16rem; font-weight: 600; }
+
+/* Keputusan dan catatan finalisasi di atas lembar periksa yang sudah difinalisasi. */
+.keputusan-final { margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--garis); border-radius: var(--sudut); background: var(--kertas); }

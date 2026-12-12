@@ -1,0 +1,43 @@
+{
+  "parser_version": "1.21-ekstraksi",
+  "metadata": {
+    "nama_file": "RAB_Layanan_Pemantauan_2026.pdf",
+    "tahun_anggaran": 2026,
+    "kementerian": "[MASKED DATA]",
+    "unit_eselon2_satker": "[MASKED DATA]",
+    "kegiatan": "Pemantauan dan Evaluasi",
+    "ro": "4492.EBD.001 Layanan Pemantauan dan Evaluasi",
+    "volume": 4,
+    "satuan_ukur": "Dokumen",
+    "alokasi_dana": 437750000,
+    "jumlah_total_tercantum": 437750000,
+    "penanggung_jawab": {"nama": "[MASKED DATA PEJABAT]", "tanda_tangan": true, "nip_ada": true, "nip_valid": true},
+    "field_tersamar": ["kementerian", "unit_eselon2_satker"]
+  },
+  "struktur": [
+    {
+      "tipe": "ro", "kode": "4492.EBD.001", "uraian": "Layanan Pemantauan dan Evaluasi",
+      "jumlah_tercantum": 437750000, "volume_suboutput": 4,
+      "children": [
+        {
+          "tipe": "komponen", "kode": "051", "uraian": "Pelaksanaan Pemantauan", "jumlah_tercantum": 437750000,
+          "children": [
+            {
+              "tipe": "kelompok", "uraian": "Penyusunan Laporan Tahunan", "jumlah_tercantum": 437750000,
+              "children": [
+                {
+                  "tipe": "akun", "kode": "521211", "uraian": "Belanja Bahan", "jumlah_tercantum": 437750000,
+                  "items": [
+                    {"uraian": "-Kertas HVS F4", "rincian_perhitungan": "2 RIM", "volume": 2, "satuan": "RIM", "harga_satuan": 40000, "jumlah": 80000, "rumus_uraian": "1 Rim x 2 Keg"},
+                    {"uraian": "-Uang Saku", "rincian_perhitungan": "23 OH", "volume": 23, "satuan": "OH", "harga_satuan": 130000, "jumlah": 2990000}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "peringatan": []
+}

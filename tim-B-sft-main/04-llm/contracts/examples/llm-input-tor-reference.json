@@ -1,0 +1,25 @@
+{
+  "schema_version": "aitf.llm-input.v1",
+  "review": {"review_id":"REV-001","budget_year":2026,"prescreening_1_status":"PASS"},
+  "criterion": {
+    "criterion_id":"II.C.2",
+    "question":"Apakah TOR menjelaskan risiko dan strategi mitigasinya?",
+    "rubric":"Terdapat identifikasi risiko beserta strategi mitigasinya.",
+    "required_roles":["TOR","REFERENCE"]
+  },
+  "evidence": {
+    "tor":[{
+      "evidence_id":"TOR1","chunk_id":"tor-chunk-009","document_id":"TOR-001","document_version_id":"TOR-001-v1",
+      "rank":1,"score":0.89,"text":"R1 Kesalahan administrasi. Strategi antisipasi: memahami pedoman pelaksanaan.",
+      "source_file":"TOR.pdf","page_numbers":[9],"headings":["Manajemen Risiko"]
+    }],
+    "reference":[{
+      "evidence_id":"REF1","chunk_id":"ref-chunk-102","document_id":"KEPMEN-001","document_version_id":"KEPMEN-001-v1",
+      "rank":1,"score":0.91,"text":"Manajemen risiko memuat identifikasi risiko dan strategi mitigasi.",
+      "source_file":"kepmen.pdf","page_numbers":[15],"headings":["Penelaahan Substansi RO"],
+      "authority":"draft","applicability":"unknown"
+    }],
+    "rab_items":[],"rule_results":[]
+  },
+  "constraints":{"allowed_evidence_ids":["TOR1","REF1"],"max_citations":4,"candidate_only":true,"human_review_required":true}
+}

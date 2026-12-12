@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aitf/tim-b/response.v1",
+  "title": "Response screening TOR (pipeline LLM tim B -> backend)",
+  "description": "Satu TOR per response. Butir checklist yang gagal diproses tidak dijadikan lolos=false diam-diam: butir itu berisi lolos=null dan tercatat di error.",
+  "type": "object",
+  "required": ["tor", "versi", "screening_1", "error"],
+  "additionalProperties": false,
+  "properties": {
+    "tor": {"type": "string"},
+    "versi": {
+      "type": "object",
+      "required": ["kontrak", "prompt", "registry", "model"],
+      "additionalProperties": false,
+      "properties": {
+        "kontrak": {"const": "v1"},
+        "prompt": {"type": "string", "description": "mis. v8.4"},
+        "registry": {"type": "string"},
+        "model": {"type": "string"}
+      }
+    },
+    "screening_1": {"type": "array", "items": {"$ref": "#/$defs/butir"}},
+    "screening_2": {"oneOf": [{"$ref": "#/$defs/hasil_s2"}, {"type": "null"}]},
+    "error": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kode", "jenis", "pesan"],
+        "additionalProperties": false,
+        "properties": {
+          "kode": {"type": "string", "description": "Kode checklist yang gagal, atau S2"},
+          "jenis": {"enum": ["PARSE_GAGAL", "VERIFIER_GAGAL", "TERPOTONG", "TIMEOUT", "INPUT_TIDAK_VALID", "LAINNYA"]},
+          "pesan": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bukti": {
+      "type": "object",
+      "required": ["sumber", "bagian", "isi"],
+      "additionalProperties": false,
+      "properties": {
+        "sumber": {"enum": ["TOR", "acuan"]},
+        "bagian": {"type": "string", "description": "Judul bab TOR, atau 'dokumen, bagian, hlm. N' untuk acuan"},
+        "isi": {"type": "string"}
+      }
+    },
+    "butir": {
+      "type": "object",
+      "required": ["kode", "nama", "lolos", "alasan", "saran", "bukti", "tanda", "sub"],
+      "additionalProperties": false,
+      "properties": {
+        "kode": {"type": "string"},
+        "nama": {"type": "string"},
+        "lolos": {"type": ["boolean", "null"], "description": "null bila gagal diproses (lihat error)"},
+        "alasan": {"type": "string"},
+        "saran": {"type": "string", "description": "\"\" bila lolos"},
+        "bukti": {"type": "array", "items": {"$ref": "#/$defs/bukti"}},
+        "tanda": {"type": "array", "items": {"type": "string"}, "description": "Catatan untuk reviewer, mis. pertentangan acuan atau jawaban positif ditolak saringan"},
+        "sub": {"type": "array", "items": {"$ref": "#/$defs/butir"}, "description": "Anak checklist, mis. enam unsur II.B.1"}
+      }
+    },
+    "hasil_s2": {
+      "type": "object",
+      "required": ["kode", "kategori", "nama", "alasan", "bukti", "tanda", "sub"],
+      "additionalProperties": false,
+      "properties": {
+        "kode": {"type": "string"},
+        "kategori": {"type": ["string", "null"], "description": "Kode kategori terpilih; null bila gagal diproses"},
+        "nama": {"type": "string"},
+        "alasan": {"type": "string"},
+        "bukti": {"type": "array", "items": {"$ref": "#/$defs/bukti"}},
+        "tanda": {"type": "array", "items": {"type": "string"}},
+        "sub": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kode", "ada"],
+            "additionalProperties": false,
+            "properties": {"kode": {"type": "string"}, "ada": {"type": "boolean"}}
+          }
+        }
+      }
+    }
+  }
+}

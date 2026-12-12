@@ -1,0 +1,48 @@
+{
+  "schema_version": "aitf.llm-input.v1",
+  "review": {"review_id": "REV-001", "budget_year": 2026},
+  "criterion": {
+    "criterion_id": "S2-C01",
+    "question": "Apakah RO ini merupakan Prioritas Nasional atau penjabarannya?",
+    "rubric": "RO tercantum dalam RPJMN/RKP/dokumen prioritas nasional.",
+    "required_roles": ["TOR", "REFERENCE"]
+  },
+  "evidence": {
+    "tor": [
+      {
+        "evidence_id": "TOR1",
+        "chunk_id": "tor-c-001",
+        "document_id": "TOR-001",
+        "document_version_id": "TOR-001-v1",
+        "rank": 1,
+        "score": 0.88,
+        "text": "Program ini mendukung PN Infrastruktur Digital sesuai RPJMN 2025-2029.",
+        "source_file": "TOR.pdf",
+        "page_numbers": [3]
+      }
+    ],
+    "reference": [
+      {
+        "evidence_id": "REF1",
+        "chunk_id": "ref-c-042",
+        "document_id": "RPJMN-001",
+        "document_version_id": "RPJMN-001-v1",
+        "rank": 1,
+        "score": 0.92,
+        "text": "Prioritas Nasional 7: Memperkuat Infrastruktur Digital.",
+        "source_file": "rpjmn.pdf",
+        "page_numbers": [45],
+        "authority": "final",
+        "applicability": "confirmed"
+      }
+    ],
+    "rab_items": [],
+    "rule_results": []
+  },
+  "constraints": {
+    "allowed_evidence_ids": ["TOR1", "REF1"],
+    "max_citations": 4,
+    "candidate_only": true,
+    "human_review_required": true
+  }
+}

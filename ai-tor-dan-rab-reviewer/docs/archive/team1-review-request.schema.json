@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/tor-rab-review-request.schema.json",
+  "title": "TOR/RAB Review Request — Team 1 to Team 2",
+  "description": "Proposed integration contract for submitting normalized TOR/RAB data and provenance from the extraction team (Team 1) to the review system (Team 2). Replace example.invalid with an agreed schema registry/version URL after both teams approve the contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "submitted_at", "source", "documents", "program_context"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "request_id": {"type": "string", "format": "uuid", "description": "Stable unique integration request identifier; idempotency key."},
+    "submitted_at": {"type": "string", "format": "date-time"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system", "team", "record_id"],
+      "properties": {
+        "system": {"type": "string", "minLength": 1},
+        "team": {"type": "string", "const": "team_1"},
+        "record_id": {"type": "string", "minLength": 1},
+        "source_url": {"type": "string", "format": "uri"},
+        "submitted_by": {"type": "string"}
+      }
+    },
+    "documents": {
+      "type": "object", "additionalProperties": false,
+      "required": ["tor", "rab"],
+      "properties": {
+        "tor": {"$ref": "#/$defs/document"},
+        "rab": {"$ref": "#/$defs/document"}
+      }
+    },
+    "program_context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fiscal_year", "ministry", "unit"],
+      "properties": {
+        "fiscal_year": {"type": "integer", "minimum": 2000, "maximum": 2200},
+        "ministry": {"$ref": "#/$defs/organization"},
+        "unit": {"$ref": "#/$defs/organization"},
+        "program": {"$ref": "#/$defs/code_label"},
+        "activity": {"$ref": "#/$defs/code_label"},
+        "kro": {"$ref": "#/$defs/code_label"},
+        "ro": {"$ref": "#/$defs/code_label"},
+        "location": {"type": ["string", "null"]},
+        "beneficiaries": {"type": ["string", "null"]},
+        "objective": {"type": ["string", "null"]},
+        "outputs": {"type": "array", "items": {"$ref": "#/$defs/output"}}
+      }
+    },
+    "budget_summary": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "properties": {
+        "currency": {"type": "string", "const": "IDR"},
+        "total_amount": {"type": "number", "minimum": 0},
+        "supporting_cost_amount": {"type": ["number", "null"], "minimum": 0},
+        "source_locator": {"$ref": "#/$defs/locator"}
+      }
+    },
+    "extraction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system", "status", "extracted_at"],
+      "properties": {
+        "system": {"type": "string"},
+        "system_version": {"type": ["string", "null"]},
+        "status": {"type": "string", "enum": ["completed", "partial", "needs_manual_review"]},
+        "extracted_at": {"type": "string", "format": "date-time"},
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "language": {"type": "string", "default": "id"}
+      }
+    },
+    "review_options": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "checklist_version": {"type": ["string", "null"]},
+        "requested_review_types": {"type": "array", "uniqueItems": true, "items": {"type": "string", "enum": ["format_completeness", "substance", "tor_rab_alignment", "categorization"]}}
+      }
+    }
+  },
+  "$defs": {
+    "organization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "code": {"type": ["string", "null"]},
+        "name": {"type": "string", "minLength": 1},
+        "unit_code": {"type": ["string", "null"]},
+        "unit_name": {"type": ["string", "null"]}
+      }
+    },
+    "code_label": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "code": {"type": ["string", "null"]},
+        "name": {"type": "string", "minLength": 1}
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "code": {"type": ["string", "null"]},
+        "name": {"type": "string", "minLength": 1},
+        "indicator": {"type": ["string", "null"]},
+        "target": {"type": ["string", "number", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "source_locator": {"$ref": "#/$defs/locator"}
+      }
+    },
+    "locator": {
+      "type": "object", "additionalProperties": false,
+      "required": ["document_id", "page"],
+      "properties": {
+        "document_id": {"type": "string", "minLength": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "section": {"type": ["string", "null"]},
+        "table": {"type": ["string", "null"]},
+        "row": {"type": ["integer", "null"], "minimum": 1},
+        "cell": {"type": ["string", "null"]},
+        "quote": {"type": ["string", "null"], "description": "Exact source excerpt; do not paraphrase."}
+      }
+    },
+    "document": {
+      "type": "object", "additionalProperties": false,
+      "required": ["document_id", "document_type", "file_name", "media_type", "sha256", "page_count", "storage_ref"],
+      "properties": {
+        "document_id": {"type": "string", "format": "uuid"},
+        "document_type": {"type": "string", "enum": ["tor", "rab"]},
+        "file_name": {"type": "string", "minLength": 1},
+        "media_type": {"type": "string", "const": "application/pdf"},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "page_count": {"type": "integer", "minimum": 1},
+        "storage_ref": {"type": "string", "minLength": 1, "description": "Opaque authorized file-storage reference; not a public filesystem path or signed URL."},
+        "extracted_text_ref": {"type": ["string", "null"], "description": "Optional pointer to extraction artifact; access controlled."},
+        "source_system_document_id": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Inisialisasi struktur direktori backend FastAPI dan konfigurasi environment": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568556966
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568570531
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792569465632
+      }
+    ],
+    "1.2 Inisialisasi struktur direktori frontend React + TypeScript": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568558825
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568573610
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792569470068
+      }
+    ],
+    "1.3 Buat `docker-compose.yml` untuk seluruh stack lokal": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559041
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568577312
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792569475729
+      }
+    ],
+    "2.1 Implementasi SQLAlchemy ORM models untuk semua 7 entitas": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559160
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792569483070
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792570051024
+      }
+    ],
+    "2.2 Setup Alembic dan buat initial migration": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559321
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792570068376
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792571489939
+      }
+    ],
+    "3.1 Implementasi JWT security layer di backend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559403
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792570074102
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792571493719
+      }
+    ],
+    "3.2 Implementasi RBAC dependency dan middleware": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559507
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792571502036
+      }
+    ],
+    "4. Checkpoint — Infrastruktur Dasar": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559628
+      }
+    ],
+    "5.1 Implementasi API CRUD pengguna untuk Super_Admin": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559709
+      }
+    ],
+    "5.2 Implementasi halaman ManageUsersPage di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559802
+      }
+    ],
+    "6.1 Implementasi API CRUD Master RO": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568559885
+      }
+    ],
+    "6.2 Implementasi halaman ManageMasterROPage di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560021
+      }
+    ],
+    "7.1 Implementasi abstraksi FileStorageService": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560291
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792569486626
+      },
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792570056576
+      }
+    ],
+    "8.1 Implementasi API pengajuan dan manajemen Review_Request": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560393
+      }
+    ],
+    "8.5 Implementasi halaman SubmitRequestPage dan ReviewRequestListPage (Satker) di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560504
+      }
+    ],
+    "9.1 Implementasi mesin transisi status Review_Request": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560623
+      }
+    ],
+    "9.3 Implementasi Notification Service dan Celery task": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560714
+      }
+    ],
+    "9.5 Implementasi komponen NotificationBell di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560796
+      }
+    ],
+    "10. Checkpoint — Core API dan Notifikasi": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560879
+      }
+    ],
+    "11.1 Implementasi API upload dan validasi checklist": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568560960
+      }
+    ],
+    "11.4 Implementasi halaman ManageChecklistPage di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561043
+      }
+    ],
+    "12.1 Implementasi Embedding Service dengan multilingual-e5-small": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561131
+      }
+    ],
+    "12.2 Implementasi Qdrant client dan retrieval interface": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561238
+      }
+    ],
+    "12.3 Implementasi Ingestion Service dengan Docling": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561312
+      }
+    ],
+    "12.4 Implementasi Celery task untuk ingesti asinkron": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561400
+      }
+    ],
+    "12.5 Implementasi API upload dokumen acuan": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561526
+      }
+    ],
+    "12.7 Implementasi SSE endpoint untuk progress tracking": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561610
+      }
+    ],
+    "12.8 Implementasi komponen ProgressIndicator di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561695
+      }
+    ],
+    "12.9 Implementasi halaman ManageDocAcuanPage di frontend": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561780
+      }
+    ],
+    "13. Checkpoint — Pipeline Ingesti dan Manajemen Konten": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561856
+      }
+    ],
+    "14.1 Implementasi LLM Service yang dapat dikonfigurasi": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568561931
+      }
+    ],
+    "14.2 Implementasi Review Service — konstruksi prompt dan parsing respons LLM": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562032
+      }
+    ],
+    "14.4 Implementasi Celery task untuk review AI": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562135
+      }
+    ],
+    "14.6 Implementasi endpoint API trigger review AI": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562247
+      }
+    ],
+    "15.1 Implementasi API verifikasi dan edit Hasil_AI oleh ROCAN": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562416
+      }
+    ],
+    "16.1 Implementasi komponen ChecklistReviewEditor": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562491
+      }
+    ],
+    "16.2 Implementasi halaman ReviewRequestDetailPage": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562571
+      }
+    ],
+    "16.3 Implementasi DashboardPage adaptif per peran": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562655
+      }
+    ],
+    "16.4 Implementasi ROCAN ReviewRequestListPage dengan filter lanjutan": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562741
+      }
+    ],
+    "17.1 Implementasi halaman LoginPage dan routing berbasis peran": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562818
+      }
+    ],
+    "18. Checkpoint — Frontend Lengkap dan Review Pipeline": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568562895
+      }
+    ],
+    "21. Final Checkpoint — Semua Tests Lulus": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792568563018
+      }
+    ],
+    "1. Project Scaffolding dan Infrastruktur": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792569475883
+      }
+    ],
+    "7. File Storage Service": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792570056844
+      }
+    ],
+    "2. Database Schema dan Migrations": [
+      {
+        "executionId": "9292f346-76c1-4c41-9508-0b843e33c198",
+        "chatSessionId": "sess_b87df2e9-08b1-4e9f-b176-5caf2448d31d",
+        "timestamp": 1792571490058
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aitf.llm-input.v1",
+  "title": "AITF LLM Input v1",
+  "type": "object",
+  "required": ["schema_version", "review", "criterion", "evidence", "constraints"],
+  "properties": {
+    "schema_version": {"const": "aitf.llm-input.v1"},
+    "review": {
+      "type": "object",
+      "required": ["review_id"],
+      "properties": {"review_id": {"type": "string", "minLength": 1}, "budget_year": {"type": "integer"}, "prescreening_1_status": {"type": "string"}},
+      "additionalProperties": false
+    },
+    "criterion": {
+      "type": "object",
+      "required": ["criterion_id", "question", "rubric", "required_roles"],
+      "properties": {"criterion_id": {"type": "string", "minLength": 1}, "question": {"type": "string"}, "rubric": {"type": "string"}, "required_roles": {"type": "array", "items": {"enum": ["TOR", "RAB", "REFERENCE"]}}},
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["tor", "reference", "rab_items", "rule_results"],
+      "properties": {
+        "tor": {"$ref": "#/$defs/evidenceList"},
+        "reference": {"$ref": "#/$defs/evidenceList"},
+        "rab_items": {"type": "array"},
+        "rule_results": {"type": "array"}
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["allowed_evidence_ids", "max_citations", "candidate_only", "human_review_required"],
+      "properties": {"allowed_evidence_ids": {"type": "array", "items": {"type": "string"}}, "max_citations": {"type": "integer", "minimum": 1}, "candidate_only": {"const": true}, "human_review_required": {"const": true}},
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "evidenceList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "chunk_id", "document_id", "document_version_id", "rank", "score", "text", "source_file", "page_numbers"],
+        "properties": {"evidence_id": {"type": "string"}, "chunk_id": {"type": "string"}, "document_id": {"type": "string"}, "document_version_id": {"type": "string"}, "rank": {"type": "integer", "minimum": 1}, "score": {"type": "number"}, "text": {"type": "string", "minLength": 1}, "source_file": {"type": "string"}, "page_numbers": {"type": "array", "items": {"type": "integer"}}, "headings": {"type": "array", "items": {"type": "string"}}, "authority": {"enum": ["draft", "final", "object"]}, "applicability": {"enum": ["confirmed", "unknown", "inapplicable"]}},
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {"category":"RPJMN","source":"Perpres 12/2025","extraction_status":"do_not_extract","scope":null},
+  {"category":"RENSTRA","source":"Permenkomdigi 16/2025","extraction_status":"extract","scope":"excel_only"},
+  {"category":"RKP","source":"Perpres 117/2025","extraction_status":"do_not_extract","scope":null},
+  {"category":"SBM_BAS","source":"Tabel SBM dan Bagan Akun Standar","extraction_status":"extract","scope":"approved_tables"},
+  {"category":"KEPMEN","source":"Kepmen","extraction_status":"extract","scope":"blue_highlights_only"},
+  {"category":"PMK41","source":"PMK 41","extraction_status":"extract","scope":"summary_only"},
+  {"category":"PERPRES_DIREKTIF","source":"Perpres","extraction_status":"extract","scope":"presidential_directives_list"},
+  {"category":"PKPN","source":"PKPN","extraction_status":"extract","scope":"eight_program_clusters"},
+  {"category":"PN","source":"Prioritas Nasional","extraction_status":"extract","scope":"page_1_only"}
+]

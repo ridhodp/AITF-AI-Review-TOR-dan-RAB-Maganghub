@@ -1,0 +1,16 @@
+{
+  "id": "mikailachmad/phi-4-mini-instruct",
+  "title": "phi-4-mini-instruct",
+  "code_file": "phi-4-mini-instruct.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": ["mikailachmad/data-neo", "mikailachmad/phi4mini-final-adapter"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

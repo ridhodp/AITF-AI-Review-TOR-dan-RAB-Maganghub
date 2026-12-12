@@ -1,0 +1,30 @@
+# Uji end-to-end tanpa model dan tanpa modul ekstraksi Tim A. HANYA UNTUK UJI LOKAL, jangan dipakai di produksi.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build
+#
+# - fake-llm: server LLM tiruan (backend/scripts/fake_llm_server.py) untuk Tim A dan Tim B.
+# - celery_worker membaca hasil ekstraksi dari berkas JSON (DEV_EXTRACTION_DIR), bukan dari PDF. Bawaannya contoh di
+#   docs/api/examples/team-a; ganti dengan folder Anda lewat DEV_EXTRACTION_HOST_DIR (berisi tor.json, rab.json, format_check.json).
+# Panduan lengkap: docs/dev/e2e-tanpa-model.md
+services:
+  fake-llm:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["python", "scripts/fake_llm_server.py", "--host", "0.0.0.0", "--port", "8089"]
+    networks:
+      - app_net
+
+  celery_worker:
+    environment:
+      LLM_TEAM_A_BASE_URL: http://fake-llm:8089/v1
+      LLM_TEAM_A_MODEL: fake-tim-a
+      LLM_TEAM_B_BASE_URL: http://fake-llm:8089/v1
+      LLM_TEAM_B_MODEL: fake-tim-b
+      DEV_EXTRACTION_DIR: /dev-extraction
+    volumes:
+      - ${DEV_EXTRACTION_HOST_DIR:-./docs/api/examples/team-a}:/dev-extraction:ro
+    depends_on:
+      fake-llm:
+        condition: service_started

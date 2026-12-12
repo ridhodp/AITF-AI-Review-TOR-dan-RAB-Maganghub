@@ -1,0 +1,23 @@
+.unit-expand {
+  padding: 0.4rem 0.7rem;
+  white-space: nowrap;
+}
+
+.unit-children {
+  margin: 0 0 0 2rem;
+  padding: 0 1rem;
+  border-inline-start: 2px solid var(--garis);
+  list-style: none;
+}
+
+.unit-child {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.unit-child + .unit-child {
+  border-top: 1px solid var(--garis);
+}

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM AITF: Screening 1 dan 2</title>
+<style>
+  :root{--bg:#f6f5f1;--ink:#1d2327;--mute:#5d666b;--line:#c9c7bd;--acc:#3b3f8f;--ok:#dcefe2;--bad:#f3d9d4;--mid:#f3e8d4;--card:#fff}
+  *{box-sizing:border-box}
+  html{scroll-snap-type:y mandatory}
+  body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  section{min-height:100vh;scroll-snap-align:start;padding:56px 8vw;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line)}
+  .no{font:600 13px ui-monospace,Menlo,monospace;color:var(--mute);margin-bottom:8px}
+  h1{font-size:44px;line-height:1.15;margin:0 0 12px}
+  h2{font-size:32px;margin:0 0 20px}
+  h3{font-size:18px;margin:0 0 6px}
+  p.lead{font-size:21px;color:var(--mute);margin:0 0 20px;max-width:46em}
+  ul,ol{margin:0;padding-left:22px} li{margin:6px 0}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:16px}
+  .card p{margin:0;color:var(--mute)}
+  .tag{display:inline-block;font:600 12px ui-monospace,Menlo,monospace;background:var(--acc);color:#fff;border-radius:4px;padding:1px 7px;margin-bottom:8px}
+  pre{background:#1d2327;color:#e9e7df;border-radius:8px;padding:14px 16px;font:13px/1.45 ui-monospace,Menlo,monospace;overflow-x:auto;margin:0;white-space:pre-wrap}
+  code{font:15px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:3px}
+  table{border-collapse:collapse;width:100%;font-size:16px;background:#fff}
+  th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+  th{background:#ecebe4}
+  .ok{background:var(--ok)} .bad{background:var(--bad)} .mid{background:var(--mid)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+  .flow span.b{background:var(--acc);color:#fff;border-radius:6px;padding:8px 12px}
+  .flow span.g{background:#5d666b;color:#fff;border-radius:6px;padding:8px 12px}
+  .flow span.a{color:var(--mute)}
+  .key{border-left:4px solid var(--acc);padding:6px 14px;margin-top:20px;font-size:18px}
+  @media print{html{scroll-snap-type:none}section{min-height:auto;page-break-after:always;border:0}}
+</style>
+</head>
+<body>
+
+<section>
+  <div class="no">01</div>
+  <h1>LLM untuk Reviu TOR dan RAB</h1>
+  <p class="lead">Screening 1 (substansi) dan Screening 2 (kategori RO) dengan Qwen2.5-3B. LLM memberi usulan, ROCAN yang memutuskan.</p>
+  <p style="color:var(--mute)">Tim LLM AITF · Oktober 2026</p>
+</section>
+
+<section>
+  <div class="no">02</div>
+  <h2>Masalah</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Reviu manual lambat</h3><p>Satu TOR dan RAB dicek per kriteria oleh manusia. Banyak dokumen, waktu terbatas.</p></div>
+    <div class="card"><h3>Penilaian tidak seragam</h3><p>Reviewer berbeda bisa memberi hasil berbeda untuk dokumen yang sama.</p></div>
+    <div class="card"><h3>Kategori RO sering salah klaim</h3><p>Satker mengklaim K1–K4, tapi klaim perlu diverifikasi dengan isi TOR.</p></div>
+    <div class="card"><h3>Batas anggaran harus dicek</h3><p>Harga satuan harus sesuai SBM dan kode akun sesuai BAS.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="no">03</div>
+  <h2>Tantangan memakai LLM</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Halusinasi</h3><p>Model bisa mengarang kutipan atau alasan.</p></div>
+    <div class="card"><h3>Lemah berhitung</h3><p>Perbandingan angka SBM tidak boleh diserahkan ke model.</p></div>
+    <div class="card"><h3>Model kecil</h3><p>Qwen 3B muat di GPU Kaggle, tapi sering gagal format kutipan.</p></div>
+    <div class="card"><h3>Input berubah-ubah</h3><p>Format Top-K tiap tim beda: nama field, tipe data, halaman kosong.</p></div>
+    <div class="card"><h3>Kunci jawaban bisa bocor</h3><p>File GT ada di data yang sama. Kalau masuk prompt, hasil tidak sah.</p></div>
+    <div class="card"><h3>Belum ada GT resmi</h3><p>GT GEN-* dan K1–K4 belum tersedia, jadi akurasi sulit diukur.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="no">04</div>
+  <h2>Pipeline</h2>
+  <p class="lead">Empat bagian. Tiap bagian punya satu hasil.</p>
+  <div class="flow" style="margin-bottom:20px">
+    <span class="g">Top-K TOR, RAB, acuan</span><span class="a">+</span><span class="g">Cek SBM/BAS</span><span class="a">→</span>
+    <span class="b">1 Persiapan</span><span class="a">→</span><span class="b">2 Penilaian LLM</span><span class="a">→</span>
+    <span class="b">3 Verifikasi dan keputusan</span><span class="a">→</span><span class="b">4 Output dan evaluasi</span><span class="a">→</span><span class="g">ROCAN</span>
+  </div>
+  <div class="grid g4">
+    <div class="card"><span class="tag">1</span><h3>Persiapan</h3><p>Rapikan input, buang GT, beri ID evidence.</p></div>
+    <div class="card"><span class="tag">2</span><h3>Penilaian LLM</h3><p>Susun prompt, Qwen menjawab JSON.</p></div>
+    <div class="card"><span class="tag">3</span><h3>Verifikasi</h3><p>Cek kutipan, retry, susun hasil S1 dan S2.</p></div>
+    <div class="card"><span class="tag">4</span><h3>Output</h3><p>Envelope JSON, contract check, evaluasi.</p></div>
+  </div>
+  <div class="key">LLM tidak mencari data, tidak menghitung, dan tidak memutuskan.</div>
+</section>
+
+<section>
+  <div class="no">05</div>
+  <h2>Pertanyaan Screening 1</h2>
+  <p class="lead">Dijawab LLM: PASS, NOT_PASS, atau INSUFFICIENT_EVIDENCE.</p>
+  <table>
+    <tr><th>ID</th><th>Pertanyaan</th><th>Bukti wajib</th></tr>
+    <tr><td><code>GEN-II.A.1</code></td><td>Apakah RO terkait dengan PKPN, prioritas nasional, RPJMN, Renstra, RKP, arahan Presiden, dan arahan atau keputusan Menteri?</td><td>TOR</td></tr>
+    <tr><td><code>GEN-II.B.1</code></td><td>Apakah RO dijelaskan dengan 5W+1H: latar belakang atau dasar hukum, gambaran umum, penerima manfaat, metode, tahapan, dan waktu pelaksanaan?</td><td>TOR</td></tr>
+    <tr><td><code>GEN-II.B.2</code></td><td>Apakah ada manajemen risiko: identifikasi risiko, strategi mitigasi, penilaian risiko, dan indikasi risiko?</td><td>TOR</td></tr>
+    <tr><td><code>GEN-IV.A.1</code></td><td>Apakah RAB menjelaskan kebutuhan anggaran dari TOR, berupa rincian biaya komponen yang menggambarkan kegiatan TOR?</td><td>TOR + RAB</td></tr>
+    <tr><td><code>GEN-IV.B.1</code></td><td>Apakah kode akun pada RAB sudah sesuai Bagan Akun Standar (BAS)?</td><td>RAB</td></tr>
+    <tr><td><code>GEN-IV.C.1</code></td><td>Apakah harga satuan pada RAB tidak melebihi Standar Biaya Masukan (SBM) tahun berjalan?</td><td>RAB</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="no">06</div>
+  <h2>Pertanyaan Screening 2</h2>
+  <p class="lead">Dijawab LLM: MATCH, NO_MATCH, atau INSUFFICIENT_EVIDENCE. Ditanya berurutan, berhenti di MATCH pertama.</p>
+  <table>
+    <tr><th>ID</th><th>Pertanyaan</th><th>Ditanya ke LLM</th></tr>
+    <tr><td><code>KAT-K1</code></td><td>Apakah RO wajib dan mengikat: prioritas Presiden, belanja operasional dasar, layanan inti PNBP, layanan publik esensial, atau Operational Maintenance?</td><td>Ya, pertama</td></tr>
+    <tr><td><code>KAT-K2</code></td><td>Apakah RO prioritas Menteri, pengembangan layanan publik esensial, pendukung PNBP, kontrak tahun jamak, atau amanat Inpres atau Perpres?</td><td>Ya, jika K1 NO_MATCH</td></tr>
+    <tr><td><code>KAT-K3</code></td><td>Apakah RO mendukung prioritas Presiden secara tidak langsung, terkait Renstra, atau layanan dukungan manajemen?</td><td>Ya, jika K2 NO_MATCH</td></tr>
+    <tr><td><code>KAT-K4</code></td><td>Apakah RO tidak terkait prioritas nasional, tugas dan fungsi Satker, maupun kinerja strategis kementerian?</td><td>Tidak. Otomatis jika K1–K3 NO_MATCH</td></tr>
+  </table>
+  <div class="key">Bukti kurang atau error di tengah jalan menghasilkan kategori 0 (reviu manual), bukan K4.</div>
+</section>
+
+
+<section>
+  <div class="no">07</div>
+  <h2>Input JSON dari tim retrieval</h2>
+  <div class="grid g2">
+    <pre>{
+  "screening": "S1",
+  "korpus": "tor",
+  "tor": {"file": "059.GK.7657.CAA.001 ... TOR ..."},
+  "query_id": "GEN-II.B.2",
+  "query": "Apakah ada penjelasan manajemen risiko ...?",
+  "top_k": [
+    {"peringkat": 1, "skor": 0.8515,
+     "bagian": "J. Manajemen Risiko",
+     "teks": "Nama Risiko: Pelaksanaan pengadaan ..."}
+  ]
+}</pre>
+    <div>
+      <table>
+        <tr><th>Sumber</th><th>Dipakai untuk</th></tr>
+        <tr><td>Top-K TOR</td><td>S1 <code>GEN-II.*</code>, S2 <code>KAT-K*</code></td></tr>
+        <tr><td>Top-K RAB</td><td>S1 <code>GEN-IV.*</code></td></tr>
+        <tr><td>Acuan (Kepmen, SBM, BAS)</td><td>Pendukung saja</td></tr>
+        <tr><td><code>rab_rules.json</code></td><td>Hasil cek aplikasi</td></tr>
+      </table>
+      <p style="color:var(--mute);font-size:15px;margin-top:12px">Dipakai: <code>query_id</code>, <code>query</code>, <code>teks</code>, <code>bagian</code>. Hanya dicatat: <code>skor</code>, <code>metode</code>, <code>top_k_n</code>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="no">08</div>
+  <h2>Bagian 1: Persiapan</h2>
+  <div class="grid g2">
+    <ol>
+      <li>Cari bundle <code>sft*.zip</code>, ambil <code>review_id</code> dari nama file TOR.</li>
+      <li>Ubah semua format ke satu bentuk: <code>role</code>, <code>text</code>, <code>headings</code>, <code>rank</code>.</li>
+      <li>Buang field kunci jawaban: <code>answer</code>, <code>klaim</code>, <code>is_evidence</code>.</li>
+      <li>Beri ID pendek: <code>TOR1</code>, <code>RAB1</code>, <code>REF1</code>.</li>
+      <li>Potong 1200 karakter per chunk, total 9000. Acuan dibuang dulu.</li>
+    </ol>
+    <pre>{
+  "case_id": "059.GK.7657.CAA.001-GEN-II.A.1",
+  "criterion": {"id": "GEN-II.A.1",
+                "required_roles": ["TOR"]},
+  "evidence": [
+    {"evidence_id": "TOR1", "role": "TOR",
+     "headings": ["1. Dasar Hukum"],
+     "text": "Sebagai institusi pendidikan tinggi ..."}
+  ],
+  "checks": []
+}</pre>
+  </div>
+</section>
+
+<section>
+  <div class="no">09</div>
+  <h2>Bagian 2: Prompt dan LLM</h2>
+  <div class="grid g2">
+    <pre>SYSTEM
+Anda asisten reviu TOR/RAB pemerintah.
+- PASS / NOT_PASS / INSUFFICIENT_EVIDENCE
+Kutip persis 8–25 kata dari evidence.
+
+USER
+KRITERIA GEN-II.A.1: Apakah RO memiliki ...?
+Wajib kutipan dari role: TOR.
+
+HASIL CEK APLIKASI (khusus GEN-IV)
+- SBM_CAP FAIL: Rp85.000 &gt; Rp81.000
+
+EVIDENCE:
+[TOR1] role=TOR location=1. Dasar Hukum
+Sebagai institusi pendidikan tinggi ...
+
+OUTPUT: satu JSON
+{"status": "...", "reason": "...",
+ "citations": [{"evidence_id": "TOR1",
+                "quote": "..."}]}</pre>
+    <ul>
+      <li>Paket JSON dijadikan teks: <code>system</code> berisi aturan, <code>user</code> berisi soal dan bukti.</li>
+      <li>Model: Qwen2.5-3B-Instruct, jawaban dipaksa diawali <code>{</code>.</li>
+      <li>Hasil cek aplikasi dibacakan ke model. Model tidak menghitung ulang.</li>
+      <li>Klaim Satker tidak dimasukkan, supaya model tidak ikut membenarkan klaim.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="no">10</div>
+  <h2>Bagian 3: Verifikasi dan keputusan</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Verifier</span><h3>Jawaban dicek</h3>
+      <p>JSON valid · kutipan persis ada di evidence · kutipan dari TOR/RAB · tidak PASS saat cek aplikasi FAIL. Gagal → ulang sekali → <code>VERIFICATION_FAILED</code>.</p></div>
+    <div class="card"><span class="tag">S1</span><h3>Per kriteria</h3>
+      <p>1 kriteria = 1 hasil: <code>PASS</code>, <code>NOT_PASS</code>, atau <code>INSUFFICIENT_EVIDENCE</code>. Kriteria RAB membawa hasil cek aplikasi.</p></div>
+    <div class="card"><span class="tag">S2</span><h3>Kategori RO</h3>
+      <p>K1 → K2 → K3, berhenti di MATCH pertama. Semua NO_MATCH → K4. Bukti kurang atau error → kategori 0 (reviu manual).</p></div>
+  </div>
+  <div class="key">Bukti kurang tidak sama dengan tidak cocok. Error sistem tidak boleh menjadikan RO otomatis K4.</div>
+</section>
+
+<section>
+  <div class="no">11</div>
+  <h2>Bagian 4: Output</h2>
+  <div class="grid g2">
+    <pre>{
+  "criterion_id": "GEN-IV.C.1",
+  "status": "NOT_PASS",
+  "reason": "Konsumsi rapat melebihi SBM.",
+  "recommendation": "Sesuaikan harga satuan ...",
+  "citations": [{"evidence_id": "RAB1",
+                 "quote": "524114 Belanja ..."}],
+  "app_checks": {"findings": [
+    {"rule": "SBM_CAP", "result": "FAIL"}]},
+  "technical_status": "",
+  "candidate_only": true,
+  "human_review_required": true
+}</pre>
+    <ul>
+      <li>Per reviu: <code>review_envelope.json</code>, <code>screening1.json</code>, <code>screening2.json</code>, <code>packages.json</code>, <code>model_calls.jsonl</code>.</li>
+      <li>Contract check: skema benar, GT tidak bocor, K4 tidak pernah ditanya.</li>
+      <li><code>candidate_only</code> selalu <code>true</code>. Keputusan di ROCAN.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="no">12</div>
+  <h2>Input dan output: gambaran</h2>
+  <table>
+    <tr><th>No</th><th>Input</th><th>File</th><th>Output</th></tr>
+    <tr><td>1</td><td>TOR, S1</td><td><code>tor_s1_substansi.json</code></td><td rowspan="2">Satu hasil S1 <code>GEN-II.B.2</code></td></tr>
+    <tr><td>2</td><td>Acuan Kepmen, S1</td><td><code>acuan_s1_substansi_docling_kepmen.json</code></td></tr>
+    <tr><td>3</td><td>RAB, S1 (+ cek aplikasi)</td><td><code>rab_s1_substansi.json</code>, <code>rab_rules.json</code></td><td>Satu hasil S1 <code>GEN-IV.C.1</code></td></tr>
+    <tr><td>4</td><td>TOR, S2</td><td><code>tor_s2_kategori.json</code></td><td rowspan="2">Satu hasil S2 (kategori RO)</td></tr>
+    <tr><td>5</td><td>Acuan Kepmen, S2</td><td><code>acuan_s2_kategori_docling_kepmen.json</code></td></tr>
+  </table>
+  <div class="key">Acuan tidak punya output sendiri. Acuan digabung dengan TOR yang <code>query_id</code>-nya sama, sebagai bukti pendukung (<code>REF1..</code>).</div>
+</section>
+
+<section>
+  <div class="no">13</div>
+  <h2>Input 1: TOR, Screening 1</h2>
+  <div class="grid g2">
+    <div><span class="tag">INPUT</span>
+<pre>{
+  "screening": "S1",
+  "korpus": "tor",
+  "cakupan": "satu TOR",
+  "chunking": "typed_256",
+  "metode": "bm25",
+  "tor": {"file": "059.GK.7657.CAA.001 ... TOR Peralatan dan Fasilitas 2026.json",
+          "judul": "Penyelenggaraan Pendidikan Tinggi Bidang Komdigi"},
+  "top_k_n": 5,
+  "query_id": "GEN-II.B.2",
+  "query": "Apakah ada penjelasan manajemen risiko program berupa ...?",
+  "top_k": [
+    {"peringkat": 1, "skor": 0.8515, "section_id": "TOR0-12",
+     "bagian": "J. Manajemen Risiko", "tipe": "table",
+     "teks": "No: 2. Nama Risiko: Pelaksanaan pengadaan barang / jasa tidak sesuai ..."}
+  ]
+}</pre></div>
+    <div><span class="tag">OUTPUT (v12, nyata)</span>
+<pre>{
+  "schema_version": "aitf.llm-output.v1",
+  "review_id": "059.GK.7657.CAA.001",
+  "criterion_id": "GEN-II.B.2",
+  "status": "",
+  "reason": "VERIFICATION_FAILED: QUOTE_NOT_IN_EVIDENCE, MISSING_GROUNDED_TOR",
+  "recommendation": "",
+  "citations": [],
+  "confidence": 0.0,
+  "technical_status": "VERIFICATION_FAILED",
+  "candidate_only": true,
+  "human_review_required": true
+}</pre>
+      <p style="color:var(--mute);font-size:15px;margin-top:10px">Model gagal menyalin kutipan persis, dua kali. Hasil jadi status teknis, bukan penilaian. Seharusnya PASS, karena TOR punya tabel risiko.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="no">14</div>
+  <h2>Input 2: Acuan Kepmen, Screening 1</h2>
+  <div class="grid g2">
+    <div><span class="tag">INPUT</span>
+<pre>{
+  "screening": "S1",
+  "korpus": "dokumen_acuan",
+  "dokumen": "draft kepmen v3",
+  "chunking": "docling_snapshot",
+  "metode": "hybrid_rrf",
+  "embedding": "intfloat/multilingual-e5-base",
+  "top_k_n": 5,
+  "query_id": "GEN-II.B.2",
+  "query": "Apakah ada penjelasan manajemen risiko program ...?",
+  "top_k": [
+    {"peringkat": 1, "skor": 0.8623,
+     "bagian": "C. Reviu Kelayakan Anggaran",
+     "chunk_index": 74, "halaman": [14],
+     "teks": "C. Reviu Kelayakan Anggaran\n- d. terdapat indikasi risiko yang ..."}
+  ]
+}</pre></div>
+    <div><span class="tag">OUTPUT (digabung dengan TOR, v12 AEC.001)</span>
+<pre>{
+  "schema_version": "aitf.llm-output.v1",
+  "review_id": "059.WA.4485.AEC.001",
+  "criterion_id": "GEN-II.B.2",
+  "status": "PASS",
+  "reason": "Dalam dokumen TOR, terdapat penjelasan tentang risiko dan strategi mitigasi yang ditempatkan pada bagian J. Manajemen Risiko.",
+  "citations": [
+    {"evidence_id": "TOR1",
+     "quote": "J. Manajemen Risiko : No NAMA RISIKO STRATEGI ANTISIPASI ..."}
+  ],
+  "confidence": 1.0,
+  "technical_status": "",
+  "candidate_only": true,
+  "human_review_required": true
+}</pre>
+      <p style="color:var(--mute);font-size:15px;margin-top:10px">Acuan masuk prompt sebagai <code>REF1</code> (halaman 14). Model memakainya untuk memahami kriteria, tapi sitasi tetap dari TOR. Acuan yang sama dipakai untuk kedua reviu.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="no">15</div>
+  <h2>Input 3: RAB, Screening 1</h2>
+  <div class="grid g2">
+    <div><span class="tag">INPUT</span>
+<pre>// rab_s1_substansi.json
+{
+  "screening": "S1",
+  "korpus": "rab",
+  "chunking": "akun_block",
+  "metode": "bm25 + blok akun bertemuan dulu",
+  "rab": {"file": "059.WA.4485.AEC.001 RAB Kerjasama PI 2026.pdf"},
+  "top_k_n": "5",
+  "query_id": "GEN-IV.C.1",
+  "query": "Apakah harga satuan pada RAB tidak melebihi SBM tahun anggaran berjalan?",
+  "top_k": [
+    {"peringkat": 1, "skor": 6.8686, "section_id": "rab-3",
+     "bagian": "524114 Belanja Perjalanan Dinas Paket Meeting Dalam Kota",
+     "tipe": "table", "halaman": [1],
+     "teks": "524114 Belanja Perjalanan Dinas Paket Meeting Dalam Kota 79.500.000\na Transport 60 orang x 5 kali ..."}
+  ]
+}
+
+// rab_rules.json (cek aplikasi)
+{"rule_id": "SBM_CAP", "criterion_id": "GEN-IV.C.1",
+ "result": "FAIL",
+ "detail": "Konsumsi Rapat 30 orang x 10 kali Rp85.000 > SBM Rp81.000 (konsumsi D.K.I. JAKARTA)"}</pre></div>
+    <div><span class="tag">OUTPUT (v12, nyata)</span>
+<pre>{
+  "schema_version": "aitf.llm-output.v1",
+  "review_id": "059.WA.4485.AEC.001",
+  "criterion_id": "GEN-IV.C.1",
+  "status": "NOT_PASS",
+  "reason": "Evidence menunjukkan konsumsi rapat melebihi SBM, sehingga tidak memenuhi kriteria.",
+  "recommendation": "Perlu revisi harga satuan konsumsi rapat dalam RAB agar sesuai dengan SBM.",
+  "citations": [
+    {"evidence_id": "RAB1",
+     "quote": "524114 Belanja Perjalanan Dinas Paket Meeting Dalam Kota 79.500.000 ..."}
+  ],
+  "app_checks": {
+    "summary": {"SBM_CAP:PASS": 25, "SBM_CAP:FAIL": 1, "SBM_CAP:NOT_CHECKED": 57},
+    "findings": [{"rule_id": "SBM_CAP", "result": "FAIL",
+                  "detail": "Konsumsi Rapat ... Rp85.000 > SBM Rp81.000"}]
+  },
+  "confidence": 1.0,
+  "technical_status": "",
+  "candidate_only": true,
+  "human_review_required": true
+}</pre>
+      <p style="color:var(--mute);font-size:15px;margin-top:10px">Status benar karena mengikuti cek aplikasi. Kutipan RAB1 baris transport, bukan konsumsi rapat: sah tapi kurang relevan.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="no">16</div>
+  <h2>Input 4: TOR, Screening 2</h2>
+  <div class="grid g2">
+    <div><span class="tag">INPUT</span>
+<pre>{
+  "screening": "S2",
+  "korpus": "tor",
+  "cakupan": "satu TOR",
+  "chunking": "typed_256",
+  "metode": "bm25",
+  "tor": {"file": "059.GK.7657.CAA.001 ... TOR Peralatan dan Fasilitas 2026.json"},
+  "top_k_n": 5,
+  "query_id": "KAT-K1",
+  "query": "Apakah RO merupakan RO wajib dan mengikat, seperti arahan atau prioritas Presiden, belanja operasional dasar ...?",
+  "query_tor": "... (tidak dipakai)",
+  "top_k": [
+    {"peringkat": 1, "skor": 0.7917, "section_id": "TOR0-02",
+     "bagian": "1. Dasar Hukum", "tipe": "paragraph",
+     "teks": "Sesuai dengan amanat Peraturan Presiden Nomor 33 Tahun 2014 tentang Pendirian Sekolah Tinggi ..."}
+  ]
+}</pre></div>
+    <div><span class="tag">OUTPUT (v12, nyata)</span>
+<pre>{
+  "schema_version": "aitf.screening2-output.v2",
+  "review_id": "059.GK.7657.CAA.001",
+  "claimed_category": null,
+  "recommended_category": 1,
+  "claim_status": "Klaim belum ada",
+  "category_basis": "KAT-K1: MATCH",
+  "has_insufficient": false,
+  "question_results": [
+    {"query_id": "KAT-K1",
+     "category": 1,
+     "status": "MATCH",
+     "reason": "TOR menyatakan RO merupakan RO yang bersifat wajib dan mengikat, sesuai dengan definisi dalam REF1.",
+     "citations": [{"evidence_id": "TOR1", "quote": "..."}],
+     "technical_status": ""}
+  ],
+  "candidate_only": true,
+  "human_review_required": true
+}</pre>
+      <p style="color:var(--mute);font-size:15px;margin-top:10px">K1 MATCH, jadi K2 dan K3 tidak ditanya. Di v11 hasilnya K4. Benar tidaknya belum bisa dinilai tanpa GT.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="no">17</div>
+  <h2>Input 5: Acuan Kepmen, Screening 2</h2>
+  <div class="grid g2">
+    <div><span class="tag">INPUT</span>
+<pre>{
+  "screening": "S2",
+  "korpus": "dokumen_acuan",
+  "dokumen": "draft kepmen v3",
+  "chunking": "docling_snapshot",
+  "metode": "hybrid_rrf",
+  "embedding": "intfloat/multilingual-e5-base",
+  "top_k_n": 5,
+  "query_id": "KAT-K1",
+  "query": "Apakah RO merupakan RO wajib dan mengikat, ...?",
+  "top_k": [
+    {"peringkat": 1, "skor": 0.8476,
+     "bagian": "BAB II STANDAR PERENCANAAN DAN PENGANGGARAN",
+     "chunk_index": 22, "halaman": [5, 6],
+     "teks": "BAB II ... 1) Kategori 1 (K1) : RO Wajib ..."}
+  ]
+}</pre></div>
+    <div><span class="tag">OUTPUT (digabung dengan TOR)</span>
+<pre>// Masuk ke hasil KAT-K1 yang sama (Input 4)
+{
+  "query_id": "KAT-K1",
+  "status": "MATCH",
+  "reason": "TOR menyatakan RO merupakan RO yang bersifat wajib dan mengikat, sesuai dengan definisi dalam REF1.",
+  "citations": [{"evidence_id": "TOR1", "quote": "..."}]
+}
+
+// Aturan untuk acuan:
+// - masuk prompt sebagai REF1 (definisi kategori)
+// - sitasi hanya REF  → ditolak verifier
+// - tanpa TOR         → INSUFFICIENT_EVIDENCE → kategori 0</pre>
+      <p style="color:var(--mute);font-size:15px;margin-top:10px">Alasan model menyebut "definisi dalam REF1": acuan dipakai sebagai pembanding, bukan sebagai bukti tentang RO.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="no">18</div>
+  <h2>Hasil run v12</h2>
+  <table>
+    <tr><th>Ukuran</th><th>CAA.001 (TOR)</th><th>AEC.001 (TOR + RAB)</th></tr>
+    <tr><td>Lolos verifier</td><td class="mid">3/4 (75%)</td><td class="ok">6/7 (86%)</td></tr>
+    <tr><td>Lolos di jawaban pertama</td><td class="bad">2/4</td><td class="mid">4/7</td></tr>
+    <tr><td>Galat utama</td><td colspan="2">Kutipan tidak persis (6 dari 10 galat)</td></tr>
+    <tr><td>Cek aplikasi FAIL tidak di-PASS</td><td>–</td><td class="ok">2/2</td></tr>
+    <tr><td>S2</td><td>K1 MATCH</td><td>K1 MATCH</td></tr>
+    <tr><td>Waktu per panggilan</td><td>32 s</td><td>27 s</td></tr>
+    <tr><td>Label manual (<code>GEN-II.B.2</code>)</td><td class="bad">0/1</td><td>–</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="no">19</div>
+  <h2>Apakah masalah sudah terselesaikan?</h2>
+  <table>
+    <tr><th>Masalah atau tantangan</th><th>Status</th><th>Keterangan</th></tr>
+    <tr><td>Reviu manual lambat</td><td class="mid">Sebagian</td><td>Satu reviu sekitar 3–5 menit, tapi masih perlu dicek manusia</td></tr>
+    <tr><td>Halusinasi kutipan</td><td class="ok">Tertangani</td><td>Verifier menolak kutipan yang tidak persis</td></tr>
+    <tr><td>Hitungan SBM/BAS</td><td class="ok">Tertangani</td><td>Dihitung aplikasi; model tidak bisa PASS saat FAIL</td></tr>
+    <tr><td>Input berubah-ubah</td><td class="ok">Tertangani</td><td>Loader menormalkan format</td></tr>
+    <tr><td>GT bocor</td><td class="ok">Tertangani</td><td>Field GT dibuang, dicek contract check</td></tr>
+    <tr><td>Penilaian seragam dan benar</td><td class="bad">Belum</td><td>Qwen 3B tidak stabil antar run, 1 dari 3 jawaban perlu retry</td></tr>
+    <tr><td>Akurasi terukur</td><td class="bad">Belum</td><td>GT GEN-* dan K1–K4 belum ada</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="no">20</div>
+  <h2>Masalah konteks yang ditemukan</h2>
+  <p class="lead">LLM gagal bukan hanya karena modelnya kecil. Sering karena konteks yang diterima kurang tepat.</p>
+  <table>
+    <tr><th>Gejala</th><th>Contoh nyata</th><th>Penyebab</th></tr>
+    <tr><td>Bukti benar ada, tapi jawaban salah</td><td><code>GEN-II.B.2</code> CAA.001: tabel risiko ada di <code>TOR1</code>, hasil NOT_PASS (v11) dan gagal verifier (v12)</td><td>Tabel dipecah per baris, model tidak melihat tabel utuh</td></tr>
+    <tr><td>Kutipan diubah</td><td>6 dari 10 galat v12 adalah <code>QUOTE_NOT_IN_EVIDENCE</code></td><td>Model 3B meringkas atau menggabungkan kalimat</td></tr>
+    <tr><td>Kutipan sah tapi tidak relevan</td><td><code>GEN-IV.C.1</code>: mengutip baris transport, padahal yang melanggar konsumsi rapat</td><td>Baris yang melanggar tidak ada di Top-K</td></tr>
+    <tr><td>Menyalin petunjuk sebagai alasan</td><td>S2 v11: alasan K1–K3 menyalin kalimat prompt, hasil K4</td><td>Kalimat petunjuk di prompt terlalu mirip jawaban</td></tr>
+    <tr><td>Hasil berbeda antar dokumen</td><td><code>GEN-II.A.1</code>: PASS di CAA, INSUFFICIENT di AEC</td><td>Top-K tidak memuat bagian yang relevan</td></tr>
+    <tr><td>Pertanyaan majemuk</td><td><code>GEN-II.B.1</code> menanyakan 6 aspek sekaligus</td><td>Model menjawab sebagian aspek saja</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="no">21</div>
+  <h2>Solusi: agar LLM memahami konteks</h2>
+  <div class="grid g2">
+    <div class="card"><span class="tag">Sudah</span><h3>Bukti diberi identitas</h3><p>Tiap potongan punya ID, peran, judul bagian, dan halaman: <code>[TOR1] role=TOR location=J. Manajemen Risiko</code>. Model tahu asal setiap kalimat.</p></div>
+    <div class="card"><span class="tag">Sudah</span><h3>Jendela relevan</h3><p>Potongan panjang tidak dipotong dari awal. Diambil 1200 karakter yang paling banyak memuat kata dari pertanyaan.</p></div>
+    <div class="card"><span class="tag">Sudah</span><h3>Peran dipisah</h3><p>TOR dan RAB adalah bukti. Acuan hanya definisi aturan. Acuan dibuang lebih dulu kalau prompt terlalu panjang.</p></div>
+    <div class="card"><span class="tag">Sudah</span><h3>Angka dibacakan</h3><p>Hasil cek SBM dan BAS dimasukkan sebagai fakta final. Model tidak perlu menghitung.</p></div>
+    <div class="card"><span class="tag">Sudah</span><h3>Umpan balik saat retry</h3><p>Kalau gagal, model diberi tahu kesalahannya, misalnya "kutipan tidak persis", lalu diminta menjawab ulang.</p></div>
+    <div class="card"><span class="tag">Sudah</span><h3>Prompt netral</h3><p>Kalimat petunjuk S2 diganti agar tidak disalin sebagai alasan. Hasil S2 berubah dari K4 (v11) ke K1 (v12).</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="no">22</div>
+  <h2>Solusi berikutnya</h2>
+  <table>
+    <tr><th>Solusi</th><th>Masalah yang diatasi</th><th>Pemilik</th></tr>
+    <tr><td>Pecah pertanyaan majemuk jadi sub-poin (misal 5W+1H jadi 6 cek), lalu digabung</td><td>Model menjawab sebagian aspek</td><td>Tim LLM</td></tr>
+    <tr><td>Tabel dikirim utuh beserta judul kolom, bukan per baris</td><td>Tabel risiko tidak terbaca</td><td>Tim retrieval + LLM</td></tr>
+    <tr><td>Baris RAB yang ditandai FAIL oleh aplikasi wajib ikut dalam evidence</td><td>Kutipan tidak relevan</td><td>Tim LLM</td></tr>
+    <tr><td>Contoh jawaban benar dalam prompt (1–2 contoh pendek)</td><td>Format kutipan dan alasan</td><td>Tim LLM</td></tr>
+    <tr><td>Model memilih kalimat dengan nomor, bukan menyalin teks</td><td>Kutipan diubah</td><td>Tim LLM</td></tr>
+    <tr><td>Model lebih besar: Qwen2.5-7B 4-bit</td><td>Penalaran lemah, hasil tidak stabil</td><td>Tim LLM</td></tr>
+    <tr><td>Rubrik resmi per kriteria (kapan PASS, kapan NOT_PASS)</td><td>Pertanyaan multitafsir</td><td>ROCAN</td></tr>
+    <tr><td>Metadata TOR lengkap (halaman, judul, RO, program)</td><td>Konteks dokumen kurang</td><td>Tim retrieval</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="no">23</div>
+  <h2>Pertanyaan terbuka untuk tim lain</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Tim retrieval</h3>
+      <ul>
+        <li>Kapan Top-K RAB resmi tersedia?</li>
+        <li>Bisakah tabel dikirim utuh dan <code>halaman</code> TOR diisi?</li>
+        <li><code>skor_jenis</code> cosine tapi <code>urutan_oleh</code> bm25: mana yang benar?</li>
+        <li><code>top_k_n</code> int atau string?</li>
+      </ul></div>
+    <div class="card"><h3>ROCAN dan tim chunking</h3>
+      <ul>
+        <li>Kapan GT untuk <code>GEN-*</code> dan K1–K4 tersedia?</li>
+        <li>Mana XLSX <code>Screening 2 baru</code> resmi?</li>
+        <li>Penomoran resmi: <code>II.B.x</code> atau <code>II.C.x</code>?</li>
+        <li>Apa rubrik PASS/NOT_PASS per kriteria?</li>
+      </ul></div>
+    <div class="card"><h3>Backend</h3>
+      <ul>
+        <li>Format akhir <code>hasil_ai</code>: apakah cukup <code>kategori_urgensi: {rekomendasi, justifikasi}</code>?</li>
+        <li>Bagaimana <code>technical_status</code> dan kategori 0 ditampilkan?</li>
+      </ul></div>
+    <div class="card"><h3>Aplikasi</h3>
+      <ul>
+        <li>57 baris SBM belum dicek: siapa memetakan tabel SBM lengkap?</li>
+        <li>Pemetaan kota ke provinsi untuk SBM: dari sumber mana?</li>
+      </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="no">24</div>
+  <h2>Kesimpulan</h2>
+  <ol>
+    <li>Pipeline sudah jalan end-to-end untuk S1 dan S2, termasuk jalur RAB.</li>
+    <li>Pengaman bekerja: kutipan palsu ditolak, dan model tidak bisa meloloskan pelanggaran SBM.</li>
+    <li>Model 3B belum cukup andal untuk keputusan substansi.</li>
+    <li>Akurasi belum bisa diklaim sampai GT tersedia.</li>
+  </ol>
+  <h3 style="margin-top:24px">Langkah berikut</h3>
+  <ul>
+    <li>Uji Qwen2.5-7B 4-bit dan bandingkan dengan 3B.</li>
+    <li>Minta GT GEN-* dan K1–K4, Top-K RAB resmi, dan XLSX Screening 2 baru.</li>
+    <li>Tambah 10–20 label manual sebagai ukuran sementara.</li>
+  </ul>
+  <div class="key">Masalah keamanan sudah tertangani. Masalah ketepatan penilaian belum.</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+﻿# =============================================================================
+# Sistem Ulasan TOR dan RAB â€” Backend Dependencies
+# Semua versi di-pin untuk reproducibility.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Web Framework
+# -----------------------------------------------------------------------------
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12          # Required untuk file upload di FastAPI
+
+# -----------------------------------------------------------------------------
+# Database â€” Relasional
+# -----------------------------------------------------------------------------
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10           # PostgreSQL adapter
+
+# -----------------------------------------------------------------------------
+# Task Queue
+# -----------------------------------------------------------------------------
+celery==5.4.0
+redis==5.2.1                      # Redis client (broker + result backend)
+kombu==5.4.2                      # Messaging library (digunakan Celery)
+
+# -----------------------------------------------------------------------------
+# Vector Database
+# -----------------------------------------------------------------------------
+qdrant-client==1.12.1
+
+# -----------------------------------------------------------------------------
+# Retrieval screening (chunking TOR + hybrid dense/BM25)
+# -----------------------------------------------------------------------------
+llama-index-core==0.14.26         # SentenceSplitter, TextNode (chunking.py, retrieval_engine.py)
+rank-bm25==0.2.2                  # BM25 untuk search_mode hybrid/bm25 (qdrant_acuan.py)
+
+# -----------------------------------------------------------------------------
+# Document Processing (Docling â€” PDF extraction + HybridChunker)
+# -----------------------------------------------------------------------------
+docling==2.95.0
+easyocr==1.7.2                     # OCR engine untuk Docling (EasyOcrOptions)
+pypdfium2==5.14.0                  # Memotong PDF panjang per 100 halaman sebelum dikirim ke Doclingo
+
+# -----------------------------------------------------------------------------
+# Machine Learning â€” Embedding
+# -----------------------------------------------------------------------------
+sentence-transformers==3.3.1
+torch==2.7.1                      # Python 3.13-compatible; CPU wheel supplied via Dockerfile PyTorch index.
+transformers==4.57.6              # >=4.49.0 required for rt_detr_v2 (docling-ibm-models layout model)
+tokenizers==0.22.2
+
+# -----------------------------------------------------------------------------
+# Ekstraksi dan pemeriksaan berbasis aturan milik Tim A (backend/third_party/tima)
+# opencv, numpy, pandas, pillow, lxml, openpyxl, tabulate, pypdfium2 sudah dibawa paket lain di atas.
+# id-location-ner sengaja tidak dipasang (menarik pustaka NLP berat); Tim A menyediakan cadangannya.
+# -----------------------------------------------------------------------------
+pdfplumber==0.11.9                # ekstraksi teks dan tabel PDF (TOR dan RAB); 0.11.10+ butuh pypdfium2>=5.15.2
+pytesseract==0.3.13               # OCR halaman pindai; butuh biner tesseract-ocr + bahasa ind (lihat Dockerfile)
+thefuzz==0.22.1                   # pencocokan uraian SBM
+babel==2.19.0                     # nama negara berbahasa Indonesia (uang harian luar negeri, checklist_rab v3.2)
+geonamescache==3.0.2              # nama kota -> negara (uang harian luar negeri, checklist_rab v3.2)
+
+# -----------------------------------------------------------------------------
+# HTTP Client (Docling API calls, Ollama)
+# -----------------------------------------------------------------------------
+httpx==0.28.1
+requests==2.34.2                  # diimpor ekstraktor TOR Tim A (third_party/tima, v23.8)
+
+# -----------------------------------------------------------------------------
+# LLM Providers
+# -----------------------------------------------------------------------------
+openai==1.57.2                    # OpenAI GPT-4o
+
+# -----------------------------------------------------------------------------
+# Autentikasi dan Keamanan
+# -----------------------------------------------------------------------------
+python-jose[cryptography]==3.3.0  # JWT encoding/decoding
+passlib[bcrypt]==1.7.4            # Password hashing dengan bcrypt
+bcrypt==4.0.1                     # Pinned: passlib 1.7.4 tidak kompatibel dengan bcrypt >=4.1
+
+# -----------------------------------------------------------------------------
+# Konfigurasi
+# -----------------------------------------------------------------------------
+pydantic==2.11.7
+pydantic-settings==2.6.1          # Pydantic v2 BaseSettings; sistem ini menggunakan versi ini
+                                   # (docling-core membutuhkan >=2.14.0 â€” upgrade jika docling diinstal ulang)
+python-dotenv==1.0.1
+
+# -----------------------------------------------------------------------------
+# File Processing
+# -----------------------------------------------------------------------------
+openpyxl==3.1.5                   # Parsing file .xlsx (checklist)
+
+# -----------------------------------------------------------------------------
+# Testing
+# -----------------------------------------------------------------------------
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+httpx==0.28.1                     # Juga digunakan oleh pytest (TestClient async)
+hypothesis==6.122.3               # Property-based testing
+
+# -----------------------------------------------------------------------------
+# Development / Code Quality
+# -----------------------------------------------------------------------------
+ruff==0.8.3                       # Linter dan formatter Python

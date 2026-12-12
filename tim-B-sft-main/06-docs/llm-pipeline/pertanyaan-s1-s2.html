@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pertanyaan Screening 1 dan 2</title>
+<style>
+  :root{--bg:#f6f5f1;--ink:#1d2327;--mute:#5d666b;--line:#c9c7bd;--head:#ecebe4;--ok:#dcefe2;--mid:#f3e8d4;--bad:#f3d9d4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:1000px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:24px;margin:0 0 4px}
+  h2{font-size:18px;margin:32px 0 8px}
+  .sub{color:var(--mute);margin:0 0 8px}
+  .wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--head);font-weight:600}
+  code{font:13px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.06);padding:1px 4px;border-radius:3px;white-space:nowrap}
+  .ok{background:var(--ok)} .mid{background:var(--mid)} .bad{background:var(--bad)}
+  .note{color:var(--mute);font-size:13px;margin:6px 0 0}
+  .key{border-left:3px solid #3b3f8f;padding:4px 12px;margin:10px 0;font-size:14px}
+  @media print{body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pertanyaan Screening 1 dan Screening 2</h1>
+  <p class="sub">Sumber: field <code>query</code> di file Top-K (<code>sft.zip</code> dan <code>sft-aec001.zip</code>). Notebook tidak membuat pertanyaan sendiri. <code>query_tor</code> tidak dipakai.</p>
+
+  <h2>1. Screening 1: menilai substansi</h2>
+  <p class="sub">Satu pertanyaan, satu jawaban. Pertanyaan saling lepas, tidak berurutan.</p>
+  <div class="wrap">
+  <table>
+    <tr><th>ID</th><th>Pertanyaan lengkap</th><th>Bukti wajib</th><th>Acuan pendukung</th><th>Cek aplikasi</th><th>Ada di</th></tr>
+    <tr><td><code>GEN-II.A.1</code></td><td>Apakah RO memiliki keterkaitan dengan PKPN, prioritas nasional, RPJMN, Renstra, RKP, serta arahan atau direktif Presiden (rapat terbatas, risalah sidang kabinet) dan arahan atau keputusan Menteri?</td><td>TOR</td><td>Kepmen</td><td>–</td><td>CAA.001, AEC.001</td></tr>
+    <tr><td><code>GEN-II.B.1</code></td><td>Apakah ada penjelasan Rincian Output dalam aspek 5W+1H (what, why, who, when, where, how), mencakup latar belakang atau dasar hukum, gambaran umum, penerima manfaat, metode pelaksanaan, tahapan dan waktu pelaksanaan dalam KAK/TOR?</td><td>TOR</td><td>Kepmen</td><td>–</td><td>CAA.001, AEC.001</td></tr>
+    <tr><td><code>GEN-II.B.2</code></td><td>Apakah ada penjelasan manajemen risiko program berupa identifikasi risiko, kejadian, kondisi, atau faktor yang berpotensi memengaruhi pencapaian output, beserta strategi mitigasi, penilaian risiko, dan indikasi risiko?</td><td>TOR</td><td>Kepmen</td><td>–</td><td>CAA.001, AEC.001</td></tr>
+    <tr><td><code>GEN-IV.A.1</code></td><td>Apakah RAB sudah menjelaskan kebutuhan anggaran dari TOR, berupa rincian biaya komponen yang menggambarkan kegiatan dalam TOR?</td><td>TOR + RAB</td><td>–</td><td><code>ARITHMETIC</code>, <code>RINCIAN_VOLUME</code></td><td>AEC.001</td></tr>
+    <tr><td><code>GEN-IV.B.1</code></td><td>Apakah penulisan kodefikasi dan klasifikasi belanja (kode akun) pada RAB sudah sesuai Bagan Akun Standar (BAS)?</td><td>RAB</td><td>BAS</td><td><code>BAS_CODE</code></td><td>AEC.001</td></tr>
+    <tr><td><code>GEN-IV.C.1</code></td><td>Apakah harga satuan pada RAB tidak melebihi Standar Biaya Masukan (SBM) tahun anggaran berjalan?</td><td>RAB</td><td>SBM</td><td><code>SBM_CAP</code></td><td>AEC.001</td></tr>
+  </table>
+  </div>
+  <p class="note">Jawaban: <code>PASS</code>, <code>NOT_PASS</code>, atau <code>INSUFFICIENT_EVIDENCE</code>. <code>PASS</code> ditolak bila cek aplikasi <code>FAIL</code>.</p>
+
+  <h2>2. Screening 2: menentukan kategori RO</h2>
+  <p class="sub">Ditanyakan berurutan, berhenti di jawaban <code>MATCH</code> pertama. Bukti wajib: TOR. Acuan: definisi kategori dari Kepmen.</p>
+  <div class="wrap">
+  <table>
+    <tr><th>Urutan</th><th>ID</th><th>Pertanyaan lengkap</th></tr>
+    <tr><td>1</td><td><code>KAT-K1</code></td><td>Apakah RO merupakan RO wajib dan mengikat, seperti arahan atau prioritas Presiden, belanja operasional dasar (gaji dan tunjangan, operasional dan pemeliharaan kantor), layanan inti PNBP, layanan publik esensial, atau Operational Maintenance (OM)?</td></tr>
+    <tr><td>2</td><td><code>KAT-K2</code></td><td>Apakah RO merupakan prioritas Menteri atau pengembangan layanan publik esensial, pendukung PNBP, kontrak multiyears atau tahun jamak, atau amanat Instruksi Presiden (Inpres) atau Peraturan Presiden (Perpres)?</td></tr>
+    <tr><td>3</td><td><code>KAT-K3</code></td><td>Apakah RO mendukung prioritas Presiden secara tidak langsung, atau terkait Renstra namun tidak memenuhi kriteria Kategori 1 maupun Kategori 2, atau merupakan layanan dukungan manajemen?</td></tr>
+    <tr><td>–</td><td><code>KAT-K4</code></td><td>Apakah RO tidak terkait dengan prioritas nasional, tugas dan fungsi Satuan Kerja (Satker), maupun kinerja strategis kementerian?</td></tr>
+  </table>
+  </div>
+  <p class="note">Jawaban per pertanyaan: <code>MATCH</code>, <code>NO_MATCH</code>, atau <code>INSUFFICIENT_EVIDENCE</code>.</p>
+
+  <h2>3. Alur keputusan Screening 2</h2>
+  <div class="wrap">
+  <table>
+    <tr><th>Kondisi</th><th>Kategori hasil</th><th><code>claim_status</code></th></tr>
+    <tr><td>K1 MATCH</td><td>1</td><td rowspan="4">Sesuai bila sama dengan klaim Satker, Tidak Sesuai atau perlu revisi bila beda, Klaim belum ada bila klaim kosong</td></tr>
+    <tr><td>K1 NO_MATCH, K2 MATCH</td><td>2</td></tr>
+    <tr><td>K1, K2 NO_MATCH, K3 MATCH</td><td>3</td></tr>
+    <tr><td>K1–K3 semua NO_MATCH</td><td>4 (fallback)</td></tr>
+    <tr class="bad"><td>Ada INSUFFICIENT_EVIDENCE atau error sebelum MATCH</td><td>0 (reviu manual)</td><td>Terjadi Kesalahan pada proses</td></tr>
+  </table>
+  </div>
+  <div class="key">Klaim Satker tidak masuk prompt. Bukti kurang tidak sama dengan tidak cocok, jadi tidak boleh menjadi K4.</div>
+
+  <h2>4. Perbedaan Screening 1 dan 2</h2>
+  <div class="wrap">
+  <table>
+    <tr><th>Aspek</th><th>Screening 1</th><th>Screening 2</th></tr>
+    <tr><td>Tujuan</td><td>Kualitas isi TOR dan RAB</td><td>Kategori prioritas RO</td></tr>
+    <tr><td>Jawaban</td><td>PASS / NOT_PASS / INSUFFICIENT</td><td>MATCH / NO_MATCH / INSUFFICIENT</td></tr>
+    <tr><td>Urutan</td><td>Bebas, saling lepas</td><td>K1 → K2 → K3</td></tr>
+    <tr><td>Dokumen</td><td>TOR dan RAB</td><td>TOR saja</td></tr>
+    <tr><td>Acuan</td><td>Kepmen, SBM, BAS</td><td>Kepmen (definisi kategori)</td></tr>
+    <tr><td>Cek aplikasi</td><td>Ada untuk <code>GEN-IV.*</code></td><td>Tidak ada</td></tr>
+    <tr><td>Output</td><td>Satu hasil per kriteria</td><td>Satu kategori per reviu</td></tr>
+  </table>
+  </div>
+
+  <h2>5. Kelemahan pertanyaan saat ini</h2>
+  <div class="wrap">
+  <table>
+    <tr><th>Masalah</th><th>Contoh</th><th>Usulan</th></tr>
+    <tr><td>Pertanyaan majemuk</td><td><code>GEN-II.B.1</code> menanyakan 6 aspek; <code>KAT-K1</code> menyebut 5 jenis RO</td><td>Pecah jadi sub-cek, lalu digabung</td></tr>
+    <tr><td>Belum ada rubrik resmi</td><td>5W+1H baru 4 dari 6: PASS atau NOT_PASS?</td><td>Minta rubrik ke ROCAN</td></tr>
+    <tr><td>Batas kategori tumpang tindih</td><td>"Prioritas Presiden" di K1, "amanat Perpres" di K2, "prioritas Presiden tidak langsung" di K3</td><td>Minta definisi pembeda dan contoh per kategori</td></tr>
+    <tr><td>Penomoran belum pasti</td><td><code>II.B.x</code> atau <code>II.C.x</code></td><td>Konfirmasi ke ROCAN</td></tr>
+    <tr><td>Sumber teks S2 sementara</td><td>XLSX <code>Screening 2 baru</code> belum diterima</td><td>Ganti dengan teks resmi saat tersedia</td></tr>
+  </table>
+  </div>
+</main>
+</body>
+</html>

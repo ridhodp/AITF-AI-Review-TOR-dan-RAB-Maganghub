@@ -1,0 +1,271 @@
+[{"stream_name":"stderr","time":11.743163822,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.743238995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.743246387,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.743250735,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.514797592,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.514856882,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.514865443,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.514869498,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.991724392,"data":"name, memory.total [MiB]\r\n"}
+,{"stream_name":"stdout","time":13.991790914,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":13.991796803,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":42.130460894,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":42.130502804,"data":"bigframes 2.51.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\r\n"}
+,{"stream_name":"stdout","time":42.130510646,"data":"cudf-cu13 26.6.0 requires pyarrow\u003c24,\u003e=19.0.0, but you have pyarrow 26.0.1 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":72.205047727,"data":"\u001b[0mtorch 2.11.0+cu130 | transformers 5.23.0 | trl 1.18.0 | peft 0.21.3\n"}
+,{"stream_name":"stdout","time":72.205089359,"data":"GPU: Tesla T4 16 GB\n"}
+,{"stream_name":"stdout","time":72.291285471,"data":"bf16 didukung GPU ini: True (T4 = False -\u003e training pakai fp16)\n"}
+,{"stream_name":"stdout","time":72.291328288,"data":"liger-kernel: True\n"}
+,{"stream_name":"stderr","time":72.656986887,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stderr","time":72.657171063,"data":"\n"}
+,{"stream_name":"stderr","time":72.657182561,"data":"Note: Environment variable`HF_TOKEN` is set and is the current active token independently from the token you've just configured.\n"}
+,{"stream_name":"stdout","time":72.858279051,"data":"HF token terpasang\n"}
+,{"stream_name":"stdout","time":73.032234354,"data":"train.jsonl OK\n"}
+,{"stream_name":"stdout","time":73.032275599,"data":"val.jsonl OK\n"}
+,{"stream_name":"stdout","time":73.032283083,"data":"test.jsonl OK\n"}
+,{"stream_name":"stdout","time":73.032288578,"data":"train_meta.jsonl OK\n"}
+,{"stream_name":"stdout","time":73.032294034,"data":"val_meta.jsonl OK\n"}
+,{"stream_name":"stdout","time":73.032299706,"data":"test_meta.jsonl OK\n"}
+,{"stream_name":"stdout","time":77.073038398,"data":"train  3919 baris | 7555 butir dinilai | logis 4549 / tidak logis 3006\n"}
+,{"stream_name":"stdout","time":77.073097872,"data":"val    2540 baris | 4076 butir dinilai | logis 3447 / tidak logis 629\n"}
+,{"stream_name":"stdout","time":77.0731055,"data":"test   2389 baris | 3735 butir dinilai | logis 3088 / tidak logis 647\n"}
+,{"stream_name":"stdout","time":77.073110807,"data":"group/unit: ['Biaya yang Diperlukan', 'Kurun Waktu Pencapaian Keluaran', 'Latar Belakang', 'Manajemen Risiko', 'Penerima Manfaat', 'Strategi Pencapaian Keluaran']\n"}
+,{"stream_name":"stdout","time":77.073129193,"data":"contoh jawaban: {\"I.N.1\": {\"logis\": true, \"alasan\": \"Bagian ini menyebut 'Penerima manfaat adalah masyarakat di wilayah terpencil dan penyelenggara' sebagai penerima yang jelas.\", \"saran\": \"\"}}\n"}
+,{"stream_name":"stdout","time":88.163068045,"data":"train median   938  p95  1538  maks  5463  \u003e MAX_LEN: 3\n"}
+,{"stream_name":"stdout","time":92.236731749,"data":"val   median   760  p95  1438  maks  4480  \u003e MAX_LEN: 4\n"}
+,{"stream_name":"stdout","time":95.975202452,"data":"test  median   764  p95  1533  maks  3193  \u003e MAX_LEN: 0\n"}
+,{"stream_name":"stdout","time":95.975248754,"data":"PERINGATAN: 3 baris train \u003e MAX_LEN dibuang\n"}
+,{"stream_name":"stdout","time":95.975275459,"data":"PERINGATAN: 4 baris val \u003e MAX_LEN dibuang\n"}
+,{"stream_name":"stdout","time":95.975279638,"data":"train 3916 baris | val (eval selama training) 396 baris\n"}
+,{"stream_name":"stdout","time":97.986651833,"data":"langkah per epoch: 245 | total: 735\n"}
+,{"stream_name":"stdout","time":144.145419154,"data":"parameter tidak didukung versi ini (diabaikan): ['group_by_length']\n"}
+,{"stream_name":"stderr","time":144.146579125,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":144.146596751,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":144.146601505,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.\n"}
+,{"stream_name":"stderr","time":144.146606119,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":144.146610386,"data":"\n"}
+,{"stream_name":"stderr","time":144.146775382,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":144.146782058,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":144.146786508,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.\n"}
+,{"stream_name":"stderr","time":144.146790981,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":144.979690825,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":144.979732107,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":144.979738579,"data":"\n"}
+,{"stream_name":"stderr","time":144.979743677,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":144.979749125,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":154.155467688,"data":"/tmp/ipykernel_23/1114415050.py:47: FutureWarning: `use_liger_kernel=True` is deprecated and will be removed in v2.0.0. Use the Hub kernels instead, with `model_init_kwargs={\"use_kernels\": True}`.\n"}
+,{"stream_name":"stderr","time":154.155507798,"data":"  return SFTTrainer(**kw)\n"}
+,{"stream_name":"stderr","time":154.155512891,"data":"\n"}
+,{"stream_name":"stderr","time":154.155527732,"data":"/tmp/ipykernel_23/1114415050.py:47: FutureWarning: `use_liger_kernel=True` is deprecated and will be removed in v2.0.0. Use the Hub kernels instead, with `model_init_kwargs={\"use_kernels\": True}`.\n"}
+,{"stream_name":"stderr","time":154.155532224,"data":"  return SFTTrainer(**kw)\n"}
+,{"stream_name":"stderr","time":161.423618036,"data":"Backend impl 'liger_kernel.ops.backends._cutedsl.rope' for op 'rope' could not be imported: ImportError: cutedsl backend requires the NVIDIA CUTLASS Python DSL (CuTe DSL). Install it with `pip install nvidia-cutlass-dsl`, or when installing Liger-Kernel use `pip install 'liger-kernel[cutedsl]'`.\n"}
+,{"stream_name":"stderr","time":161.423655878,"data":"\n"}
+,{"stream_name":"stderr","time":161.423659328,"data":"Backend impl 'liger_kernel.ops.backends._cutedsl.rope' for op 'rope' could not be imported: ImportError: cutedsl backend requires the NVIDIA CUTLASS Python DSL (CuTe DSL). Install it with `pip install nvidia-cutlass-dsl`, or when installing Liger-Kernel use `pip install 'liger-kernel[cutedsl]'`.\n"}
+,{"stream_name":"stderr","time":161.431256332,"data":"Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.13/dist-packages/triton/language/math.py)\n"}
+,{"stream_name":"stderr","time":161.431316254,"data":"\n"}
+,{"stream_name":"stderr","time":161.431321754,"data":"Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.13/dist-packages/triton/language/math.py)\n"}
+,{"stream_name":"stdout","time":185.983309532,"data":"[step 1/3] puncak memori GPU 11.8 GB\n"}
+,{"stream_name":"stdout","time":221.874414656,"data":"SMOKE TEST OK - puncak memori 11.8 GB, 22.4 detik/langkah untuk batch terpanjang (~3761 token)\n"}
+,{"stream_name":"stdout","time":221.874478876,"data":"Perkiraan kasar training penuh: ~605 menit (+ eval berkala)\n"}
+,{"stream_name":"stdout","time":226.678755832,"data":"parameter tidak didukung versi ini (diabaikan): ['group_by_length']\n"}
+,{"stream_name":"stderr","time":226.679552865,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":226.679573299,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":226.679579055,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.\n"}
+,{"stream_name":"stderr","time":226.679584329,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":226.679589152,"data":"\n"}
+,{"stream_name":"stderr","time":226.679593571,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":226.679598553,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":226.679621451,"data":"/usr/local/lib/python3.13/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.\n"}
+,{"stream_name":"stderr","time":226.67962564,"data":"  warnings.warn(f\"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.\", FutureWarning)\n"}
+,{"stream_name":"stderr","time":227.460366354,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":227.460404677,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":227.460409524,"data":"\n"}
+,{"stream_name":"stderr","time":227.460413453,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3303: FutureWarning: `is_gradient_checkpointing` is deprecated and will be removed in v6. Use `is_activation_checkpointing` instead.\n"}
+,{"stream_name":"stderr","time":227.460418176,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":261.207890653,"data":"/tmp/ipykernel_23/1114415050.py:47: FutureWarning: `use_liger_kernel=True` is deprecated and will be removed in v2.0.0. Use the Hub kernels instead, with `model_init_kwargs={\"use_kernels\": True}`.\n"}
+,{"stream_name":"stderr","time":261.20798195,"data":"  return SFTTrainer(**kw)\n"}
+,{"stream_name":"stderr","time":261.207989007,"data":"\n"}
+,{"stream_name":"stderr","time":261.207994228,"data":"/tmp/ipykernel_23/1114415050.py:47: FutureWarning: `use_liger_kernel=True` is deprecated and will be removed in v2.0.0. Use the Hub kernels instead, with `model_init_kwargs={\"use_kernels\": True}`.\n"}
+,{"stream_name":"stderr","time":261.208019191,"data":"  return SFTTrainer(**kw)\n"}
+,{"stream_name":"stdout","time":306.719412601,"data":"[step 1/735] puncak memori GPU 10.6 GB\n"}
+,{"stream_name":"stdout","time":474.113936836,"data":"[step 5/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":2266.209754479,"data":"[step 50/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":4352.988888616,"data":"[step 100/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":6725.341593783,"data":"[step 150/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":8747.505767317,"data":"[step 200/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":11035.975748214,"data":"[step 250/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":13055.686054705,"data":"[step 300/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":15368.48131396,"data":"[step 350/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":17440.533892415,"data":"[step 400/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":19716.394404891,"data":"[step 450/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":21764.160106777,"data":"[step 500/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":24105.74257357,"data":"[step 550/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":26181.541688681,"data":"[step 600/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":28479.195964476,"data":"[step 650/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":30479.264310554,"data":"[step 700/735] puncak memori GPU 12.2 GB\n"}
+,{"stream_name":"stdout","time":32401.207307982,"data":"selesai dalam 536 menit; puncak memori 12.2 GB\n"}
+,{"stream_name":"stdout","time":32401.44185593,"data":"adapter (checkpoint terbaik menurut eval_loss) disimpan ke /kaggle/working/qwen3-4b-perbutir-lora/final_adapter\n"}
+,{"stream_name":"stderr","time":32401.961635244,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3280: FutureWarning: `gradient_checkpointing_disable` is deprecated and will be removed in v6. Use `activation_checkpointing_disable` instead.\n"}
+,{"stream_name":"stderr","time":32401.961680325,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":32401.961685126,"data":"\n"}
+,{"stream_name":"stderr","time":32401.961688903,"data":"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3280: FutureWarning: `gradient_checkpointing_disable` is deprecated and will be removed in v6. Use `activation_checkpointing_disable` instead.\n"}
+,{"stream_name":"stderr","time":32401.961693112,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":32454.330483262,"data":"FT 8/2389  0.9 menit, sisa ~259.7 menit\n"}
+,{"stream_name":"stdout","time":32857.604387466,"data":"FT 88/2389  7.6 menit, sisa ~198.6 menit\n"}
+,{"stream_name":"stdout","time":33216.771241775,"data":"FT 168/2389  13.6 menit, sisa ~179.5 menit\n"}
+,{"stream_name":"stdout","time":33569.266074679,"data":"FT 248/2389  19.5 menit, sisa ~168.0 menit\n"}
+,{"stream_name":"stdout","time":33913.417166002,"data":"FT 328/2389  25.2 menit, sisa ~158.3 menit\n"}
+,{"stream_name":"stdout","time":34238.928929048,"data":"FT 408/2389  30.6 menit, sisa ~148.7 menit\n"}
+,{"stream_name":"stdout","time":34538.912225672,"data":"FT 488/2389  35.6 menit, sisa ~138.7 menit\n"}
+,{"stream_name":"stdout","time":34798.461963055,"data":"FT 568/2389  39.9 menit, sisa ~128.1 menit\n"}
+,{"stream_name":"stdout","time":35059.689766896,"data":"FT 648/2389  44.3 menit, sisa ~119.0 menit\n"}
+,{"stream_name":"stdout","time":35277.439371215,"data":"FT 728/2389  47.9 menit, sisa ~109.3 menit\n"}
+,{"stream_name":"stdout","time":35474.673201994,"data":"FT 808/2389  51.2 menit, sisa ~100.2 menit\n"}
+,{"stream_name":"stdout","time":35602.218398449,"data":"FT 888/2389  53.3 menit, sisa ~90.2 menit\n"}
+,{"stream_name":"stdout","time":35735.189356313,"data":"FT 968/2389  55.6 menit, sisa ~81.6 menit\n"}
+,{"stream_name":"stdout","time":35869.422662708,"data":"FT 1048/2389  57.8 menit, sisa ~73.9 menit\n"}
+,{"stream_name":"stdout","time":36004.752316642,"data":"FT 1128/2389  60.0 menit, sisa ~67.1 menit\n"}
+,{"stream_name":"stdout","time":36135.423361921,"data":"FT 1208/2389  62.2 menit, sisa ~60.8 menit\n"}
+,{"stream_name":"stdout","time":36265.490062492,"data":"FT 1288/2389  64.4 menit, sisa ~55.0 menit\n"}
+,{"stream_name":"stdout","time":36393.616293767,"data":"FT 1368/2389  66.5 menit, sisa ~49.7 menit\n"}
+,{"stream_name":"stdout","time":36512.593969185,"data":"FT 1448/2389  68.5 menit, sisa ~44.5 menit\n"}
+,{"stream_name":"stdout","time":36625.088310451,"data":"FT 1528/2389  70.4 menit, sisa ~39.7 menit\n"}
+,{"stream_name":"stdout","time":36735.740566879,"data":"FT 1608/2389  72.2 menit, sisa ~35.1 menit\n"}
+,{"stream_name":"stdout","time":36824.500700786,"data":"FT 1688/2389  73.7 menit, sisa ~30.6 menit\n"}
+,{"stream_name":"stdout","time":36907.116773308,"data":"FT 1768/2389  75.1 menit, sisa ~26.4 menit\n"}
+,{"stream_name":"stdout","time":36987.100285674,"data":"FT 1848/2389  76.4 menit, sisa ~22.4 menit\n"}
+,{"stream_name":"stdout","time":37055.77355928,"data":"FT 1928/2389  77.6 menit, sisa ~18.5 menit\n"}
+,{"stream_name":"stdout","time":37131.910470584,"data":"FT 2008/2389  78.8 menit, sisa ~15.0 menit\n"}
+,{"stream_name":"stdout","time":37199.476685184,"data":"FT 2088/2389  80.0 menit, sisa ~11.5 menit\n"}
+,{"stream_name":"stdout","time":37271.163207936,"data":"FT 2168/2389  81.2 menit, sisa ~8.3 menit\n"}
+,{"stream_name":"stdout","time":37342.591406263,"data":"FT 2248/2389  82.3 menit, sisa ~5.2 menit\n"}
+,{"stream_name":"stdout","time":37407.358470622,"data":"FT 2328/2389  83.4 menit, sisa ~2.2 menit\n"}
+,{"stream_name":"stdout","time":37458.750597537,"data":"FT 2389/2389  84.3 menit, sisa ~0.0 menit\n"}
+,{"stream_name":"stdout","time":37458.750645643,"data":"\n"}
+,{"stream_name":"stdout","time":37458.75065181,"data":" Qwen3-4B + LoRA (fine-tune) \n"}
+,{"stream_name":"stdout","time":37458.750656618,"data":"Baris tak terparse: 0/2389 | butir tak terbaca: 0/3735\n"}
+,{"stream_name":"stdout","time":37458.750662051,"data":"TINGKAT DOKUMEN (447 TOR): akurasi 100.0% | precision REVISI 100.0% | recall REVISI 100.0% | F1 100.0%\n"}
+,{"stream_name":"stdout","time":37458.750667139,"data":"   gold LOLOS -\u003e pred LOLOS 223, pred REVISI 0\n"}
+,{"stream_name":"stdout","time":37458.750672346,"data":"   gold REVISI -\u003e pred REVISI 224, pred LOLOS 0\n"}
+,{"stream_name":"stdout","time":37458.750677353,"data":"\n"}
+,{"stream_name":"stdout","time":37458.750681841,"data":"PER BUTIR (kelas positif = TIDAK logis):\n"}
+,{"stream_name":"stdout","time":37458.752550472,"data":"PER METODE (ASLI/INDUK = unsur benar; lainnya = jenis kerusakan):\n"}
+,{"stream_name":"stdout","time":37458.807337629,"data":"prediksi \u0026 metrik disimpan ke /kaggle/working/qwen3-4b-perbutir-lora\n"}
+,{"stream_name":"stdout","time":37458.840356759,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":37458.840391159,"data":"Tahapan dan Waktu Pelaksanaan | gold logis=False (TUKAR_DOKUMEN) | prediksi logis=True | haiku5.5:Uji Kelayakan Layanan Internet Satelit di Wilayah T\n"}
+,{"stream_name":"stdout","time":37458.840397666,"data":"ISI: Strategi Pencapaian Keluaran\n"}
+,{"stream_name":"stdout","time":37458.84040199,"data":"## A. Metode Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840406334,"data":"Penerima manfaat adalah pemerintah daerah dan masyarakat di wilayah terluar yang memperoleh rekomendasi layanan.\n"}
+,{"stream_name":"stdout","time":37458.840410686,"data":"\n"}
+,{"stream_name":"stdout","time":37458.840415033,"data":"## B. Tahapan dan Waktu Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840419149,"data":"| No | Tahapan | Bulan ke (2026) |\n"}
+,{"stream_name":"stdout","time":37458.840423306,"data":"| --- | --- | --- |\n"}
+,{"stream_name":"stdout","time":37458.840427242,"data":"| 1 | Pemeriksaan kesiapan infrastruktur | 1, 2 |\n"}
+,{"stream_name":"stdout","time":37458.840431439,"data":"| 2 | Uji fungsional sistem | 3, 4, 5 |\n"}
+,{"stream_name":"stdout","time":37458.840435436,"data":"| 3 | Simulasi transaksi dan uji keamanan | 6, 7, 8 |\n"}
+,{"stream_name":"stdout","time":37458.840439577,"data":"| 4 | Penerbitan hasil uji | 9 |\n"}
+,{"stream_name":"stdout","time":37458.840443721,"data":"\n"}
+,{"stream_name":"stdout","time":37458.840449114,"data":"Simulasi transaksi dan uji keamanan dilaksanakan pada Juni sampai Agustus 2026 bersama bank daerah.\n"}
+,{"stream_name":"stdout","time":37458.84045541,"data":"JAWABAN MODEL: {\"I.O.2\": {\"logis\": false, \"alasan\": \"Isi bagian 'Penerima manfaat adalah pemerintah daerah dan masyarakat di wilayah terluar' hanya menyebut penerima manfaat, bukan cara pelaksanaan. Tidak ada penyebutan pelaksanaan kontraktual maupun swakelola.\", \"saran\": \"Tambahkan uraian metode pelaksanaan, misalnya apakah uji kelayakan layanan internet satelit ini dilaksanakan secara swakelola atau melalui penyedia pihak ketiga.\"}, \"I.O.3\": {\"logis\": true, \"alasan\": \"Tabel memuat urutan tahapan dari 'Pemeri\n"}
+,{"stream_name":"stdout","time":37458.840466939,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":37458.840484756,"data":"Gambaran Umum | gold logis=False (HAPUS_VOLUME) | prediksi logis=True | 059.WA.4491.EBD.953 09. TOR Layanan Pemantauan dan Evaluasi_\n"}
+,{"stream_name":"stdout","time":37458.840488869,"data":"ISI: Latar Belakang\n"}
+,{"stream_name":"stdout","time":37458.840492447,"data":"## 2. Gambaran Umum\n"}
+,{"stream_name":"stdout","time":37458.840499334,"data":"Layanan Pemantauan dan Evaluasi perlu dilaksanakan dalam rangka meningkatkan pemantauan dan evaluasi program kerja [MASKED DATA] TA 2026 serta mendukung kelancaran penyelenggaraan kegiatan organisasi [MASKED DATA] Layanan Pemantauan dan Evaluasi meliputi 1 komponen yaitu evaluasi program kerja [MASKED DATA] Evaluasi program kerja [MASKED DATA] terdiri dari 1 subkomponen yaitu subkomponen pemantauan dan evaluasi program kerja [MASKED DATA] Pemantauan dan evaluasi program kerja [MASKED DATA] merupakan merupakan aktivitas kesekretariatan yang mendukung aktivitas\n"}
+,{"stream_name":"stdout","time":37458.840504608,"data":"JAWABAN MODEL: {\"I.M.2\": {\"logis\": false, \"alasan\": \"Bagian Latar Belakang hanya memuat sub-bagian Gambaran Umum, sehingga tidak ditemukan sub-bagian Dasar Hukum yang menyebut peraturan apa pun. Kutipan 'Layanan Pemantauan dan Evaluasi perlu dilaksanakan dalam rangka meningkatkan' tidak disertai dasar hukum.\", \"saran\": \"Tambahkan sub-bagian Dasar Hukum yang memuat peraturan tentang tugas dan fungsi Inspektorat Jenderal serta Layanan Pemantauan dan Evaluasi.\"}, \"I.M.3\": {\"logis\": true, \"alasan\": \"Bagian menjela\n"}
+,{"stream_name":"stdout","time":37458.840510344,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":37458.840514209,"data":"Tahapan dan Waktu Pelaksanaan | gold logis=False (TUKAR_DOKUMEN) | prediksi logis=True | haiku5.5:Penyusunan Standar Data Sektor Komunikasi dan Digit\n"}
+,{"stream_name":"stdout","time":37458.840518242,"data":"ISI: Strategi Pencapaian Keluaran\n"}
+,{"stream_name":"stdout","time":37458.840521599,"data":"## 1. Metode Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840524826,"data":"Biaya kegiatan sebesar Rp860.000.000 berdasarkan RAB terlampir.\n"}
+,{"stream_name":"stdout","time":37458.840528154,"data":"\n"}
+,{"stream_name":"stdout","time":37458.840531279,"data":"## 2. Tahapan dan Waktu Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840534567,"data":"| No | Tahapan | Bulan ke (2026) |\n"}
+,{"stream_name":"stdout","time":37458.840537769,"data":"| --- | --- | --- |\n"}
+,{"stream_name":"stdout","time":37458.840540899,"data":"| 1 | Sosialisasi dan pendampingan awal | 3, 4 |\n"}
+,{"stream_name":"stdout","time":37458.840544243,"data":"| 2 | Pengajuan pencatatan daring | 5, 6, 7 |\n"}
+,{"stream_name":"stdout","time":37458.840547446,"data":"| 3 | Verifikasi dan penerbitan surat | 8, 9 |\n"}
+,{"stream_name":"stdout","time":37458.84055091,"data":"| 4 | Pelaporan hasil pencatatan | 10 |\n"}
+,{"stream_name":"stdout","time":37458.840554241,"data":"\n"}
+,{"stream_name":"stdout","time":37458.840557464,"data":"Pendampingan pengajuan karya dilaksanakan pada Mei sampai Agustus 2026 di sentra kreatif.\n"}
+,{"stream_name":"stdout","time":37458.840560926,"data":"JAWABAN MODEL: {\"I.O.2\": {\"logis\": false, \"alasan\": \"Isi bagian Metode Pelaksanaan hanya menyebut 'Biaya kegiatan sebesar Rp860.000.000 berdasarkan RAB terlampir', yang membahas biaya, bukan cara pelaksanaan. Tidak ada penyebutan pelaksanaan kontraktual maupun swakelola.\", \"saran\": \"Tambahkan uraian apakah penyusunan standar data sektor ini dilaksanakan secara swakelola atau melalui penyedia pihak ketiga.\"}, \"I.O.3\": {\"logis\": true, \"alasan\": \"Tabel memuat urutan tahapan dari 'Sosialisasi dan pendampingan awal\n"}
+,{"stream_name":"stdout","time":37458.840567446,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":37458.840576162,"data":"Metode Pelaksanaan | gold logis=True (ASLI) | prediksi logis=False | 059.GL.7433.QDH.002 TOR PI 2026_QDH_Fasilitasi Penyelenggara\n"}
+,{"stream_name":"stdout","time":37458.840579821,"data":"ISI: Strategi Pencapaian Keluaran\n"}
+,{"stream_name":"stdout","time":37458.840583094,"data":"1. Metode Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840586479,"data":"Untuk merealisasikan program Fasilitasi Pemanfaatan Use Case 5G Pada Sektor Vertikal diperlukan pelaksanaan sebagai berikut:\n"}
+,{"stream_name":"stdout","time":37458.840590654,"data":"a) Pelaksanaan indepth interview\n"}
+,{"stream_name":"stdout","time":37458.840594231,"data":"Perlu dilaksanakan indepth interview sebagai tindak lanjut kajian pemetaan pengembangan use case di sektor mining dan port yang telah dilaksanakan pada tahun sebelumnya sehingga dapat memperoleh pain point dan menganalisis kebutuhan serta menawarkan solusi, Hal ini diperlukan sehingga pengembangan use case yang dilaksanakan oleh industri (operator seluler dan penyedia soluasi) di sektor i\n"}
+,{"stream_name":"stdout","time":37458.840598584,"data":"JAWABAN MODEL: {\"I.O.2\": {\"logis\": false, \"alasan\": \"Bagian menjelaskan langkah kerja seperti 'indepth interview' dan 'Focus Group Discussion', tetapi tidak menyebut pelaksanaan secara swakelola maupun melalui penyedia atau pihak ketiga. Keterangan 'berkerjasama dengan WANTRII (Dewan Transformasi Digital Industri Indonesia) dengan menggunakan jasa EO' hanya menyebut jasa EO tanpa menyatakan cara pelaksanaan secara kontraktual atau swakelola.\", \"saran\": \"Nyatakan secara eksplisit apakah pelaksanaan indepth inte\n"}
+,{"stream_name":"stdout","time":37458.840604022,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":37458.84060803,"data":"Metode Pelaksanaan | gold logis=True (ASLI) | prediksi logis=False | 059.GL.7433.QDH.002 TOR PI 2026_QDH_Fasilitasi Penyelenggara\n"}
+,{"stream_name":"stdout","time":37458.840611732,"data":"ISI: Strategi Pencapaian Keluaran\n"}
+,{"stream_name":"stdout","time":37458.840615327,"data":"1. Metode Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840619131,"data":"Untuk merealisasikan program Fasilitasi Pemanfaatan Use Case 5G Pada Sektor Vertikal diperlukan pelaksanaan sebagai berikut:\n"}
+,{"stream_name":"stdout","time":37458.840622607,"data":"a) Pelaksanaan indepth interview\n"}
+,{"stream_name":"stdout","time":37458.840626022,"data":"Perlu dilaksanakan indepth interview sebagai tindak lanjut kajian pemetaan pengembangan use case di sektor mining dan port yang telah dilaksanakan pada tahun sebelumnya sehingga dapat memperoleh pain point dan menganalisis kebutuhan serta menawarkan solusi, Hal ini diperlukan sehingga pengembangan use case yang dilaksanakan oleh industri (operator seluler dan penyedia soluasi) di sektor i\n"}
+,{"stream_name":"stdout","time":37458.840631229,"data":"JAWABAN MODEL: {\"I.O.2\": {\"logis\": false, \"alasan\": \"Bagian menjelaskan langkah kerja seperti 'indepth interview' dan 'Focus Group Discussion', tetapi tidak menyebut pelaksanaan secara swakelola maupun melalui penyedia atau pihak ketiga. Keterangan 'berkerjasama dengan WANTRII (Dewan Transformasi Digital Industri Indonesia) dengan menggunakan jasa EO' hanya menyebut jasa EO tanpa menyatakan cara pelaksanaan secara kontraktual atau swakelola.\", \"saran\": \"Nyatakan secara eksplisit apakah pelaksanaan indepth inte\n"}
+,{"stream_name":"stdout","time":37458.840636659,"data":"==========================================================================================\n"}
+,{"stream_name":"stdout","time":37458.840640266,"data":"Strategi Pencapaian Keluaran | gold logis=True (INDUK) | prediksi logis=False | 059.GL.7433.QDH.002 TOR PI 2026_QDH_Fasilitasi Penyelenggara\n"}
+,{"stream_name":"stdout","time":37458.840647944,"data":"ISI: Strategi Pencapaian Keluaran\n"}
+,{"stream_name":"stdout","time":37458.840652101,"data":"1. Metode Pelaksanaan\n"}
+,{"stream_name":"stdout","time":37458.840655433,"data":"Untuk merealisasikan program Fasilitasi Pemanfaatan Use Case 5G Pada Sektor Vertikal diperlukan pelaksanaan sebagai berikut:\n"}
+,{"stream_name":"stdout","time":37458.840658964,"data":"a) Pelaksanaan indepth interview\n"}
+,{"stream_name":"stdout","time":37458.84066234,"data":"Perlu dilaksanakan indepth interview sebagai tindak lanjut kajian pemetaan pengembangan use case di sektor mining dan port yang telah dilaksanakan pada tahun sebelumnya sehingga dapat memperoleh pain point dan menganalisis kebutuhan serta menawarkan solusi, Hal ini diperlukan sehingga pengembangan use case yang dilaksanakan oleh industri (operator seluler dan penyedia soluasi) di sektor i\n"}
+,{"stream_name":"stdout","time":37458.840667421,"data":"JAWABAN MODEL: {\"I.O.2\": {\"logis\": false, \"alasan\": \"Bagian menjelaskan langkah kerja seperti 'indepth interview' dan 'Focus Group Discussion', tetapi tidak menyebut pelaksanaan secara swakelola maupun melalui penyedia atau pihak ketiga. Keterangan 'berkerjasama dengan WANTRII (Dewan Transformasi Digital Industri Indonesia) dengan menggunakan jasa EO' hanya menyebut jasa EO tanpa menyatakan cara pelaksanaan secara kontraktual atau swakelola.\", \"saran\": \"Nyatakan secara eksplisit apakah pelaksanaan indepth inte\n"}
+,{"stream_name":"stdout","time":37504.491369912,"data":"perplexity 50/500\n"}
+,{"stream_name":"stdout","time":37550.274655207,"data":"perplexity 100/500\n"}
+,{"stream_name":"stdout","time":37592.488258707,"data":"perplexity 150/500\n"}
+,{"stream_name":"stdout","time":37635.783180476,"data":"perplexity 200/500\n"}
+,{"stream_name":"stdout","time":37683.118193884,"data":"perplexity 250/500\n"}
+,{"stream_name":"stdout","time":37725.88390878,"data":"perplexity 300/500\n"}
+,{"stream_name":"stdout","time":37768.455536161,"data":"perplexity 350/500\n"}
+,{"stream_name":"stdout","time":37816.982335144,"data":"perplexity 400/500\n"}
+,{"stream_name":"stdout","time":37864.105869353,"data":"perplexity 450/500\n"}
+,{"stream_name":"stdout","time":37908.563617095,"data":"perplexity 500/500\n"}
+,{"stream_name":"stdout","time":37908.563647744,"data":"perplexity dihitung dari 500/2389 baris test\n"}
+,{"stream_name":"stdout","time":37911.408429962,"data":"pasangan alasan yang bisa dibandingkan: 3735/3735\n"}
+,{"stream_name":"stderr","time":37923.279541913,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: bert-base-multilingual-cased\n"}
+,{"stream_name":"stderr","time":37923.279582921,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":37923.279591093,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":37923.279594189,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279597097,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.27960011,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279602939,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279605645,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279608479,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279611188,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279614047,"data":"\n"}
+,{"stream_name":"stderr","time":37923.279630572,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":37923.279633048,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":37923.279635897,"data":"\n"}
+,{"stream_name":"stderr","time":37923.279637993,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: bert-base-multilingual-cased\n"}
+,{"stream_name":"stderr","time":37923.279640429,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":37923.279642634,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":37923.279644821,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279647076,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279649466,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279651671,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279653944,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279656131,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279658382,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":37923.279660593,"data":"\n"}
+,{"stream_name":"stderr","time":37923.279662651,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":37923.279664848,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":37923.473430965,"data":"calculating scores...\n"}
+,{"stream_name":"stdout","time":37923.473471378,"data":"computing bert embedding.\n"}
+,{"stream_name":"stdout","time":37934.557725486,"data":"computing greedy matching.\n"}
+,{"stream_name":"stdout","time":37935.652049064,"data":"done in 12.14 seconds, 307.74 sentences/sec\n"}
+,{"stream_name":"stdout","time":37935.652102744,"data":"\n"}
+,{"stream_name":"stdout","time":37935.652108039,"data":"BERTScore F1 rata-rata per butir:\n"}
+,{"stream_name":"stdout","time":37935.660994681,"data":"\n"}
+,{"stream_name":"stdout","time":37935.661019984,"data":"BERTScore F1: prediksi benar vs salah (cek apakah alasan tetap masuk akal walau verdict keliru)\n"}
+,{"stream_name":"stderr","time":37941.418743723,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":37941.418787484,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":37941.658291757,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":37941.658317095,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":37942.565891437,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":37942.741687003,"data":"[NbConvertApp] Writing 500233 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":37945.45409302,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":37946.209901474,"data":"[NbConvertApp] Writing 775180 bytes to __results__.html\n"}
+]

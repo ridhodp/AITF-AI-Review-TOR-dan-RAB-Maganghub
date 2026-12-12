@@ -1,0 +1,28 @@
+{
+  "schema_version": "aitf.screening2-output.v1",
+  "review_id": "REV-001",
+  "recommended_category": 1,
+  "category_basis": "C01-Q2: MATCH",
+  "question_results": [
+    {
+      "query_id": "C01-Q2",
+      "criterion_id": "S2-C01",
+      "status": "MATCH",
+      "reason": "TOR menyebutkan dukungan terhadap PN Infrastruktur Digital yang tercantum dalam RPJMN.",
+      "citations": [
+        {
+          "evidence_id": "TOR1",
+          "quote": "Program ini mendukung PN Infrastruktur Digital sesuai RPJMN 2025-2029."
+        },
+        {
+          "evidence_id": "REF1",
+          "quote": "Prioritas Nasional 7: Memperkuat Infrastruktur Digital."
+        }
+      ],
+      "confidence": 0.88
+    }
+  ],
+  "has_insufficient": false,
+  "candidate_only": true,
+  "human_review_required": true
+}

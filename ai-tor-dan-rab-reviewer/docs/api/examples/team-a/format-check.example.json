@@ -1,0 +1,9 @@
+{
+  "ruleset_version": "2026.11",
+  "items": [
+    {"item_code": "I.A.1", "status": "Sesuai", "alasan": "Kementerian Komunikasi dan Digital tercantum pada kop TOR."},
+    {"item_code": "I.S.1", "status": "Tidak Sesuai atau perlu revisi", "alasan": "Tanda tangan penanggung jawab tidak terdeteksi.", "bukti": [{"dokumen": "TOR", "bagian": "Penanggung Jawab"}]},
+    {"item_code": "III.K.1", "status": "Terjadi Kesalahan pada proses", "alasan": "Halaman RAB tidak terbaca (hasil pindai kualitas rendah)."}
+  ],
+  "peringatan": []
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://komdigi.local/skema/ekstraksi-dokumen.json",
+  "title": "Kontrak Data: Hasil Ekstraksi Dokumen (Tim 1 → Tim 2)",
+  "description": "Keluaran pipeline ekstraksi Tim 1. Satu berkas JSON per dokumen (TOR atau RAB). Ini adalah antarmuka resmi antara Tim 1 dan Tim 2.",
+  "type": "object",
+  "required": ["schema_version", "dokumen", "halaman", "blok", "peringatan"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Versi kontrak. WAJIB ada agar Tim 2 tahu format mana yang sedang dibaca. Naikkan bila ada perubahan yang tidak kompatibel.",
+      "examples": ["1.0"]
+    },
+    "dokumen": {
+      "type": "object",
+      "required": ["id", "jenis", "nama_file", "jumlah_halaman", "hash", "diproses_pada", "kualitas_ekstraksi"],
+      "properties": {
+        "id": { "type": "string", "description": "ID unik dokumen, dibuat sistem." },
+        "jenis": {
+          "type": "string",
+          "enum": ["TOR", "RAB", "TIDAK_DIKENALI"],
+          "description": "Jenis dokumen. TIDAK_DIKENALI memicu peringatan dan tidak boleh diproses lebih lanjut."
+        },
+        "nama_file": { "type": "string" },
+        "jumlah_halaman": { "type": "integer", "minimum": 1 },
+        "hash": {
+          "type": "string",
+          "description": "SHA-256 isi berkas. Berguna untuk mencegah pemrosesan ulang dokumen yang sama."
+        },
+        "diproses_pada": { "type": "string", "format": "date-time" },
+        "kualitas_ekstraksi": {
+          "type": "object",
+          "description": "Ringkasan mutu. Tim 2 memakai ini untuk memutuskan apakah hasilnya layak dinilai atau perlu ditinjau manusia lebih dulu.",
+          "required": ["skor", "jumlah_halaman_ocr", "jumlah_tabel_rendah_keyakinan"],
+          "properties": {
+            "skor": {
+              "type": "number", "minimum": 0, "maximum": 1,
+              "description": "0-1. Di bawah 0.7 sebaiknya ditandai untuk tinjauan manusia."
+            },
+            "jumlah_halaman_ocr": { "type": "integer", "minimum": 0 },
+            "jumlah_tabel_rendah_keyakinan": { "type": "integer", "minimum": 0 },
+            "catatan": { "type": "string" }
+          }
+        }
+      }
+    },
+    "halaman": {
+      "type": "array",
+      "description": "Teks mentah per halaman. Ini yang dipakai untuk menampilkan kutipan dan nomor halaman pada temuan.",
+      "items": {
+        "type": "object",
+        "required": ["nomor", "teks", "metode"],
+        "properties": {
+          "nomor": { "type": "integer", "minimum": 1, "description": "Nomor halaman FISIK pada PDF (1-based)." },
+          "teks": { "type": "string" },
+          "metode": {
+            "type": "string",
+            "enum": ["teks_asli", "ocr", "gabungan"],
+            "description": "teks_asli = PDF punya lapisan teks. ocr = hasil pindai. gabungan = sebagian halaman hasil pindai."
+          },
+          "keyakinan_ocr": {
+            "type": "number", "minimum": 0, "maximum": 1,
+            "description": "Hanya diisi bila metode = ocr."
+          }
+        }
+      }
+    },
+    "blok": {
+      "type": "array",
+      "description": "Dokumen yang sudah dipotong menjadi unit bermakna. INI BAGIAN TERPENTING untuk Tim 2 — sectioning dikerjakan di sini.",
+      "items": {
+        "type": "object",
+        "required": ["id", "jenis", "urutan", "halaman_mulai", "teks"],
+        "properties": {
+          "id": { "type": "string" },
+          "jenis": {
+            "type": "string",
+            "enum": ["judul_dokumen", "judul_bab", "judul_sub_bab", "paragraf", "daftar", "tabel", "gambar", "tanda_tangan", "lampiran"],
+            "description": "Jenis blok. judul_bab dan judul_sub_bab adalah penanda batas sectioning."
+          },
+          "urutan": { "type": "integer", "description": "Urutan blok dalam dokumen, mulai 1. Wajib ada agar urutan tidak hilang." },
+          "level": {
+            "type": "integer", "minimum": 1, "maximum": 4,
+            "description": "Kedalaman judul. 1 = bab utama. Hanya untuk jenis judul_*."
+          },
+          "halaman_mulai": { "type": "integer", "minimum": 1 },
+          "halaman_selesai": { "type": "integer", "minimum": 1 },
+          "teks": { "type": "string" },
+          "teks_normalisasi": {
+            "type": "string",
+            "description": "Versi bersih untuk pencocokan: huruf kecil, spasi dirapikan, karakter aneh dibuang. Tim 2 memakai ini untuk membandingkan TOR vs RAB dan mencari pola."
+          },
+          "id_tabel": { "type": "string", "description": "Diisi bila jenis = tabel, menunjuk ke entri pada array tabel." },
+          "id_gambar": { "type": "string", "description": "Diisi bila jenis = gambar." }
+        }
+      }
+    },
+    "tabel": {
+      "type": "array",
+      "description": "Tabel yang diekstrak TERSTRUKTUR, bukan sekadar teks. Kritis untuk TOR (Rincian Output, anggaran) dan RAB (komponen belanja).",
+      "items": {
+        "type": "object",
+        "required": ["id", "halaman", "header", "baris"],
+        "properties": {
+          "id": { "type": "string" },
+          "halaman": { "type": "integer", "minimum": 1 },
+          "judul": { "type": "string" },
+          "header": { "type": "array", "items": { "type": "string" } },
+          "baris": {
+            "type": "array",
+            "items": { "type": "array", "items": { "type": ["string", "number", "null"] } }
+          },
+          "jumlah_kolom_konsisten": {
+            "type": "boolean",
+            "description": "false bila ada baris yang jumlah kolomnya tidak sama — tanda ekstraksi bermasalah."
+          },
+          "keyakinan_ekstraksi": {
+            "type": "number", "minimum": 0, "maximum": 1,
+            "description": "Tim 2 memakai ini untuk menandai temuan yang perlu ditinjau manusia."
+          }
+        }
+      }
+    },
+    "gambar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "halaman", "jenis", "path"],
+        "properties": {
+          "id": { "type": "string" },
+          "halaman": { "type": "integer", "minimum": 1 },
+          "jenis": { "type": "string", "enum": ["diagram", "grafik", "peta", "foto", "lainnya"] },
+          "path": { "type": "string", "description": "Path relatif berkas gambar yang diekspor." },
+          "keterangan_visual": {
+            "type": "string",
+            "description": "Deskripsi isi gambar. Diisi bila ada modul analisis visual — file klien meminta diagram/grafik/tabel dapat dipilah."
+          }
+        }
+      }
+    },
+    "tanda_tangan": {
+      "type": "array",
+      "description": "Blok tanda tangan. Wajib karena item I.S.1 dan III.K.1 memerlukan verifikasi tanda tangan yang TIDAK bisa dilakukan lewat ekstraksi teks.",
+      "items": {
+        "type": "object",
+        "required": ["halaman", "ada_ttd"],
+        "properties": {
+          "halaman": { "type": "integer", "minimum": 1 },
+          "ada_ttd": { "type": "boolean", "description": "true bila benar-benar ada goresan tanda tangan, bukan hanya ruang kosong bertuliskan 'ttd'." },
+          "nama": { "type": "string" },
+          "nip": { "type": "string", "description": "NIP yang terbaca, bila ada." },
+          "keyakinan_visual": { "type": "number", "minimum": 0, "maximum": 1 },
+          "path_crop": { "type": "string", "description": "Berkas gambar potongan area tanda tangan." }
+        }
+      }
+    },
+    "peringatan": {
+      "type": "array",
+      "description": "WAJIB ADA (boleh array kosong). Inilah cara Tim 1 memberi tahu Tim 2 bahwa hasilnya tidak sempurna. Jangan sembunyikan kegagalan ekstraksi.",
+      "items": {
+        "type": "object",
+        "required": ["kode", "pesan"],
+        "properties": {
+          "kode": {
+            "type": "string",
+            "enum": [
+              "OCR_KUALITAS_RENDAH",
+              "TABEL_RENDAH_KEYAKINAN",
+              "KOLOM_TIDAK_KONSISTEN",
+              "BAGIAN_TIDAK_TERDETEKSI",
+              "GAMBAR_TIDAK_TERBACA",
+              "JENIS_DOKUMEN_TIDAK_DIKENALI",
+              "HALAMAN_GAGAL",
+              "LAINNYA"
+            ]
+          },
+          "halaman": { "type": "integer" },
+          "pesan": { "type": "string" },
+          "tingkat": { "type": "string", "enum": ["info", "peringatan", "kritis"] }
+        }
+      }
+    }
+  }
+}

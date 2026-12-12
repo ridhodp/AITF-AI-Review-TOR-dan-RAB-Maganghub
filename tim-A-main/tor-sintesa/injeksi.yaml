@@ -1,0 +1,314 @@
+# =============================================================================
+# Katalog injeksi cacat — sintesa dataset sintetis TOR berlabel
+# Tim AITF UGM / ROCAN
+#
+# Dua kelas label saja: LOLOS | REVISI
+#   LOLOS  : tidak ada defect sama sekali (struktur lengkap, angka konsisten)
+#   REVISI : ada >= 1 defect dari katalog di bawah
+# "TIDAK_LENGKAP" BUKAN kelas — ia mode defect (missing / placeholder) yang
+# labelnya REVISI.
+#
+# Semua injeksi dikendalikan file ini + seed. Dilarang edit manual ad-hoc:
+# setiap record harus bisa diregenerasi ulang dari basis + config + seed.
+# =============================================================================
+
+versi: "1.0.0"
+dataset: sintesis-tor-berlabel
+catatan: >
+  Setiap varian WAJIB mencatat `defect` (kode, mode, lokasi, nilai_asli,
+  nilai_baru). Manifest inilah ground truth label dan sumber catatan_revisi.
+  Varian wajib mewarisi masking basisnya apa adanya — dilarang masking ulang
+  per varian.
+
+# -----------------------------------------------------------------------------
+# 1. Label
+# -----------------------------------------------------------------------------
+label:
+  kelas: [LOLOS, REVISI]
+  rasio_target: {LOLOS: 1, REVISI: 1}     # diseimbangkan
+  toleransi_persen: 2                     # deviasi maksimum dari rasio target
+  presedensi:                             # dievaluasi berurutan, yang pertama cocok menang
+    - jika: "ada >= 1 entri di defect"
+      label: REVISI
+    - jika: "defect kosong"
+      label: LOLOS
+  aturan_lolos:
+    # syarat mutlak sebuah record boleh berlabel LOLOS
+    - "semua slot unsur wajib ada dan berstatus TERISI"
+    - "tidak ada placeholder (TIDAK_LENGKAP, -, belum diisi, TBD)"
+    - "rab.total == total pada narasi TOR"
+    - "sum(mata_anggaran.jumlah) == rab.total"
+    - "satuan dan volume konsisten antar unsur dan RAB"
+    - "tidak ada nilai di luar batas kewajaran (harga satuan)"
+
+# -----------------------------------------------------------------------------
+# 2. Slot unsur TOR 1-22 + RAB
+# -----------------------------------------------------------------------------
+# PENTING: `judul` sengaja dibiarkan null. Isi judul dari template TOR resmi
+# tim (bukan hasil karangan) sebelum produksi. `wajib` juga perlu dikonfirmasi:
+# saat ini semua dianggap wajib; slot yang tidak wajib jangan dipakai sebagai
+# sasaran defect HAPUS_UNSUR.
+# Peta ke checklist revu resmi (46 baris cek, Komdigi): peta-checklist-reviu.yaml
+# — bagian I = 24 cek kelengkapan TOR (I.A-I.T) = kandidat unsur 01-22.
+unsur:
+  jumlah_slot: 22
+  kode_format: "2 digit, 01-22"
+  default_wajib: true
+  slot:                                   # judul: null = TODO isi dari template resmi
+    - {kode: "01", wajib: true, judul: null}
+    - {kode: "02", wajib: true, judul: null}
+    - {kode: "03", wajib: true, judul: null}
+    - {kode: "04", wajib: true, judul: null}
+    - {kode: "05", wajib: true, judul: null}
+    - {kode: "06", wajib: true, judul: null}
+    - {kode: "07", wajib: true, judul: null}
+    - {kode: "08", wajib: true, judul: null}
+    # TODO slot 09-22: set wajib: true begitu judul resmi diisi;
+    # sementara false supaya cek "slot wajib hilang" hanya berlaku 01-08.
+    - {kode: "09", wajib: false, judul: null}
+    - {kode: "10", wajib: false, judul: null}
+    - {kode: "11", wajib: false, judul: null}
+    - {kode: "12", wajib: false, judul: null}
+    - {kode: "13", wajib: false, judul: null}
+    - {kode: "14", wajib: false, judul: null}
+    - {kode: "15", wajib: false, judul: null}
+    - {kode: "16", wajib: false, judul: null}
+    - {kode: "17", wajib: false, judul: null}
+    - {kode: "18", wajib: false, judul: null}
+    - {kode: "19", wajib: false, judul: null}
+    - {kode: "20", wajib: false, judul: null}
+    - {kode: "21", wajib: false, judul: null}
+    - {kode: "22", wajib: false, judul: null}
+  status_isi: [TERISI, KOSONG, PLACEHOLDER]
+  placeholder_text:                       # dipakai defect ISI_PLACEHOLDER
+    - "TIDAK_LENGKAP"
+    - "-"
+    - "belum diisi"
+    - "TBD"
+    - "N/A"
+
+rab:
+  wajib: true
+  field: [kode_akun, uraian, volume, satuan, harga_satuan, jumlah]
+  konsistensi:
+    - "sum(jumlah) == rab.total"
+    - "jumlah == volume * harga_satuan"
+  kode_akun_valid:                        # TODO (cek IV.B.1 peta-checklist): ganti dengan register BAS resmi
+    # 522141 ditemukan di dokumen TOR dummy tim (jasa sertifikasi/uji laik
+    # operasi) dan ditambahkan agar register tidak menolak kode sah.
+    - "521211"
+    - "522131"
+    - "522141"
+    - "522151"
+    - "532111"
+  batas_harga_satuan:                     # TODO (cek IV.C.1 peta-checklist): kalibrasi dari SBM tahun anggaran berjalan
+    # Nilai sementara dikalibrasi agar mencakup skala dokumen TOR nyata
+    # (mis. server Rp420jt/paket, tim pengembang Rp75jt/bulan). Plafon LEBIH
+    # BESAR tidak mengubah dataset bawaan (semua harga lama tetap di bawah
+    # plafon). Ganti dengan angka SBM resmi sebelum produksi.
+    satuan_default: 1500000000             # Rp per item, plafon kewajaran
+    satuan_khusus:
+      - {satuan: "bulan", plafon: 100000000}
+      - {satuan: "kali", plafon: 25000000}
+      - {satuan: "orang", plafon: 10000000}
+      - {satuan: "paket", plafon: 500000000}
+
+# -----------------------------------------------------------------------------
+# 3. Katalog defect
+# -----------------------------------------------------------------------------
+# mode: missing | placeholder | truncated | mismatch | fabricated | out-of-range
+# Setiap kode harus muncul minimal `minimal_per_dataset` kali.
+# `minimal_per_dataset` baru ditegakkan (ERROR) kalau jumlah record dataset
+# >= coverage.berlaku_mulai_n; di bawah itu hanya WARN — supaya set kecil
+# tidak dianggap gagal.
+coverage:
+  berlaku_mulai_n: 200
+  tipe_cacat_minimal_terwakili: 8         # berapa kode defect berbeda harus ada
+
+defect:
+  # ---- struktural: bagian hilang / tidak lengkap --------------------------
+  - kode: HAPUS_UNSUR
+    kategori: struktural
+    mode: missing
+    label_harapan: REVISI
+    lokasi: "unsur.<kode_slot>"
+    aksi: "hapus entri slot unsur <kode_slot> dari dokumen"
+    params: {kandidat_slot: ["04", "10", "14", "19"], jumlah_slot_dihapus: 1}
+    kesulitan: mudah
+    minimal_per_dataset: 25
+
+  - kode: HAPUS_DASAR_HUKUM
+    kategori: struktural
+    mode: missing
+    label_harapan: REVISI
+    lokasi: "unsur.<kode_slot_dasar_hukum>"
+    aksi: "kosongkan sub-bagian dasar hukum pada slot terkait (heading tetap ada)"
+    params: {kode_slot_dasar_hukum: null}   # TODO: isi kode slot resmi
+    kesulitan: mudah
+    minimal_per_dataset: 15
+
+  - kode: HAPUS_KURUN_WAKTU
+    kategori: struktural
+    mode: missing
+    label_harapan: REVISI
+    lokasi: "unsur.<kode_slot_kurun_waktu>"
+    aksi: "hapus sub-bagian kurun waktu / jadwal pelaksanaan"
+    params: {kode_slot_kurun_waktu: null}   # TODO: isi kode slot resmi
+    kesulitan: mudah
+    minimal_per_dataset: 15
+
+  - kode: ISI_PLACEHOLDER
+    kategori: struktural
+    mode: placeholder
+    label_harapan: REVISI
+    lokasi: "unsur.<kode_slot>.isi"
+    aksi: "ganti isi slot dengan placeholder; status slot -> PLACEHOLDER"
+    params: {kandidat_slot: ["05", "11", "16"], jumlah_slot: 1}
+    kesulitan: mudah
+    minimal_per_dataset: 25
+
+  - kode: URUTAN_UNSUR_TERTUKAR
+    kategori: struktural
+    mode: wrong-form
+    label_harapan: REVISI
+    lokasi: "unsur"
+    aksi: "tukar posisi dua slot unsur tanpa mengubah isinya"
+    params: {pasangan: [["06", "07"], ["12", "13"]]}
+    kesulitan: sulit
+    minimal_per_dataset: 10
+
+  - kode: MATA_ANGGARAN_HILANG
+    kategori: struktural
+    mode: truncated
+    label_harapan: REVISI
+    lokasi: "rab.mata_anggaran"
+    aksi: "hapus satu baris mata anggaran; total TOR dibiarkan tidak berubah"
+    params: {baris_minimal_tersisa: 3}
+    kesulitan: sedang
+    minimal_per_dataset: 20
+
+  # ---- numerik / anggaran -------------------------------------------------
+  - kode: RAB_TOTAL_BEDA_NARASI
+    kategori: numerik
+    mode: mismatch
+    label_harapan: REVISI
+    lokasi: "rab.total"
+    aksi: "buat total pada narasi TOR != rab.total; RAB internal tetap konsisten (sum baris == rab.total)"
+    params: {delta_persen: [5, 10, 15, 20]}
+    kesulitan: sedang
+    minimal_per_dataset: 30
+
+  - kode: RAB_TIDAK_TERJUMLAH
+    kategori: numerik
+    mode: mismatch
+    label_harapan: REVISI
+    lokasi: "rab.mata_anggaran"
+    aksi: "rusak penjumlahan: sum(jumlah) != rab.total"
+    params: {cara: [ubah_satu_baris, hapus_subtotal, ubah_total_saja]}
+    kesulitan: sedang
+    minimal_per_dataset: 25
+
+  - kode: HARGA_SATUAN_MELEBIHI_PLAFON
+    kategori: numerik
+    mode: out-of-range
+    label_harapan: REVISI
+    lokasi: "rab.mata_anggaran[<idx>].harga_satuan"
+    aksi: "naikkan harga satuan di atas batas_harga_satuan"
+    params: {faktor: [1.5, 2, 3]}
+    kesulitan: sedang
+    minimal_per_dataset: 15
+
+  - kode: KODE_AKUN_TIDAK_VALID
+    kategori: numerik
+    mode: fabricated
+    label_harapan: REVISI
+    lokasi: "rab.mata_anggaran[<idx>].kode_akun"
+    aksi: "ganti kode akun dengan kode yang tidak ada di register BAS"
+    params: {kode_palsu: ["999999", "777777"]}
+    kesulitan: sulit
+    minimal_per_dataset: 10
+
+  - kode: GANTI_SATUAN
+    kategori: teks
+    mode: mismatch
+    label_harapan: REVISI
+    lokasi: "rab.mata_anggaran[<idx>].satuan"
+    aksi: "ganti satuan (mis. bulan -> tahun, orang -> paket) tanpa ubah angka"
+    params: {pasangan: [["bulan", "tahun"], ["orang", "paket"], ["kali", "hari"]]}
+    kesulitan: sulit                         # hard negative
+    minimal_per_dataset: 15
+
+  - kode: INKONSISTENSI_VOLUME
+    kategori: teks
+    mode: mismatch
+    label_harapan: REVISI
+    lokasi: "unsur.<kode_slot>.isi vs rab.mata_anggaran[<idx>].volume"
+    aksi: "ubah volume pada narasi unsur agar beda dengan volume di RAB"
+    params: {delta: [1, 2, 5]}
+    kesulitan: sulit
+    minimal_per_dataset: 15
+
+  - kode: CACAT_TIPIS_DIGIT
+    kategori: teks
+    mode: mismatch
+    label_harapan: REVISI
+    lokasi: "rab.total"
+    aksi: "ubah satu digit pada rab.total sehingga selisih terhadap penjumlahan baris sangat kecil (uji sensitivitas)"
+    params: {digit_diubah: 1, contoh: "200000000 -> 200000300"}
+    kesulitan: sulit                         # hard negative / uji sensitivitas
+    minimal_per_dataset: 15
+
+  - kode: INKONSISTENSI_KURUN_WAKTU
+    kategori: teks
+    mode: mismatch
+    label_harapan: REVISI
+    lokasi: "unsur.<kode_slot_kurun_waktu>.isi vs unsur.<kode_slot_jadwal>.isi"
+    aksi: "buat kurun waktu bertentangan antar unsur (mis. 3 bulan vs 6 bulan)"
+    params: {pasangan: [[3, 6], [6, 12], [1, 2]]}
+    kesulitan: sulit
+    minimal_per_dataset: 10
+
+# -----------------------------------------------------------------------------
+# 4. Varian LOLOS — variasi yang TIDAK boleh mengubah struktur/angka
+# -----------------------------------------------------------------------------
+lolos:
+  varian:
+    - parafrase_ringan        # ubah diksi, angka & struktur tetap identik
+    - ganti_instansi_palsu    # nama instansi/tempat fiktif lain
+    - ganti_tanggal_palsu     # tanggal & nomor surat fiktif lain
+  larangan:
+    - "mengubah struktur slot unsur"
+    - "mengubah angka anggaran, volume, atau satuan"
+    - "menghapus bagian apa pun"
+  minimal_varian_per_basis: 1
+
+# -----------------------------------------------------------------------------
+# 5. Split — WAJIB berdasarkan basis_id, bukan per record
+# -----------------------------------------------------------------------------
+split:
+  proporsi: {train: 0.8, dev: 0.1, test: 0.1}
+  unit: basis_id
+  seed: 42
+  aturan:
+    - "semua varian dari satu basis_id harus berada di split yang sama"
+    - "satu basis_id tidak boleh muncul di lebih dari satu split"
+
+# -----------------------------------------------------------------------------
+# 6. Ambang QA (dipakai validate.py)
+# -----------------------------------------------------------------------------
+qa:
+  kemiripan_maks_jaccard: 0.90
+  minhash_num_perm: 128
+  shingle_k: 5
+  catatan_revisi_min_karakter: 20
+  # Di bawah n ini, toleransi rasio 2% tidak bermakna secara statistik
+  # (granularitas 1/n) -> cek rasio hanya jadi INFO, bukan ERROR.
+  min_n_untuk_cek_rasio: 20
+  # catatan_revisi harus menyebut nilai angka dari defect-nya (asli dan/atau baru)
+  catatan_revisi_wajib_sebut_angka: true
+  pii_pattern:
+    - {nama: nik,       regex: '\b\d{16}\b'}
+    - {nama: npwp,      regex: '\b\d{2}\.\d{3}\.\d{3}\.\d-\d{3}\.\d{3}\b'}
+    - {nama: email,     regex: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'}
+    - {nama: telepon,   regex: '(\+62|62|0)8[1-9][0-9]{6,10}'}
+  pii_nama_terlarang: []      # isi daftar nama/instansi asli yang tidak boleh muncul

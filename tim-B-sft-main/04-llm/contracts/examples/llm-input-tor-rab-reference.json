@@ -1,0 +1,26 @@
+{
+  "schema_version": "aitf.llm-input.v1",
+  "review": {"review_id":"REV-002","budget_year":2026,"prescreening_1_status":"PASS"},
+  "criterion": {
+    "criterion_id":"IV.A.1","question":"Apakah RAB menjelaskan kebutuhan anggaran dari TOR?",
+    "rubric":"Rincian biaya komponen menggambarkan kebutuhan dalam TOR.","required_roles":["TOR","RAB"]
+  },
+  "evidence": {
+    "tor":[{
+      "evidence_id":"TOR1","chunk_id":"tor-chunk-012","document_id":"TOR-001","document_version_id":"TOR-001-v1",
+      "rank":1,"score":0.87,"text":"Monitoring dan evaluasi pelaksanaan anggaran.","source_file":"TOR.pdf","page_numbers":[4]
+    }],
+    "reference":[{
+      "evidence_id":"REF1","chunk_id":"ref-chunk-201","document_id":"PMK41-SUMMARY","document_version_id":"PMK41-SUMMARY-v1",
+      "rank":1,"score":0.84,"text":"Rincian biaya komponen harus menggambarkan kebutuhan dalam TOR.",
+      "source_file":"pmk41-summary.pdf","page_numbers":[2],"authority":"final","applicability":"confirmed"
+    }],
+    "rab_items":[{
+      "evidence_id":"RAB1","rab_item_id":"rab-row-012","component":"Monitoring dan Evaluasi",
+      "description":"Perjalanan dinas monitoring","account_code":"524111","volume":4,"unit":"OK",
+      "unit_price":1500000,"amount":6000000,"currency":"IDR","page":2
+    }],
+    "rule_results":[{"rule_id":"RAB-ARITHMETIC","rab_item_id":"rab-row-012","status":"PASS"}]
+  },
+  "constraints":{"allowed_evidence_ids":["TOR1","REF1","RAB1"],"max_citations":4,"candidate_only":true,"human_review_required":true}
+}

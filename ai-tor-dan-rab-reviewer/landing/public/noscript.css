@@ -1,0 +1,3 @@
+/* Dimuat hanya bila JavaScript mati: semua konten langsung terlihat. */
+.loader, .cursor { display: none !important; }
+.hero-poster { opacity: 1 !important; }

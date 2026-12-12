@@ -1,0 +1,443 @@
+{
+  "dokumen": "02_Dummy_TOR_RAB_Pendidikan_2026_docx.md",
+  "TOR": [
+    {
+      "item_code": "I.A",
+      "kriteria_kode": "I.A.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Kementerian/Lembaga?",
+      "status": "LOLOS",
+      "evidence": [
+        "kementerian|kementerian/lembaga|kementerian\\s+negara/lembaga|k/l\\b"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Kementerian/Lembaga yaitu Kementerian Komunikasi dan Digital",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.B",
+      "kriteria_kode": "I.B.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Unit Eselon I/II?",
+      "status": "LOLOS",
+      "evidence": [
+        "unit\\s+eselon|eselon\\s+(i{1,3}v?|iv)|direktorat\\s+jenderal|ditjen|deputi|badan|inspektorat|staf\\s+ahli|satuan\\s+kerja|satker|unit\\s+kerja"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Unit Eselon I/II sebagai penanggung jawab Kegiatan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.C",
+      "kriteria_kode": "I.C.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Program?",
+      "status": "LOLOS",
+      "evidence": [
+        "program\\s*[:\\s]"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Program yang merupakan penjabaran kebijakan beserta rencana penerapannya yang dimiliki Kementerian/Lembaga untuk mengatasi suatu masalah strategis dalam mencapai hasil (outcome) tertentu sesuai dengan tugas dan fungsi Kementerian/Lembaga dan fungsi BUN dimaksud serta visi dan misi Presiden",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.D",
+      "kriteria_kode": "I.D.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Sasaran Program?",
+      "status": "LOLOS",
+      "evidence": [
+        "sasaran\\s+program"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Sasaran Program yang merupakan hasil kinerja program yang ingin dicapai. Umumnya menggunakan pilihan kata kerja pasif seperti “terwujudnya”, “terjaganya”, “meningkatnya”, “terciptanya”, dan sebagainya.",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.E",
+      "kriteria_kode": "I.E.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Indikator Kinerja Program?",
+      "status": "LOLOS",
+      "evidence": [
+        "indikator\\s+kinerja\\s+program"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Indikator Kinerja Program untuk mengukur untuk capaian kinerja program. Umumnya menggunakan pilihan kata “jumlah”, “persentase”, “nilai”, “angka”, “prevalensi”, “luas”, “volume”, dan sebagainya.",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.F",
+      "kriteria_kode": "I.F.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Kegiatan?",
+      "status": "LOLOS",
+      "evidence": [
+        "kegiatan\\s*[:\\s]|nama\\s+kegiatan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Kegiatan yang berupa aktivitas untuk menunjang program yang ditentukan. Kegiatan dapat dilaksanakan oleh beberapa unit eselon II dan/atau Satker dalam satu eselon I yang sama. Sebagai contoh yakni “Pengembangan Jaringan Irigasi Permukaan, Rawa, dan Non-Padi”",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.G",
+      "kriteria_kode": "I.G.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Sasaran Kegiatan?",
+      "status": "LOLOS",
+      "evidence": [
+        "sasaran\\s+kegiatan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Sasaran Kegiatan yang merupakan hasil kinerja kegiatan yang ingin dicapai. Umumnya menggunakan pilihan kata kerja pasif seperti “terwujudnya”, “terjaganya”, “meningkatnya”, “terciptanya”, dan sebagainya. Sebagai contoh yakni \"Meningkatnya layanan jaringan irigasi\"",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.H",
+      "kriteria_kode": "I.H.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Indikator Kinerja Kegiatan?",
+      "status": "LOLOS",
+      "evidence": [
+        "indikator\\s+kinerja\\s+kegiatan|indikator\\s+kegiatan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Indikator Kinerja Kegiatan untuk mengukur capaian kinerja kegiatan. Indikator Kinerja Kegiatan\n dilaksanakan oleh unit kerja eselon II serta merumuskan dasar ukuran target antara lain: “% (persen), orang, Kilometer (km)”",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.I",
+      "kriteria_kode": "I.I.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Klasifikasi Rincian Output?",
+      "status": "LOLOS",
+      "evidence": [
+        "klasifikasi\\s+rincian\\s+output|klasifikasi\\s+ro|kro\\s*[:\\s]",
+        "522131|521211|532111|kro\\s*\\d|mak\\s*[:\\s]|bagan\\s+akun"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Klasifikasi Rincian Output yang dipilih sesuai dengan dokumen KRO pada SEB No. 6/2025 dan 3/MK/AG/2025",
+      "sumber_regulasi": "PMK 41/2026 dan list pada SEB No. 6/2025 dan 3/MK/AG/2025"
+    },
+    {
+      "item_code": "I.J",
+      "kriteria_kode": "I.J.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Rincian Output?",
+      "status": "LOLOS",
+      "evidence": [
+        "rincian\\s+output|\\bro\\s*[:\\s]"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Rincian Output yang berupa barang atau jasa riil yang merupakan hasil akhir dari pelaksanaan Kegiatan dalam mendukung pencapaian sasaran pembangunan nasional yang dihasilkan oleh Unit Eselon II yang berfokus pada isu tertentu serta berkaitan langsung dengan tugas dan fungsi Unit Eselon II tersebut dalam mendukung pencapaian Sasaran Kegiatan yang telah ditetapkan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.K",
+      "kriteria_kode": "I.K.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Volume Rincian Output?",
+      "status": "LOLOS",
+      "evidence": [
+        "volume"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi jumlah/banyaknya kuantitas Rincian Output yang merupakan jumlah/banyaknya kuantitas Rincian Output",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.L",
+      "kriteria_kode": "I.L.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Satuan Rincian Output?",
+      "status": "LOLOS",
+      "evidence": [
+        "satuan\\s+(ukur|ro|output)|satuan\\s*[:\\s]"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi satuan ukur yang digunakan dalam rangka pengukuran kuantitas Rincian Output sesuai dengan karakteristiknya",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.M",
+      "kriteria_kode": "I.M.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Latar Belakang?",
+      "status": "LOLOS",
+      "evidence": [
+        "latar\\s+belakang"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Latar Belakang yang di dalamnya terdapat informasi Dasar Hukum dan Gambaran Umum",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "-",
+      "kriteria_kode": "I.M.2",
+      "pertanyaan": "Apakah di dalam Latar Belakang terdapat informasi Dasar Hukum?",
+      "status": "LOLOS",
+      "evidence": [
+        "dasar\\s+hukum|undang[\\s\\-]*undang|uu\\s+no|peraturan\\s+(pemerintah|presiden|menteri)|perpres|pp\\s+no|permen|kepmen|keputusan\\s+menteri|surat\\s+edaran|se\\s+no"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Dasar Hukum tugas fungsi dan/atau ketentuan yang terkait langsung dengan Rincian Output yang akan dilaksanakan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "-",
+      "kriteria_kode": "I.M.3",
+      "pertanyaan": "Apakah di dalam Latar Belakang terdapat informasi Gambaran Umum?",
+      "status": "LOLOS",
+      "evidence": [
+        "gambaran\\s+umum"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Gambaran Umum mengenai Rincian Output dan Volumenya. Khusus Rincian Output yang mendukung Pengarusutamaan Gender dan memuat Anggaran Responsif Gender, dapat ditambahkan informasi yang memuat :\n (a) Konteks/analisis situasi ketimpangan gender dari Rincian Output yang diusulkan\n (b) Penjelasan mengenai intervensi/Rincian Output/Bagian Rincian Output yang akan dilakukan oleh K/L atau Unit Eselon II untuk mengatasi situasi ketimpangan gender \n (c) Hasil Rincian Output yang diharapkan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.N",
+      "kriteria_kode": "I.N.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Penerima Manfaat?",
+      "status": "LOLOS",
+      "evidence": [
+        "penerima\\s+manfaat"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi penerima manfaat baik internal dan/atau eksternal K/L. Khusus Rincian Output yang mendukung Pengarusutamaan Gender dan memuat Anggaran Responsif Gender, tambahkan informasi mengenai data terpilah berdasarkan jenis kelamin/daerah/kelompok umur",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.O",
+      "kriteria_kode": "I.O.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Strategi Pencapaian Keluaran?",
+      "status": "LOLOS",
+      "evidence": [
+        "strategi\\s+pencapaian|metode\\s+pelaksanaan|tahapan|waktu\\s+pelaksanaan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Strategi Pencapaian Keluaran yang di dalamnya terdapat informasi Metode Pelaksanaan, Tahapan dan Waktu Pelaksanaan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "-",
+      "kriteria_kode": "I.O.2",
+      "pertanyaan": "Apakah di dalam Strategi Pencapaian Keluaran terdapat informasi Metode Pelaksanaan?",
+      "status": "LOLOS",
+      "evidence": [
+        "metode\\s+pelaksanaan|kontraktual|swakelola|penyedia\\s+jasa"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi cara pelaksanannya berupa kontrakual atau swakelola",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "-",
+      "kriteria_kode": "I.O.3",
+      "pertanyaan": "Apakah di dalam Strategi Pencapaian Keluaran terdapat informasi Tahapan dan Waktu Pelaksanaan?",
+      "status": "LOLOS",
+      "evidence": [
+        "tahapan|jadwal|waktu\\s+pelaksanaan|rencana\\s+aksi"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi tahapan yang digunakan dalam pencapaian Rincian Output. Khusus Rincian Output yang mendukung Pengarusutamaan Gender dan memuat Anggaran Responsif Gender, ditambahkan informasi yang berisi penjelasan mengenai rencana aksi yang akan digunakan untuk mengatasi situasi ketimpangan gender",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.P",
+      "kriteria_kode": "I.P.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Kurun Waktu Pencapaian Keluaran?",
+      "status": "LOLOS",
+      "evidence": [
+        "kurun\\s+waktu|jangka\\s+waktu|tahun\\s+anggaran"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi kurun waktu pelaksanaan pencapaian Keluaran",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.Q",
+      "kriteria_kode": "I.Q.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Biaya yang Diperlukan?",
+      "status": "LOLOS",
+      "evidence": [
+        "biaya|anggaran|rab|alokasi\\s+dana|total\\s+(biaya|anggaran)|rp\\s?\\d",
+        "rab|rencana\\s+anggaran\\s+biaya"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi total anggaran yang dibutuhkan untuk pencapaian Keluaran dan penjelasan bahwa rincian biaya sesuai dengan RAB terlampir",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.R",
+      "kriteria_kode": "I.R.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Manajemen Risiko?",
+      "status": "LOLOS",
+      "evidence": [
+        "manajemen\\s+risiko|matriks\\s+risiko|risiko"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Manajemen Risiko",
+      "sumber_regulasi": "Kepmen"
+    },
+    {
+      "item_code": "I.S",
+      "kriteria_kode": "I.S.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi Penanggung Jawab yang disertai dengan Tanda Tangan?",
+      "status": "LOLOS",
+      "evidence": [
+        "tanda\\s+tangan|dibuat\\s+di|disahkan|jabatan.*nama|penanggung\\s+jawab"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi nama penanggung jawab Kegiatan yang disertai Tanda Tangan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "I.T",
+      "kriteria_kode": "I.T.1",
+      "pertanyaan": "Apakah di dalam TOR terdapat informasi NIP?",
+      "status": "LOLOS",
+      "evidence": [
+        "nip\\s*[.:]?\\s*\\d{6,}|nip\\s*[.:]?"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Nomor Induk Pegawai (NIP) penanggung jawab Kegiatan",
+      "sumber_regulasi": "PMK 41/2026"
+    }
+  ],
+  "RAB": [
+    {
+      "item_code": "IV.A",
+      "kriteria_kode": "IV.A.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Kementerian/Lembaga?",
+      "status": "LOLOS",
+      "evidence": [
+        "kementerian|kementerian/lembaga|kementerian\\s+negara/lembaga|k/l\\b"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Kementerian/Lembaga yaitu Kementerian Komunikasi dan Digital",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.B",
+      "kriteria_kode": "IV.B.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Unit Eselon II/Satuan Kerja?",
+      "status": "LOLOS",
+      "evidence": [
+        "unit\\s+eselon|eselon\\s+(i{1,3}v?|iv)|direktorat\\s+jenderal|ditjen|deputi|badan|inspektorat|staf\\s+ahli|satuan\\s+kerja|satker|unit\\s+kerja"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Unit Eselon II/Satuan Kerja sebagai penanggung jawab Kegiatan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.C",
+      "kriteria_kode": "IV.C.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Kegiatan?",
+      "status": "LOLOS",
+      "evidence": [
+        "kegiatan\\s*[:\\s]|nama\\s+kegiatan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Kegiatan yang berupa aktivitas untuk menunjang program yang ditentukan. Kegiatan dapat dilaksanakan oleh beberapa unit eselon II dan/atau Satker dalam satu eselon I yang sama. Sebagai contoh yakni “Pengembangan Jaringan Irigasi Permukaan, Rawa, dan Non-Padi”",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.D",
+      "kriteria_kode": "IV.D.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Sasaran Kegiatan?",
+      "status": "LOLOS",
+      "evidence": [
+        "sasaran\\s+kegiatan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Sasaran Kegiatan yang merupakan hasil kinerja kegiatan yang ingin dicapai. Umumnya menggunakan pilihan kata kerja pasif seperti “terwujudnya”, “terjaganya”, “meningkatnya”, “terciptanya”, dan sebagainya. Sebagai contoh yakni \"Meningkatnya layanan jaringan irigasi\"",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.E",
+      "kriteria_kode": "IV.E.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Indikator Kinerja Kegiatan?",
+      "status": "LOLOS",
+      "evidence": [
+        "indikator\\s+kinerja\\s+kegiatan|indikator\\s+kegiatan"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Indikator Kinerja Kegiatan untuk mengukur capaian kinerja kegiatan. Indikator Kinerja Kegiatan\n dilaksanakan oleh unit kerja eselon II serta merumuskan dasar ukuran target antara lain: “% (persen), orang, Kilometer (km)”",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.F",
+      "kriteria_kode": "IV.F.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Klasifikasi Rincian Output?",
+      "status": "LOLOS",
+      "evidence": [
+        "klasifikasi\\s+rincian\\s+output|klasifikasi\\s+ro|kro\\s*[:\\s]",
+        "522131|521211|532111|kro\\s*\\d|mak\\s*[:\\s]|bagan\\s+akun"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Klasifikasi Rincian Output yang dipilih sesuai dengan dokumen KRO pada SEB No. 6/2025 dan 3/MK/AG/2025",
+      "sumber_regulasi": "PMK 41/2026 dan list pada SEB No. 6/2025 dan 3/MK/AG/2025"
+    },
+    {
+      "item_code": "IV.G",
+      "kriteria_kode": "IV.G.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Rincian Output?",
+      "status": "LOLOS",
+      "evidence": [
+        "rincian\\s+output|\\bro\\s*[:\\s]"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Rincian Output yang berupa barang atau jasa riil yang merupakan hasil akhir dari pelaksanaan Kegiatan dalam mendukung pencapaian sasaran pembangunan nasional yang dihasilkan oleh Unit Eselon II yang berfokus pada isu tertentu serta berkaitan langsung dengan tugas dan fungsi Unit Eselon II tersebut dalam mendukung pencapaian Sasaran Kegiatan yang telah ditetapkan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.H",
+      "kriteria_kode": "IV.H.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Volume?",
+      "status": "LOLOS",
+      "evidence": [
+        "volume"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi jumlah/banyaknya kuantitas Rincian Output yang merupakan jumlah/banyaknya kuantitas Rincian Output",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.I",
+      "kriteria_kode": "IV.I.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Satuan Ukur?",
+      "status": "LOLOS",
+      "evidence": [
+        "satuan\\s+(ukur|ro|output)|satuan\\s*[:\\s]"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi satuan ukur yang digunakan dalam rangka pengukuran kuantitas Rincian Output sesuai dengan karakteristiknya",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.J",
+      "kriteria_kode": "IV.J.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Alokasi Dana?",
+      "status": "LOLOS",
+      "evidence": [
+        "biaya|anggaran|rab|alokasi\\s+dana|total\\s+(biaya|anggaran)|rp\\s?\\d",
+        "alokasi\\s+dana"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Alokasi Dana yang dibutuhkan untuk pencapaian Keluaran",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.K",
+      "kriteria_kode": "IV.K.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi Penanggung Jawab yang disertai dengan Tanda Tangan?",
+      "status": "LOLOS",
+      "evidence": [
+        "tanda\\s+tangan|dibuat\\s+di|disahkan|jabatan.*nama|penanggung\\s+jawab"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi nama penanggung jawab Kegiatan yang disertai Tanda Tangan",
+      "sumber_regulasi": "PMK 41/2026"
+    },
+    {
+      "item_code": "IV.L",
+      "kriteria_kode": "IV.L.1",
+      "pertanyaan": "Apakah di dalam RAB terdapat informasi NIP?",
+      "status": "LOLOS",
+      "evidence": [
+        "nip\\s*[.:]?\\s*\\d{6,}|nip\\s*[.:]?"
+      ],
+      "note": "",
+      "feedback": "Tambahkan informasi Nomor Induk Pegawai (NIP) penanggung jawab Kegiatan",
+      "sumber_regulasi": "PMK 41/2026"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+ "rows": 2200,
+ "missing": 0,
+ "documents": 200,
+ "split_rows": {
+  "train": 1815,
+  "val": 165,
+  "test": 220
+ },
+ "split_docs": {
+  "train": 165,
+  "val": 15,
+  "test": 20
+ },
+ "synthetic_docs": 29,
+ "scenarios": {
+  "section_removed": 3,
+  "weakened_content": 3,
+  "evidence_elsewhere": 2,
+  "no_physical_location": 2,
+  "broken_table": 3,
+  "k1_positive": 3,
+  "k2_positive": 3,
+  "k3_positive": 2,
+  "k1_negative": 2,
+  "k2_negative": 3,
+  "k3_negative": 3
+ },
+ "evidence_status": {
+  "OK": 1696,
+  "PARTIAL": 417,
+  "EVIDENCE_NOT_RETRIEVED": 87
+ },
+ "teacher_models": {
+  "cx/gpt-5.6-terra": 278,
+  "ag/gemini-3.8-flash-high": 1922
+ },
+ "conflicts": 4,
+ "labels": {
+  "train": {
+   "GEN-II.A.1": {
+    "NOT_PASS": 125,
+    "PASS": 40
+   },
+   "GEN-II.B.1-HOW": {
+    "PASS": 151,
+    "NOT_PASS": 14
+   },
+   "GEN-II.B.1-WHAT": {
+    "PASS": 156,
+    "NOT_PASS": 9
+   },
+   "GEN-II.B.1-WHEN": {
+    "PASS": 154,
+    "NOT_PASS": 11
+   },
+   "GEN-II.B.1-WHERE": {
+    "NOT_PASS": 50,
+    "PASS": 115
+   },
+   "GEN-II.B.1-WHO": {
+    "PASS": 150,
+    "NOT_PASS": 15
+   },
+   "GEN-II.B.1-WHY": {
+    "PASS": 154,
+    "NOT_PASS": 11
+   },
+   "GEN-II.B.2": {
+    "PASS": 134,
+    "NOT_PASS": 31
+   },
+   "KAT-K1": {
+    "NOT_MATCH": 141,
+    "MATCH": 24
+   },
+   "KAT-K2": {
+    "NOT_MATCH": 152,
+    "MATCH": 13
+   },
+   "KAT-K3": {
+    "MATCH": 78,
+    "NOT_MATCH": 87
+   }
+  },
+  "val": {
+   "GEN-II.A.1": {
+    "NOT_PASS": 12,
+    "PASS": 3
+   },
+   "GEN-II.B.1-HOW": {
+    "PASS": 13,
+    "NOT_PASS": 2
+   },
+   "GEN-II.B.1-WHAT": {
+    "PASS": 15
+   },
+   "GEN-II.B.1-WHEN": {
+    "PASS": 15
+   },
+   "GEN-II.B.1-WHERE": {
+    "NOT_PASS": 6,
+    "PASS": 9
+   },
+   "GEN-II.B.1-WHO": {
+    "PASS": 14,
+    "NOT_PASS": 1
+   },
+   "GEN-II.B.1-WHY": {
+    "PASS": 14,
+    "NOT_PASS": 1
+   },
+   "GEN-II.B.2": {
+    "PASS": 14,
+    "NOT_PASS": 1
+   },
+   "KAT-K1": {
+    "NOT_MATCH": 12,
+    "MATCH": 3
+   },
+   "KAT-K2": {
+    "NOT_MATCH": 14,
+    "MATCH": 1
+   },
+   "KAT-K3": {
+    "MATCH": 8,
+    "NOT_MATCH": 7
+   }
+  },
+  "test": {
+   "GEN-II.A.1": {
+    "PASS": 6,
+    "NOT_PASS": 14
+   },
+   "GEN-II.B.1-HOW": {
+    "PASS": 17,
+    "NOT_PASS": 3
+   },
+   "GEN-II.B.1-WHAT": {
+    "PASS": 19,
+    "NOT_PASS": 1
+   },
+   "GEN-II.B.1-WHEN": {
+    "PASS": 20
+   },
+   "GEN-II.B.1-WHERE": {
+    "PASS": 12,
+    "NOT_PASS": 8
+   },
+   "GEN-II.B.1-WHO": {
+    "PASS": 18,
+    "NOT_PASS": 2
+   },
+   "GEN-II.B.1-WHY": {
+    "PASS": 19,
+    "NOT_PASS": 1
+   },
+   "GEN-II.B.2": {
+    "PASS": 19,
+    "NOT_PASS": 1
+   },
+   "KAT-K1": {
+    "NOT_MATCH": 18,
+    "MATCH": 2
+   },
+   "KAT-K2": {
+    "NOT_MATCH": 18,
+    "MATCH": 2
+   },
+   "KAT-K3": {
+    "MATCH": 7,
+    "NOT_MATCH": 13
+   }
+  }
+ },
+ "train_minority_below_30pct": [
+  "GEN-II.A.1:PASS",
+  "GEN-II.B.1-HOW:NOT_PASS",
+  "GEN-II.B.1-WHAT:NOT_PASS",
+  "GEN-II.B.1-WHEN:NOT_PASS",
+  "GEN-II.B.1-WHO:NOT_PASS",
+  "GEN-II.B.1-WHY:NOT_PASS",
+  "GEN-II.B.2:NOT_PASS",
+  "KAT-K1:MATCH",
+  "KAT-K2:MATCH"
+ ],
+ "val_docs": [
+  "4485.EBB.971__2027__2de94b97",
+  "4491.EBA.963__2026__6fe160e6",
+  "4492.EBD.002__2026__9cd63f8a",
+  "4497.EBD.003__2026__a2230d6d",
+  "7446.CCL.001__2026__136ac3c5",
+  "7447.CCL.001__2026__7861ca6f",
+  "7657.CAA.001__2026__fc83ed54",
+  "NOCODE-2d7a324b80__2027__2d7a324b",
+  "NOCODE-6fc85b12a6__2027__6fc85b12",
+  "NOCODE-7100a2da52__2027__7100a2da",
+  "NOCODE-872af477f9__2027__872af477",
+  "NOCODE-ed01ddcffd__2027__ed01ddcf",
+  "NOCODE-f536e34e2b__2027__f536e34e",
+  "NOCODE-fac17901bc__2027__fac17901",
+  "NOCODE-ff5cce5489__2027__ff5cce54"
+ ],
+ "test_docs": [
+  "4493.AAH.001__2026__949d8a7e",
+  "4497.EBD.001__2026__e74bf6c2",
+  "6995.EBC.954__2026__b960c63a",
+  "6995.EBC.Z13__2027__8918ad91",
+  "6995.EBD.Z25__2027__24f6e97d",
+  "7427.EBA.958__2027__289eb987",
+  "7428.EBC.Z13__2027__5e5c4f89",
+  "7437.BAH.U01__2027__da0d85c3",
+  "7440.RDS.002__2027__1059b23e",
+  "7441.AAG.001__2027__6822e9f7",
+  "7441.FAE.001__2027__a7bc10a0",
+  "7445.PAA.001__2026__4acee1f1",
+  "7450.SCA.001__2026__93aef689",
+  "NOCODE-5f727a17a9__2027__5f727a17",
+  "NOCODE-82ed163f00__2027__82ed163f",
+  "NOCODE-9e177598b9__2027__9e177598",
+  "NOCODE-aebee8ed8a__2027__aebee8ed",
+  "NOCODE-af1980df50__2027__af1980df",
+  "NOCODE-b11646124a__2027__b1164612",
+  "NOCODE-daaaa60c71__2027__daaaa60c"
+ ]
+}

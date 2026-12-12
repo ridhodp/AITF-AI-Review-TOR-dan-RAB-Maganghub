@@ -1,0 +1,53 @@
+Baris I.Q: 2915 (sebelumnya 2915)
+
+Asal -> hasil:
+  benar_lama -> ada_rujukan -> logis: 360
+  benar_lama -> asli_tanpa_rujukan -> tidak: 86
+  benar_lama -> sintetis_disisipi -> logis: 1016
+  rusak_lama HAPUS_NOMINAL -> HAPUS_NOMINAL: 702
+  rusak_lama KOSONG -> HAPUS_RUJUKAN_RAB: 9
+  rusak_lama KOSONG -> KOSONG: 65
+  rusak_lama KOSONG -> NOMINAL_BEDA_RAB: 48
+  rusak_lama KOSONG -> TANPA_RUJUKAN_RAB: 93
+  rusak_lama SIMBOL -> HAPUS_RUJUKAN_RAB: 12
+  rusak_lama SIMBOL -> NOMINAL_BEDA_RAB: 35
+  rusak_lama SIMBOL -> SIMBOL: 54
+  rusak_lama SIMBOL -> TANPA_RUJUKAN_RAB: 79
+  rusak_lama TUKAR_UNSUR -> HAPUS_RUJUKAN_RAB: 20
+  rusak_lama TUKAR_UNSUR -> NOMINAL_BEDA_RAB: 82
+  rusak_lama TUKAR_UNSUR -> TANPA_RUJUKAN_RAB: 140
+  rusak_lama TUKAR_UNSUR -> TUKAR_UNSUR: 114
+
+Label per split (logis/tidak):
+  train: 1113/1200  (48% logis)
+  val  : 142/143  (50% logis)
+  test : 121/196  (38% logis)
+
+Metode per split:
+  test ASLI: 121
+  test HAPUS_NOMINAL: 78
+  test HAPUS_RUJUKAN_RAB: 12
+  test KOSONG: 14
+  test NOMINAL_BEDA_RAB: 11
+  test SIMBOL: 9
+  test TANPA_RUJUKAN_RAB: 55
+  test TUKAR_UNSUR: 17
+  train ASLI: 1113
+  train HAPUS_NOMINAL: 559
+  train HAPUS_RUJUKAN_RAB: 28
+  train KOSONG: 46
+  train NOMINAL_BEDA_RAB: 136
+  train SIMBOL: 39
+  train TANPA_RUJUKAN_RAB: 301
+  train TUKAR_UNSUR: 91
+  val ASLI: 142
+  val HAPUS_NOMINAL: 65
+  val HAPUS_RUJUKAN_RAB: 1
+  val KOSONG: 5
+  val NOMINAL_BEDA_RAB: 18
+  val SIMBOL: 6
+  val TANPA_RUJUKAN_RAB: 42
+  val TUKAR_UNSUR: 6
+
+Total Biaya RAB 'tidak tersedia': 267
+Perkiraan request alasan: 2915

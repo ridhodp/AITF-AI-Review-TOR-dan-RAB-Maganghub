@@ -1,0 +1,62 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Client/source documents and datasets (keep outside public/source repository)
+dokumen-pendukung/
+data/
+datasets/
+# Machine-learning artifacts
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+*.model
+*.bin
+*.ckpt
+wandb/
+mlruns/
+**/.ipynb_checkpoints/
+
+# Runtime and user data
+backend/storage/
+storage/
+api_data/
+pipeline_output/
+qdrant_data/
+*.sqlite
+*.db
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary Office files
+~$*
+
+# Landing Jeli: hasil pengujian lokal
+landing/shots/
+landing/*.log
+landing/.nginx-test/

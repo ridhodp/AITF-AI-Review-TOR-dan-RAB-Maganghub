@@ -1,0 +1,124 @@
+# Pengaturan khusus server produksi (VPS). Dipakai BERSAMA docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Bedanya dengan development (lihat docs/deploy.md):
+# - Hanya Caddy yang membuka port ke luar (80/443, HTTPS otomatis). Postgres,
+#   Redis, Qdrant, API, dan frontend hanya bisa dihubungi di jaringan internal.
+# - Migration dijalankan sekali oleh layanan `migrate` sebelum API menyala.
+# - Swagger/ReDoc dimatikan (ENABLE_API_DOCS=false).
+# - Batas memori worker, daur ulang proses Celery yang membengkak, dan rotasi log.
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:?Set POSTGRES_USER in .env}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:?Set POSTGRES_DB in .env}
+  QDRANT_URL: http://qdrant:6333
+  REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379/0
+  CELERY_BROKER_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379/1
+  CELERY_RESULT_BACKEND: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379/2
+  FILE_STORAGE_PATH: /app/storage
+  ENABLE_API_DOCS: "false"
+
+services:
+  postgres:
+    restart: always
+    logging: *logging
+
+  redis:
+    restart: always
+    logging: *logging
+
+  qdrant:
+    restart: always
+    ports: !reset []
+    logging: *logging
+
+  # Sekali jalan: skema database dinaikkan ke versi terbaru, lalu berhenti.
+  migrate:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment: *backend-env
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    networks:
+      - app_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+    logging: *logging
+
+  api:
+    restart: always
+    ports: !reset []
+    environment: *backend-env
+    command: !override
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - ${API_WORKERS:-2}
+      - --proxy-headers
+      - --forwarded-allow-ips
+      - "*"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    logging: *logging
+
+  celery_worker:
+    restart: always
+    environment: *backend-env
+    mem_limit: ${WORKER_MEMORY_LIMIT:-6g}
+    command: !override
+      - celery
+      - -A
+      - app.tasks.celery_app
+      - worker
+      - --loglevel=info
+      - --concurrency=1
+      - -Q
+      - ingestion,review
+      # Proses anak didaur ulang bila memorinya melewati batas ini (KB), sebelum
+      # kernel membunuh container (Exited 137) di tengah pekerjaan.
+      - --max-memory-per-child=${WORKER_MAX_MEMORY_PER_CHILD_KB:-3000000}
+    logging: *logging
+
+  frontend:
+    restart: always
+    ports: !reset []
+    logging: *logging
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: always
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?Set SITE_ADDRESS (domain server) in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - app_net
+    depends_on:
+      - frontend
+    logging: *logging
+
+volumes:
+  caddy_data:
+    name: tor-rab-ai-reviewer_caddy_data
+  caddy_config:
+    name: tor-rab-ai-reviewer_caddy_config

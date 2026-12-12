@@ -1,0 +1,529 @@
+TOR sumber: 1473 (grok 55, chatgpt 7, haiku5.5 345, gemini 212, claude_haiku_5.5_baru 694, gemini_3.5_flash_lite_baru 1, asli 159); split train 1183 / val 233 / test 57
+Versi TOR: train: LOLOS 1183 / REVISI 1183, val: LOLOS 233 / REVISI 233, test: LOLOS 0 / REVISI 0
+
+butir                              split  benar  salah   metode salah
+I.M.2 Dasar Hukum                  train   1591    531   TUKAR_UNSUR=176, HAPUS_SUBBAGIAN=123, KOSONG=105, SIMBOL=88, HAPUS_REGULASI=39
+I.M.2 Dasar Hukum                  val      345    115   TUKAR_UNSUR=39, HAPUS_SUBBAGIAN=27, KOSONG=23, SIMBOL=20, HAPUS_REGULASI=6
+I.M.2 Dasar Hukum                  test       0      0   
+I.M.3 Gambaran Umum                train   1592    530   HAPUS_VOLUME=168, TUKAR_DOKUMEN=126, TUKAR_UNSUR=84, HAPUS_SUBBAGIAN=59, KOSONG=51, SIMBOL=42
+I.M.3 Gambaran Umum                val      345    115   HAPUS_VOLUME=36, TUKAR_DOKUMEN=28, TUKAR_UNSUR=18, HAPUS_SUBBAGIAN=13, KOSONG=11, SIMBOL=9
+I.M.3 Gambaran Umum                test       0      0   
+I.M.1 Latar Belakang               train   1061   1061   INDUK=1061
+I.M.1 Latar Belakang               val      230    230   INDUK=230
+I.M.1 Latar Belakang               test       0      0   
+I.O.2 Metode Pelaksanaan           train   1572    524   HAPUS_METODE=143, TUKAR_UNSUR=136, HAPUS_SUBBAGIAN=95, KOSONG=82, SIMBOL=68
+I.O.2 Metode Pelaksanaan           val      325    109   TUKAR_UNSUR=29, HAPUS_METODE=27, HAPUS_SUBBAGIAN=20, KOSONG=18, SIMBOL=15
+I.O.2 Metode Pelaksanaan           test       0      0   
+I.O.3 Tahapan dan Waktu Pelaksanaan train   1572    524   HAPUS_WAKTU=166, TUKAR_DOKUMEN=125, TUKAR_UNSUR=83, HAPUS_SUBBAGIAN=58, KOSONG=50, SIMBOL=42
+I.O.3 Tahapan dan Waktu Pelaksanaan val      326    108   HAPUS_WAKTU=33, TUKAR_DOKUMEN=26, TUKAR_UNSUR=17, HAPUS_SUBBAGIAN=12, KOSONG=11, SIMBOL=9
+I.O.3 Tahapan dan Waktu Pelaksanaan test       0      0   
+I.O.1 Strategi Pencapaian Keluaran train   1048   1048   INDUK=1048
+I.O.1 Strategi Pencapaian Keluaran val      217    217   INDUK=217
+I.O.1 Strategi Pencapaian Keluaran test       0      0   
+I.N.1 Penerima Manfaat             train   1161   1161   TUKAR_UNSUR=552, KOSONG=332, SIMBOL=277
+I.N.1 Penerima Manfaat             val      233    233   TUKAR_UNSUR=110, KOSONG=67, SIMBOL=56
+I.N.1 Penerima Manfaat             test       0      0   
+I.P Kurun Waktu Pencapaian Keluaran train   1147   1147   TUKAR_UNSUR=478, KOSONG=287, SIMBOL=239, HAPUS_WAKTU=143
+I.P Kurun Waktu Pencapaian Keluaran val      232    232   TUKAR_UNSUR=102, KOSONG=62, SIMBOL=51, HAPUS_WAKTU=17
+I.P Kurun Waktu Pencapaian Keluaran test       0      0   
+I.Q Biaya yang Diperlukan          train   1178   1178   HAPUS_NOMINAL=574, TUKAR_UNSUR=287, KOSONG=173, SIMBOL=144
+I.Q Biaya yang Diperlukan          val      233    233   HAPUS_NOMINAL=113, TUKAR_UNSUR=57, KOSONG=34, SIMBOL=29
+I.Q Biaya yang Diperlukan          test       0      0   
+I.R Manajemen Risiko               train   1169   1169   TUKAR_UNSUR=389, KOSONG_TABEL=351, KOSONG=234, SIMBOL=195
+I.R Manajemen Risiko               val      232    232   TUKAR_UNSUR=79, KOSONG_TABEL=66, KOSONG=47, SIMBOL=40
+I.R Manajemen Risiko               test       0      0   
+
+Total baris kelompok: train=13528, val=2754 (semua 16282)
+Baris yang memakai jawaban asli dataset sintetis (tanpa API): 3541
+PERMINTAAN KE OPENROUTER: 12741 request | perkiraan token input ~15.05 juta, output ~8.92 juta | ~$5.96
+Panjang baris (perkiraan token): median 924, p95 1471, maks 4578
+
+Catatan:
+  sintetis: tanpa jawaban valid (alasan dibuat ulang) = 4225
+  sintetis: sub-bagian tak terbaca = 38
+  sintetis: json rusak = 1
+  haiku5.5:Pelatihan Keterampilan Kerja bagi Pencari Kerja | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Rekrutmen peserta dan verifikasi dilakukan pada Januari–Februari 2026. Pelatihan berlangsung pada Ma'
+  haiku5.5:Penguatan Layanan Pengaduan Perempuan dan Anak | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Penyusunan standar prosedur dilakukan pada Januari–Februari 2026, lalu pelatihan petugas pada Maret–'
+  haiku5.5:Pengembangan Desa Wisata Berbasis Masyarakat | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Penilaian desa dan pemetaan potensi dilakukan pada Januari–Maret 2026, kemudian pelatihan pengelola '
+  haiku5.5:Pengelolaan Cadangan Pangan Pemerintah Daerah | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Pengadaan beras dilakukan pada Januari–April 2026 dan disimpan di gudang sampai Juni 2026. Penyalura'
+  haiku5.5:Revitalisasi Pasar Rakyat | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Perencanaan teknis dan verifikasi pasar dilakukan pada Januari–Maret 2026, lalu lelang penyedia pada'
+  haiku5.5:Digitalisasi Arsip Statis Nasional | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Inventarisasi dan seleksi arsip prioritas dilakukan pada Januari–Maret 2026. Pemindaian dan pengolah'
+  haiku5.5:Pengawasan Pangan Olahan di Pasar Tradisional | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Penetapan pasar sasaran dan pelatihan petugas dilakukan pada Januari–Februari 2026. Pengambilan samp'
+  haiku5.5:Pendampingan Penyusunan Dokumen Rencana Pembangunan Daerah | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Penyelarasan indikator nasional dan daerah dilakukan pada Februari–April 2026. Penyusunan draf RPJMD'
+  haiku5.5:Program Magang Talenta Digital bagi Mahasiswa Vokasi | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui perguruan tinggi vokasi dan instansi mitra.'
+  haiku5.5:Hibah Riset Kecerdasan Artifisial untuk Layanan Publik | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kompetitif melalui seleksi proposal terbuka dan pendampingan peneliti.'
+  haiku5.5:Simulasi Latihan Keamanan Siber Lintas Sektor | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui skenario simulasi dan evaluasi pascalatihan.'
+  haiku5.5:Penyusunan Lisensi Data Terbuka Pemerintah Daerah | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui lokakarya regional dan konsultasi hukum.'
+  haiku5.5:Kajian Dampak Kebijakan Digital terhadap Pekerja Informal | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui survei rumah tangga dan wawancara mendalam.'
+  haiku5.5:Pelatihan Pengelolaan Layanan Pengaduan Daring bagi Pemerint | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui pelatihan daring dan pendampingan langsung ke kabup'
+  haiku5.5:Kampanye Literasi Media bagi Remaja di Sekolah | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui lokakarya sekolah dan produksi konten edukatif.'
+  haiku5.5:Akselerasi Startup Digital Tahap Awal di Enam Kota | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui mentor industri dan mitra inkubator lokal.'
+  haiku5.5:Pelaksanaan Kerja Sama Ketenagaan Digital dengan Negara ASEA | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui perundingan teknis dan konsultasi dengan kementeria'
+  haiku5.5:Fasilitasi Konten Lokal Berbahasa Daerah di Platform Digital | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kompetitif melalui seleksi proposal komunitas dan pendampingan produksi'
+  haiku5.5:Pengembangan Kanal Partisipasi Warga dalam Musyawarah Rencan | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui pendampingan daerah dan uji coba di tiga kabupaten.'
+  haiku5.5:Penguatan Pengadaan Perangkat Teknologi Pemerintah Daerah | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui penyusunan katalog elektronik dan bimbingan teknis.'
+  haiku5.5:Pelatihan Guru Pembelajaran Berbasis Digital di Sekolah Dasa | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui pelatihan daring dan praktik kelas di sekolah sasar'
+  haiku5.5:Fasilitasi Distribusi Film Pendek melalui Layanan Streaming  | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui kurasi karya dan kesepakatan distribusi dengan plat'
+  haiku5.5:Penataan Menara Telekomunikasi Bersama di Kawasan Perkotaan | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui pemetaan titik menara bersama pemerintah kota dan o'
+  haiku5.5:Pengukuran Kecepatan Internet Seluler di Jalur Tol | I.M.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan menghasilkan pengukuran kecepatan dan kestabilan internet seluler di sepanjang jalur tol. D'
+  haiku5.5:Asesmen Keamanan Infrastruktur Informasi Vital Sektor Pemeri | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terstruktur melalui wawancara sistem dan pengujian kerentanan terbatas.'
+  haiku5.5:Harmonisasi Metadata Data Sektoral dalam Satu Data Indonesia | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui lokakarya standar metadata dan pendampingan teknis.'
+  haiku5.5:Pengembangan Layanan Identitas Digital Kependudukan untuk La | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui integrasi API dan uji keamanan bersama dinas kepend'
+  haiku5.5:Pelatihan Kompetensi Digital bagi ASN Kementerian | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terpusat melalui kelas daring dan uji kompetensi berbasis tugas.'
+  haiku5.5:Pemeriksaan Keabsahan Registrasi Ulang Kartu Pelanggan | I.M.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan memeriksa keabsahan dua juta registrasi ulang kartu pelanggan seluler. Pemeriksaan mencocok'
+  haiku5.5:Penyediaan Portal Informasi Publik Digital Kementerian | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terpusat melalui pengembangan portal dan sinkronisasi data unit kerja.'
+  haiku5.5:Pencatatan Hak Cipta Karya Kreatif Digital Daerah | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui layanan pendaftaran daring dan verifikasi berkas.'
+  haiku5.5:Penyederhanaan Prosedur Administrasi Pemerintahan Berbasis D | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara bertahap melalui pemetaan alur layanan dan perancangan ulang formulir d'
+  haiku5.5:Penyusunan Naskah Akademik Regulasi Ruang Digital | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui diskusi kelompok terpumpun dan kajian literatur.'
+  haiku5.5:Pelatihan Pengelolaan Kanal Digital bagi BUMDes | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui pelatihan lapangan dan pendampingan pengelolaan sit'
+  haiku5.5:Pendampingan Dasbor Kinerja Digital Pemerintah Daerah | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terstruktur melalui pendampingan teknis dan penyusunan indikator bersam'
+  haiku5.5:Penerapan Sistem Pencatatan Keuangan Digital pada Satuan Ker | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara bertahap melalui uji sistem paralel dan pelatihan operator satuan kerja'
+  haiku5.5:Penanganan Laporan Dugaan Pelanggaran Ketentuan ITE pada Kon | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terpusat melalui sistem tiket dan koordinasi dengan aparat penegak huku'
+  haiku5.5:Pendampingan Kepatuhan Penyelenggara Sistem Elektronik Lingk | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui asesmen mandiri dan konsultasi teknis berkala.'
+  haiku5.5:Penyelenggaraan Program Vokasi Keterampilan Digital bagi Sis | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui praktik berbasis proyek bersama mitra industri.'
+  haiku5.5:Fasilitasi Pendirian Perseroan Terbatas Startup Digital Daer | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terpusat melalui layanan konsultasi hukum dan pendampingan notaris mitr'
+  haiku5.5:Pengembangan Kawasan Industri Perakitan Perangkat Komunikasi | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui kemitraan dengan pemerintah daerah dan investor swa'
+  haiku5.5:Penyusunan Dasbor Pemantauan Rencana Pembangunan Digital Nas | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terstruktur melalui pengumpulan indikator dan validasi data unit kerja.'
+  haiku5.5:Penyelenggaraan Musrenbang Daring Tingkat Kecamatan | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui aplikasi usulan daring dan forum tatap muka terbata'
+  haiku5.5:Pengembangan Sistem Peringatan Dini Bencana Berbasis Pesan S | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui uji sirkulasi pesan dan koordinasi dengan badan dae'
+  haiku5.5:Pemantauan Digital Jaringan Listrik di Sekitar Menara Teleko | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara bertahap melalui pemasangan sensor daya dan integrasi data operator.'
+  haiku5.5:Penyusunan Pedoman Penyimpanan Dokumen Elektronik bagi Badan | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui kajian standar dan uji penerapan di mitra percontoh'
+  haiku5.5:Pengembangan Peta Dasar Digital Kawasan Perkotaan | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara terstruktur melalui survei lapangan, pengolahan citra, dan verifikasi d'
+  haiku5.5:Penyediaan Sistem Pembayaran Retribusi Digital bagi Pemerint | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui integrasi kanal bayar dan sosialisasi kepada wajib '
+  haiku5.5:Sosialisasi Pemanfaatan Data Satelit Komunikasi bagi Pemerin | I.O.2 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Kegiatan dilaksanakan secara kolaboratif melalui lokakarya teknis dan demonstrasi aplikasi daring.'
+  gemini:Inspeksi Kelaiklautan Kapal Penyeberangan dan Transportasi S | I.O.3 dibuang: tidak lolos cek kriteria walau berlabel logis: 'Pelaksanaan uji kelaiklautan dibagi dalam dua gelombang inspeksi. Inspeksi uji petik gelombang perta'
+  (PA.2027 PNBP) AAG-001 - TOR PM Pendekatan Kota Cerdas 2027 Rev180826.docx | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  (PA.2027 PNBP) AAG-001 - TOR PM Pendekatan Kota Cerdas 2027 Rev180826.docx | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  (PA.2027 PNBP) FAE.001 - TOR Pemantauan dan Evaluasi Kebijakan Teknologi Pemerintah Digital Rev180826.docx | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  (PA.2027 PNBP) FAE.001 - TOR Pemantauan dan Evaluasi Kebijakan Teknologi Pemerintah Digital Rev180826.docx | I.N Penerima Manfaat dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  (PA.2027 PNBP) FAE.001 - TOR Pemantauan dan Evaluasi Kebijakan Teknologi Pemerintah Digital Rev180826.docx | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  0. TOR_7437.BAH.U00 Pemantauan, Pengukuran, dan Penanganan Gangguan Frekuensi Radio Dalam Kota | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  0. TOR_7437.BAH.U00 Pemantauan, Pengukuran, dan Penanganan Gangguan Frekuensi Radio Dalam Kota | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  0. TOR_7437.BAH.U00 Pemantauan, Pengukuran, dan Penanganan Gangguan Frekuensi Radio Dalam Kota | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  009 - TOR 2027 OM Sistem Perizinan Telekomunikasi Pemutakhiran | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  009 - TOR 2027 OM Sistem Perizinan Telekomunikasi Pemutakhiran | I.P Kurun Waktu Pencapaian Keluaran dilewati: lebih dari 8000 karakter
+  01. PAA - KAK Rancangan Revisi UU KIP No. 14 Tahun 2008 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  01. PAA - KAK Rancangan Revisi UU KIP No. 14 Tahun 2008 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  011 - TOR 2027 OM Sistem Informasi Manajemen Layanan Publik Bidang Penyiaran Pemutakhiran | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  02. PEF - KAK Sosialisasi dan Bimtek Kebijakan Standarisasi Pengelolaan Akses dan Aset Konten Informasi Publik | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  02. PEF - KAK Sosialisasi dan Bimtek Kebijakan Standarisasi Pengelolaan Akses dan Aset Konten Informasi Publik | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  03. 7437-BIF-101 -  TOR KEPATUHAN SANKSI | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  03. 7437-BIF-101 -  TOR KEPATUHAN SANKSI | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  03. PFA - KAK NSPK Pengelolaan Akses dan Aset Konten Informasi Publik | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4523.PDI.001 [REV] 1. TOR Fasilitasi UKW-Ranwal 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4523.PDI.001 [REV] 1. TOR Fasilitasi UKW-Ranwal 2026 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.GH.4523.PDI.001 [REV] 1. TOR Fasilitasi UKW-Ranwal 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  059.GH.4523.PDI.001 [REV] 1. TOR Fasilitasi UKW-Ranwal 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4523.SCA.001 9. TOR Pelatihan Jurnalis-Ranwal 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4523.SCA.001 9. TOR Pelatihan Jurnalis-Ranwal 2026 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4523.SCA.001 9. TOR Pelatihan Jurnalis-Ranwal 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  059.GH.4524.BMB.301 TOR USULAN PI TA 2026 - BMB Diseminasi Penyiaran (03062025) tte | I.M.2 Dasar Hukum dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GH.4524.BMB.301 TOR USULAN PI TA 2026 - BMB Diseminasi Penyiaran (03062025) tte | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4524.BMB.301 TOR USULAN PI TA 2026 - BMB Diseminasi Penyiaran (03062025) tte | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GH.4524.BMB.301 TOR USULAN PI TA 2026 - BMB Diseminasi Penyiaran (03062025) tte | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4524.PBM.051 TOR USULAN PI TA 2026 - PBM.051 Rekomendasi Hasil Pemeringkatan Indeks Penyiaran Indonesia (03062025) tte | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4524.PBM.051 TOR USULAN PI TA 2026 - PBM.051 Rekomendasi Hasil Pemeringkatan Indeks Penyiaran Indonesia (03062025) tte | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GH.4524.PBM.051 TOR USULAN PI TA 2026 - PBM.051 Rekomendasi Hasil Pemeringkatan Indeks Penyiaran Indonesia (03062025) tte | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GH.4524.PBM.052 TOR PI 2026 - PBM Rekomendasi Pengembangan Kebijakan & Sistem Penyiaran (03062025) TTE | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GH.4524.PBM.052 TOR PI 2026 - PBM Rekomendasi Pengembangan Kebijakan & Sistem Penyiaran (03062025) TTE | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  059.GH.4524.PBM.052 TOR PI 2026 - PBM Rekomendasi Pengembangan Kebijakan & Sistem Penyiaran (03062025) TTE | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GH.4524.QIC.501 TOR USULAN PI TA 2026 - QIC Pengawasan Isi Siaran Rev 2 (03062025) | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GH.4524.QIC.501 TOR USULAN PI TA 2026 - QIC Pengawasan Isi Siaran Rev 2 (03062025) | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7441.ABO.005 (2026) ABO.005 - TOR Pemberian Pertimbangan Kelaikan Infrastruktur Pemerintah Digital | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7441.ABO.005 (2026) ABO.005 - TOR Pemberian Pertimbangan Kelaikan Infrastruktur Pemerintah Digital | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7441.ABO.005 (2026) ABO.005 - TOR Pemberian Pertimbangan Kelaikan Infrastruktur Pemerintah Digital | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  059.GK.7441.ABO.006 (2026) ABO.006 - TOR Rekomendasi Kebijakan Govtech | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7441.ABO.006 (2026) ABO.006 - TOR Rekomendasi Kebijakan Govtech | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7441.ABO.006 (2026) ABO.006 - TOR Rekomendasi Kebijakan Govtech | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7441.BAH.001 (2026) BAH.001 - TOR Layanan Evaluasi Belanja SPBE (Clearance) Pemerintah Instansi Pusat dan pemerintah Daerah | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7441.BAH.001 (2026) BAH.001 - TOR Layanan Evaluasi Belanja SPBE (Clearance) Pemerintah Instansi Pusat dan pemerintah Daerah | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7441.PAG.003 - TOR PM Penyelenggaraan PDN | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7441.PAG.003 - TOR PM Penyelenggaraan PDN | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7441.PAG.003 - TOR PM Penyelenggaraan PDN | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7441.PAG.003 - TOR PM Penyelenggaraan PDN | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7442.UBA.002 TOR USE CASE TEKNOLOGI DIGITAL PADA KOTA CERDAS_UsulanTambahan | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7445.ABO.002 TOR Rek. Kebijakan Peningkatan Postal Development Level Indonesia.docx | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7445.ABO.002 TOR Rek. Kebijakan Peningkatan Postal Development Level Indonesia.docx | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7445.FAB.002 TOR Sistem Informasi Manajemen (SIM) LPU | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7445.FAE.001 TOR Pengawasan dan Penilaian Indeks Kinerja dan Status Mutu Penyelenggara Pos | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7445.FAE.001 TOR Pengawasan dan Penilaian Indeks Kinerja dan Status Mutu Penyelenggara Pos | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7445.PAA.001 TOR Rancangan UU Pos 2026.docx (3) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7445.PBO.002 TOR IBB.docx (2) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7445.PBO.002 TOR IBB.docx (2) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7446.CCL.001 TOR 2026 OM Sistem Informasi Manajemen Layanan Publik Bidang Penyiaran Pagu Indikatif 060625 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7446.CCL.001 TOR 2026 OM Sistem Informasi Manajemen Layanan Publik Bidang Penyiaran Pagu Indikatif 060625 | I.O.2 Metode Pelaksanaan dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  059.GK.7446.CCL.001 TOR 2026 OM Sistem Informasi Manajemen Layanan Publik Bidang Penyiaran Pagu Indikatif 060625 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  059.GK.7446.CCL.001 TOR 2026 OM Sistem Informasi Manajemen Layanan Publik Bidang Penyiaran Pagu Indikatif 060625 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  059.GK.7447.BIF.002 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR POS | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7447.BIF.002 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR POS | I.N Penerima Manfaat dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  059.GK.7447.BIF.002 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR POS | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.GK.7447.BIF.003 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR PENYIARAN | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  059.GK.7447.BIF.003 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR PENYIARAN | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  059.GK.7447.BIF.003 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR PENYIARAN | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  059.GK.7447.BIF.003 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR PENYIARAN | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7447.BIF.003 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR PENYIARAN | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7447.BIF.003 KAK LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR PENYIARAN | I.P Kurun Waktu Pencapaian Keluaran dilewati: lebih dari 8000 karakter
+  059.GK.7447.CCL.001 KAK SISTEM INFORMASI PENGOLAHAN DATA DAN PELAPORAN (OP) | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7447.CCL.001 KAK SISTEM INFORMASI PENGOLAHAN DATA DAN PELAPORAN (OP) | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7447.CCL.001 KAK SISTEM INFORMASI PENGOLAHAN DATA DAN PELAPORAN (OP) | I.P Kurun Waktu Pencapaian Keluaran dilewati: lebih dari 8000 karakter
+  059.GK.7447.CCL.001 KAK SISTEM INFORMASI PENGOLAHAN DATA DAN PELAPORAN (OP) | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  059.GK.7448.SCA.001 TOR Pelatihan Keterampilan Dasar ver Juni 2025 | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7448.SCA.001 TOR Pelatihan Keterampilan Dasar ver Juni 2025 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7448.SCA.001 TOR Pelatihan Keterampilan Dasar ver Juni 2025 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7448.SCA.002 TOR-Pelatihan Literasi Digital-SBPI | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7448.SCA.002 TOR-Pelatihan Literasi Digital-SBPI | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7448.SCA.002 TOR-Pelatihan Literasi Digital-SBPI | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7449.PDI.001 KAK  Sertifikasi Berbasis SKKNI Bidang Komdigi 2026 (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7449.SCA.001 Rasionalisasi 2026 - KAK Pemberdayaan Talenta Digital 2026 sudah TTE | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7449.SCA.001 Rasionalisasi 2026 - KAK Pemberdayaan Talenta Digital 2026 sudah TTE | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7449.SCA.002 KAK Pelatihan Talenta Digital-PPTD Komdigi sudah TTE | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7449.SCA.002 KAK Pelatihan Talenta Digital-PPTD Komdigi sudah TTE | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  059.GK.7449.SCA.002 KAK Pelatihan Talenta Digital-PPTD Komdigi sudah TTE | I.P Kurun Waktu Pencapaian Keluaran dilewati: isi terpotong (berakhir dengan titik dua)
+  059.GK.7450.DCA.002 TOR DCA PNBP Aparatur 2026 (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7450.EBC.996 TOR EBC Pusbang Aparatur 2026 Rasionalisasi | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7450.EBC.996 TOR EBC Pusbang Aparatur 2026 Rasionalisasi | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7450.SCA.001 TOR INDUK SCA GTA 2026 Rasionalisasi | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7450.SCA.002 TOR SCA DLA Aparatur 2026 Rasionalisasi | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.ADE.001 PI_059.GK.7657.ADE TOR Akreditasi 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.ADE.001 PI_059.GK.7657.ADE TOR Akreditasi 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.ADE.001 PI_059.GK.7657.ADE TOR Akreditasi 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7657.AEC.001 PI_059.GK.7657.AEC TOR Kerjasama 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.AEC.001 PI_059.GK.7657.AEC TOR Kerjasama 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.AEC.001 PI_059.GK.7657.AEC TOR Kerjasama 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7657.CAA.001 PI_059.GK.7657.CAA.001 TOR Peralatan dan Fasilitas 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.CAA.001 PI_059.GK.7657.CAA.001 TOR Peralatan dan Fasilitas 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7657.DBA.001 TOR Peserta Didik PT Bidang Komdigi 2026 | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GK.7657.DBA.002 PI_059.GK.7657.DBA TOR Penelitian dan Inovasi 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.DBA.002 PI_059.GK.7657.DBA TOR Penelitian dan Inovasi 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.DBA.002 PI_059.GK.7657.DBA TOR Penelitian dan Inovasi 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7657.DBA.003 PI_059.GK.7657.DBA TOR Pengabdian Masyarakat 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.DBA.003 PI_059.GK.7657.DBA TOR Pengabdian Masyarakat 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.DBA.003 PI_059.GK.7657.DBA TOR Pengabdian Masyarakat 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GK.7657.EBC.001 PI_059.GK.7657.EBC TOR Peningkatan Karir Dosen 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.GK.7657.EBC.001 PI_059.GK.7657.EBC TOR Peningkatan Karir Dosen 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.GL.7433.QDH.002 TOR PI 2026_QDH_Fasilitasi Penyelenggara Jaringan Bergerak Seluler Dalam Penggelaran Jaringan 5G_060625. | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.GL.7433.QDH.002 TOR PI 2026_QDH_Fasilitasi Penyelenggara Jaringan Bergerak Seluler Dalam Penggelaran Jaringan 5G_060625. | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  059.WA.4485.AEC.001 TOR_Kerjasama_ok | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.WA.4485.AEC.001 TOR_Kerjasama_ok | I.N Penerima Manfaat dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  059.WA.4485.AEC.001 TOR_Kerjasama_ok | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4485.AEC.001 TOR_Kerjasama_ok | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4485.EBA.956 TOR_Layanan BMN_ok | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4485.EBC.954 TOR_Layanan Manajemen SDM_ok | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4485.EBD.955 TOR_Manajemen Keuangan_ok | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4485.EBD.974 TOR_Layanan Penyelenggaraan Kearsipan_ok | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4491.EBA.960 02. TOR Layanan Organisasi dan Tata Kelola Internal_TA 2026 | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.WA.4491.EBD.955 10. TOR Layanan Manajemen Keuangan_TA 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4492.EBA.958 TOR Layanan Hubungan Masyarakat dan Informasi 2026 - Edit PI | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4492.EBA.958 TOR Layanan Hubungan Masyarakat dan Informasi 2026 - Edit PI | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4492.EBA.958 TOR Layanan Hubungan Masyarakat dan Informasi 2026 - Edit PI | I.P Kurun Waktu Pencapaian Keluaran dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  059.WA.4492.EBC.906 TOR 2026 -  LAYANAN MANAJEMEN SDM (140225) | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  059.WA.4492.EBC.906 TOR 2026 -  LAYANAN MANAJEMEN SDM (140225) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4492.EBC.906 TOR 2026 -  LAYANAN MANAJEMEN SDM (140225) | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  059.WA.4492.EBC.906 TOR 2026 -  LAYANAN MANAJEMEN SDM (140225) | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.4492.EBD.002 TOR Pemantauan dan Evaluasi 2026 - Edit PI | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  059.WA.4492.EBD.002 TOR Pemantauan dan Evaluasi 2026 - Edit PI | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4492.EBD.002 TOR Pemantauan dan Evaluasi 2026 - Edit PI | I.P Kurun Waktu Pencapaian Keluaran dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.4492.EBD.007 5. TOR Layanan Perencanaan dan Penganggaran-Ranwal 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4492.EBD.007 5. TOR Layanan Perencanaan dan Penganggaran-Ranwal 2026 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAG.001 TOR Rancangan Peraturan Tentang Kelembagaan Kementerian Komdigi dalam Kerangka Transformasi Digital | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.001 TOR Rancangan Peraturan tentang Jabatan Fungsional Binaan Komdigi | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.AAH.002 TOR Rancangan Regulasi tentang Manajemen Jabatan | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  059.WA.4493.EBA.001 TOR Dokumen Evaluasi Reformasi Birokrasi dan Pelayanan Publik  | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  059.WA.4493.EBA.001 TOR Dokumen Evaluasi Reformasi Birokrasi dan Pelayanan Publik  | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.4493.EBA.001 TOR Dokumen Evaluasi Reformasi Birokrasi dan Pelayanan Publik  | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.EBA.001 TOR Dokumen Evaluasi Reformasi Birokrasi dan Pelayanan Publik  | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4493.EBA.001 TOR Dokumen Evaluasi Reformasi Birokrasi dan Pelayanan Publik  | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  059.WA.4493.EBA.001 TOR Dokumen Evaluasi Reformasi Birokrasi dan Pelayanan Publik  | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  059.WA.4513.EBA.957 TOR 2026 - Layanan Hukum | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  059.WA.4513.EBA.957 TOR 2026 - Layanan Hukum | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  059.WA.4513.EBA.957 TOR 2026 - Layanan Hukum | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  059.WA.4513.EBA.957 TOR 2026 - Layanan Hukum | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4513.EBA.957 TOR 2026 - Layanan Hukum | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  059.WA.4513.EBA.969 TOR 2026 - Layanan Bantuan Hukum | I.M.2 Dasar Hukum dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  059.WA.4513.EBA.969 TOR 2026 - Layanan Bantuan Hukum | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4513.EBA.969 TOR 2026 - Layanan Bantuan Hukum | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.WA.4513.EBA.969 TOR 2026 - Layanan Bantuan Hukum | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: isi diawali judul bagian lain (latar) - kemungkinan salah potong
+  059.WA.4519.AEA.001 TOR 2026_Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  059.WA.4519.AEA.001 TOR 2026_Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.4519.AEA.001 TOR 2026_Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.4519.AEA.001 TOR 2026_Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  059.WA.4519.FAC.001 TOR 2026_Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran | I.M.2 Dasar Hukum dilewati: tidak ada (present=false)
+  059.WA.4519.FAC.001 TOR 2026_Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  059.WA.4519.FAC.001 TOR 2026_Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  059.WA.4519.FAC.001 TOR 2026_Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.WA.4519.FAC.001 TOR 2026_Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  059.WA.4519.FAC.001 TOR 2026_Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.6995.EBA.994 TOR EBA.994 Sesuai PA 2026_stmm | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.6995.EBA.994 TOR EBA.994 Sesuai PA 2026_stmm | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.6995.EBC.954 3) 059.WA.6995.EBC.954 TOR Layanan Manajemen SDM 2026 (Non Dosen) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.6995.EBC.954 3) 059.WA.6995.EBC.954 TOR Layanan Manajemen SDM 2026 (Non Dosen) | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.6995.EBD.952 4) 059.WA.6995.EBD.952 TOR Layanan Perencanaan dan Penganggaran 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.6995.EBD.952 4) 059.WA.6995.EBD.952 TOR Layanan Perencanaan dan Penganggaran 2026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.6995.EBD.952 5) 059.WA.6995.EBD.953 TOR Layanan Pemantauan dan Evaluasi 2026 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.6995.EBD.952 5) 059.WA.6995.EBD.953 TOR Layanan Pemantauan dan Evaluasi 2026 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.6995.EBD.952 5) 059.WA.6995.EBD.953 TOR Layanan Pemantauan dan Evaluasi 2026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7427.EBD.955 KAK_Keuangan_2026 | I.Q Biaya yang Diperlukan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7427.EBD.955 KAK_Keuangan_2026 | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  059.WA.7428.EBA.956 TOR BMN DITJEN TPD 2026 (signed) (1) | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.7428.EBA.956 TOR BMN DITJEN TPD 2026 (signed) (1) | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.WA.7428.EBA.956 TOR BMN DITJEN TPD 2026 (signed) (1) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBA.956 TOR BMN TA 2026.docx | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBA.956 TOR BMN TA 2026.docx | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  059.WA.7430.EBA.956 TOR BMN TA 2026.docx | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  059.WA.7430.EBA.962 TOR Layanan Umum TA 2026.docx | I.N Penerima Manfaat dilewati: isi terpotong (hanya kalimat pengantar, daftarnya tidak terekstrak)
+  059.WA.7430.EBA.962 TOR Layanan Umum TA 2026.docx | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBA.962 TOR Layanan Umum TA 2026.docx | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.7430.EBA.963 TOR Layanan Data dan Informasi 2026 - 06 Juni 2025.docx | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBA.963 TOR Layanan Data dan Informasi 2026 - 06 Juni 2025.docx | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  059.WA.7430.EBA.994 TOR Layanan Perkantoran 2026_06062025.docx | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBA.994 TOR Layanan Perkantoran 2026_06062025.docx | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBA.994 TOR Layanan Perkantoran 2026_06062025.docx | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  059.WA.7430.EBA.994 TOR Layanan Perkantoran 2026_06062025.docx | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  059.WA.7430.EBD.953 [059.WA.7430.EBD.953] TOR Layanan Pemantauan dan Evaluasi 2026 - 06062025 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBD.953 [059.WA.7430.EBD.953] TOR Layanan Pemantauan dan Evaluasi 2026 - 06062025 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBD.975 TOR MRKI TA 2026.docx | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  059.WA.7430.EBD.975 TOR MRKI TA 2026.docx | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  06. 7437-QAH-102 -  TOR EMF | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  06. QMB - KAK Monitoring isu dalam pengelolaan komunikasi publik | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  06. QMB - KAK Monitoring isu dalam pengelolaan komunikasi publik | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  06. QMB - KAK Monitoring isu dalam pengelolaan komunikasi publik | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak lolos cek kriteria (label benar diragukan)
+  07. 7437-RAN-101 -  TOR SMFR | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  07. 7437-RAN-101 -  TOR SMFR | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  08. 7437-RCL-101 -  TOR OM PMT | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  08. 7437-RCL-101 -  TOR OM PMT | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  1. TOR_7437.BAH.U01 Pemantauan dan Pengukuran Luar Kota | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  1. TOR_7437.BAH.U01 Pemantauan dan Pengukuran Luar Kota | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  1. TOR_7437.BAH.U01 Pemantauan dan Pengukuran Luar Kota | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  1. TOR_7437.BAH.U01 Pemantauan dan Pengukuran Luar Kota | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak lolos cek kriteria (label benar diragukan)
+  120826 - KAK_4495.QEJ.Beasiswa Gabungan 2027 Usulan PKPN.docx | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  120826 - KAK_4495.QEJ.Beasiswa Gabungan 2027 Usulan PKPN.docx | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  14082026 2027 TOR 201 Layanan perizinan spektrum frekuensi radio,Hak Labuh SOR, Sertifikasi Perangkat dan Telekomunikasi Khusus ttd | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  14082026 2027 TOR 201 Layanan perizinan spektrum frekuensi radio,Hak Labuh SOR, Sertifikasi Perangkat dan Telekomunikasi Khusus ttd | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  14082026 2027 TOR 201 Layanan perizinan spektrum frekuensi radio,Hak Labuh SOR, Sertifikasi Perangkat dan Telekomunikasi Khusus ttd | I.P Kurun Waktu Pencapaian Keluaran dilewati: lebih dari 8000 karakter
+  14082026 2027 TOR 204 LAYANAN PENGELOLAAN PNBP BHP SFR DAN SERTIFIKASI APT TA 2027 (2) | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  14082026 2027 TOR 204 LAYANAN PENGELOLAAN PNBP BHP SFR DAN SERTIFIKASI APT TA 2027 (2) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  14082026 2027 TOR 204 LAYANAN PENGELOLAAN PNBP BHP SFR DAN SERTIFIKASI APT TA 2027 (2) | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  180526 TOR - Pelatihan berbasis SKKNI bidang Komdigi - RKP-PKPN 2027.docx | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  2.1 BIF - KAK - LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR POS | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  2.1 BIF - KAK - LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR POS | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  2.1 BIF - KAK - LAYANAN PENGAWASAN DAN PENGENDALIAN SEKTOR POS | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  20260808081121TOR RO LAYANAN MANAJEMEN KEUANGAN TA 2027_07082026_Pagu Anggaran | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  20260816193608[QDJ] TOR Akselerator dan Inkubator 2027 | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  20260816193608[QDJ] TOR Akselerator dan Inkubator 2027 | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  2026081718003320260814-TOR Ekosistem Startup Kota 2027_copy | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  2026081718003320260814-TOR Ekosistem Startup Kota 2027_copy | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  2026081718003320260814-TOR Ekosistem Startup Kota 2027_copy | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  2027 - TOR Layanan Bantuan Hukum | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  2027 - TOR Layanan Bantuan Hukum | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  2027 - TOR Layanan Bantuan Hukum | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: isi diawali judul bagian lain (latar) - kemungkinan salah potong
+  2027 - TOR Layanan Hukum | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  2027 - TOR Layanan Hukum | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  2027 - TOR Layanan Hukum | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  2027 - TOR Layanan Hukum | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  2027 - TOR Layanan Hukum | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  2027 - TOR Layanan Hukum | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  4485.EBB.971 TOR Layanan Prasarana Internal (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  4485.EBB.971 TOR Layanan Prasarana Internal (1) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  4485.EBB.971 TOR Layanan Prasarana Internal (1) | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  5.1 CCL - KAK - SISTEM INFORMASI PENGELOLAAN DATA DAN PELAPORAN PENYELENGGARAAN POS DAN INFORMATIKA (OP) R | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  5.1 CCL - KAK - SISTEM INFORMASI PENGELOLAAN DATA DAN PELAPORAN PENYELENGGARAAN POS DAN INFORMATIKA (OP) R | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  5.1 CCL - KAK - SISTEM INFORMASI PENGELOLAAN DATA DAN PELAPORAN PENYELENGGARAAN POS DAN INFORMATIKA (OP) R | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  6995.EBA.962 TOR Layanan Umum 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBA.962 TOR Layanan Umum 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBC.Z13 TOR Layanan Manajemen SDM 2027 (Non Dosen) (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBC.Z13 TOR Layanan Manajemen SDM 2027 (Non Dosen) (1) | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  6995.EBD.Z25 TOR Layanan Pemantauan dan Evaluasi 2027 (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z25 TOR Layanan Pemantauan dan Evaluasi 2027 (1) | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z25 TOR Layanan Pemantauan dan Evaluasi 2027 (1) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z27 TOR Layanan Manajemen Keuangan 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z27 TOR Layanan Manajemen Keuangan 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z34 TOR Layanan Kearsipan 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z34 TOR Layanan Kearsipan 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z36 TOR Layanan Kinerja 2027_Kepatuhan Internal (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  6995.EBD.Z36 TOR Layanan Kinerja 2027_Kepatuhan Internal (1) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7.1 CCL - KAK - PENGUKURAN QOS PENYIARAN (OP) | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  7657.ADE TOR Akreditasi 2027 PA | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.ADE TOR Akreditasi 2027 PA | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.ADE TOR Akreditasi 2027 PA | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  7657.AEC TOR Kerjasama 2027 PA | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.AEC TOR Kerjasama 2027 PA | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.AEC TOR Kerjasama 2027 PA | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  7657.DBA.002 TOR Penelitian dan Inovasi 2027 PA | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.DBA.002 TOR Penelitian dan Inovasi 2027 PA | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.DBA.002 TOR Penelitian dan Inovasi 2027 PA | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  7657.PDI.001 TOR Pelatihan Bidang Komdigi 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  7657.PDI.001 TOR Pelatihan Bidang Komdigi 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  HASILv4MASK | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  HASILv4MASK | I.Q Biaya yang Diperlukan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR - Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran_TA 2027 | I.M.2 Dasar Hukum dilewati: tidak ada (present=false)
+  TOR - Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran_TA 2027 | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  TOR - Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran_TA 2027 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  TOR - Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran_TA 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR - Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran_TA 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  TOR - Fasilitasi Pengembangan Kompetensi Eksklusif bidang Perencanaan dan Penganggaran_TA 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR - Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi_TA 2027 | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  TOR - Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi_TA 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR - Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi_TA 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR - Fasilitasi pendampingan Clearance Belanja TIK Kemenkomdigi_TA 2027 | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  TOR 2027 - Pelatihan KDD Ver 05062026 | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR 2027 - Pelatihan KDD Ver 05062026 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: isi terpotong (berakhir dengan titik dua)
+  TOR 2027 - Pelatihan KDD Ver 05062026 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR 2027 - SBPI - Fasilitasi Literasi Digital untuk Kelompok Rentan | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR 2027 - SBPI - Fasilitasi Literasi Digital untuk Kelompok Rentan | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  TOR 958 | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  TOR 958 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR 958 | I.N Penerima Manfaat dilewati: lebih dari 8000 karakter
+  TOR 958 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR 958 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  TOR 958 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR FAB-Sistem Informasi Pengembangan Pos | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR FAB-Sistem Informasi Pengembangan Pos | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  TOR FAB-Sistem Informasi Pengembangan Pos | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR FAE-Indeks Keberlanjutan Penyelenggaraan Penyiaran Tahun 2027 (1) | I.M.2 Dasar Hukum dilewati: lebih dari 8000 karakter
+  TOR FAE-Indeks Keberlanjutan Penyelenggaraan Penyiaran Tahun 2027 (1) | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR FAE-Pemantauan dan Evaluasi Penyelenggaraan LPU | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR FAE-Pemantauan dan Evaluasi Penyelenggaraan LPU | I.O.2 Metode Pelaksanaan dilewati: isi terpotong (berakhir dengan titik dua)
+  TOR FAE-Pemantauan dan Evaluasi Penyelenggaraan LPU | I.P Kurun Waktu Pencapaian Keluaran dilewati: lebih dari 8000 karakter
+  TOR Fasilitasi Pembentukan KI Baru 2027 | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR Fasilitasi Pembentukan KI Baru 2027 | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR Fasilitasi Pembentukan KI Baru 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR Fasilitasi Pembentukan KI Baru 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Fasilitasi UKW-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Fasilitasi UKW-FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Fasilitasi UKW-FE 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Fasilitasi UKW-FE 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR IKIP 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR IKIP 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR IKIP 2027 | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  TOR IKIP 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: berstatus TIDAK di rekap
+  TOR IKIP 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR IKIP 2027 | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR IKIP 2027 | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR IKP- FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR IKP- FE 2027 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  TOR IKP- FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR IKP- FE 2027 | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  TOR Komite Publisher Right-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Komite Publisher Right-FE 2027 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  TOR Komite Publisher Right-FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Ahli Pers-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Ahli Pers-FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan BMN PA 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan BMN PA 2027 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  TOR Layanan BMN PA 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Layanan Hubungan Masyarakat dan Informasi 2027 | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR Layanan Hubungan Masyarakat dan Informasi 2027 | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR Layanan Hubungan Masyarakat dan Informasi 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR Layanan Hubungan Masyarakat dan Informasi 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR Layanan Hubungan Masyarakat dan Informasi 2027 | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR Layanan Hubungan Masyarakat dan Informasi 2027 | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR Layanan Organisasi & Tata Kelola Internal 2027 | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR Layanan Organisasi & Tata Kelola Internal 2027 | I.N Penerima Manfaat dilewati: isi terpotong (berakhir dengan titik dua)
+  TOR Layanan Organisasi & Tata Kelola Internal 2027 | I.O.2 Metode Pelaksanaan dilewati: berstatus TIDAK di rekap
+  TOR Layanan Organisasi & Tata Kelola Internal 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Layanan Organisasi & Tata Kelola Internal 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR Layanan Organisasi & Tata Kelola Internal 2027 | I.Q Biaya yang Diperlukan dilewati: tidak ada (present=false)
+  TOR Layanan Pengaduan atas Kasus Pers-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Pengembangan Pers Set DP-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Pengembangan Pers Set DP-FE 2027 | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  TOR Layanan Perencanaan dan Penganggaran 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Perencanaan dan Penganggaran 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Layanan Sarana dan Prasarana Internal 2027 | I.M.2 Dasar Hukum dilewati: tidak ada (present=false)
+  TOR Layanan Sarana dan Prasarana Internal 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Umum 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Umum 2027(1) | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR Layanan Umum 2027(1) | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR Layanan Umum 2027(1) | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR Layanan Umum 2027(1) | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Umum 2027(1) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Layanan Umum 2027(1) | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR Layanan Umum 2027(1) | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR Layanan Umum 2027(1) | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR Monev 2027 | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR Monev 2027 | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR Monev 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR Monev 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Monev 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  TOR Monev 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR Monev 2027 | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR Monev 2027 | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR PAA-Rancangan UU Pos_ | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR PBO-Rekomendasi Kebijkan Terkait Tata Kelola Penyiaran | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR PSI 2027 | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR PSI 2027 | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR PSI 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR PSI 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR PSI 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  TOR PSI 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR PSI 2027 | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR PSI 2027 | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR Pelatihan Jurnalis-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Pelatihan Jurnalis-FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Pelatihan Jurnalis-FE 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Pemantauan dan Evaluasi 2027 | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR Pemantauan dan Evaluasi 2027 | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  TOR Pemantauan dan Evaluasi 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR Pemantauan dan Evaluasi 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Pemantauan dan Evaluasi 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR Pemantauan dan Evaluasi 2027 | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR Pemantauan dan Evaluasi 2027 | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR Pendampingan-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Pendampingan-FE 2027 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  TOR Pendampingan-FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Pendampingan-FE 2027 | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  TOR Pendataan dan Verifikasi-FE 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Pendataan dan Verifikasi-FE 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Pengukuran Indeks TDN_Renja TA 2027 (3) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Pengukuran Indeks TDN_Renja TA 2027 (3) | I.O.2 Metode Pelaksanaan dilewati: tidak ada (present=false)
+  TOR Perencanaan dan Penganggaran 2027 | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  TOR Perencanaan dan Penganggaran 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Portal Layanan Publik 2027 | I.M.2 Dasar Hukum dilewati: tidak ada (present=false)
+  TOR Portal Layanan Publik 2027 | I.M.3 Gambaran Umum dilewati: tidak ada (present=false)
+  TOR Portal Layanan Publik 2027 | I.N Penerima Manfaat dilewati: tidak ada (present=false)
+  TOR Portal Layanan Publik 2027 | I.O.2 Metode Pelaksanaan dilewati: isi terlalu pendek
+  TOR Portal Layanan Publik 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR Portal Layanan Publik 2027 | I.Q Biaya yang Diperlukan dilewati: tidak ada (present=false)
+  TOR Portal Layanan Publik 2027 | I.R Manajemen Risiko dilewati: tidak ada (present=false)
+  TOR QDB_Fasilitasi Dukungan Ketersediaan Jaringan Fixed Broadband untuk Program Prioritas Presiden (PHTC)-signed_PI 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR QDB_Fasilitasi Dukungan Ketersediaan Jaringan Fixed Broadband untuk Program Prioritas Presiden (PHTC)-signed_PI 2027 | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR QDH-Fasilitasi Digitalisasi Pos _ (1) | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR QDH-Fasilitasi Digitalisasi Pos _ (1) | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  TOR RBT-Kemitraan Kantor Pos dengan KMP_ | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR RBT-Kemitraan Kantor Pos dengan KMP_ | I.O.2 Metode Pelaksanaan dilewati: isi terpotong (berakhir dengan titik dua)
+  TOR RDS 002 V2 | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR RDS 002 V2 | I.O.2 Metode Pelaksanaan dilewati: lebih dari 8000 karakter
+  TOR RO AEC.001 Kerja Sama Lintas Sektoral dan Sinergi Program Pemerintah Pusat dan Daerah_Final | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR RO AEC.001 Kerja Sama Lintas Sektoral dan Sinergi Program Pemerintah Pusat dan Daerah_Final | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR RO AEC.001 Kerja Sama Lintas Sektoral dan Sinergi Program Pemerintah Pusat dan Daerah_Final | I.P Kurun Waktu Pencapaian Keluaran dilewati: tidak ada (present=false)
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.M.2 Dasar Hukum dilewati: berstatus TIDAK di rekap
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.M.3 Gambaran Umum dilewati: berstatus TIDAK di rekap
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.N Penerima Manfaat dilewati: berstatus TIDAK di rekap
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.O.2 Metode Pelaksanaan dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.P Kurun Waktu Pencapaian Keluaran dilewati: berstatus TIDAK di rekap
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.Q Biaya yang Diperlukan dilewati: berstatus TIDAK di rekap
+  TOR Rekomendasi Rancangan UU KIP 2027 | I.R Manajemen Risiko dilewati: berstatus TIDAK di rekap
+  TOR SCA.002 Puspa 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR_Fasilitasi Literasi Digital Untuk Anak Tahun 2027 (1) | I.M.3 Gambaran Umum dilewati: lebih dari 8000 karakter
+  TOR_Layanan BMN Ses 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TOR_Layanan Kearsipan Ses 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TTE 7428.EBC.Z13 TOR Manajemen SDM 2027_29052026 (1) | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)
+  TTE 7428.EBC.Z13 TOR Manajemen SDM 2027_29052026 (1) | I.O.3 Tahapan dan Waktu Pelaksanaan dilewati: lebih dari 8000 karakter
+  TTE_QMB.005_KAK Pengelolaan Komunikasi Publik terkait Pembangunan Desa, Koperasi, UMKM 2027 | I.M.3 Gambaran Umum dilewati: tidak lolos cek kriteria (label benar diragukan)

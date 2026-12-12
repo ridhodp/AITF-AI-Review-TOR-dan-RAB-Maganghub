@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://komdigi.local/skema/hasil-lapis-a.json",
+  "title": "Kontrak Data: Hasil Lapis A / Pemeriksaan Format (Tim 1 → Tim 2)",
+  "description": "USULAN Tim 2 (belum disepakati Tim 1, lihat PRD OQ-04). Serah terima kedua dari pipeline Tim 1: hasil pemeriksaan format/kelengkapan berbasis aturan untuk satu pasangan TOR/RAB. Dasar usulan: README Kontrak_Data_Tim1_Tim2 ('JSON per item {item_id, status, bukti}').",
+  "type": "object",
+  "required": ["schema_version", "job_id", "review_request_id", "ruleset_version", "items", "peringatan"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Versi kontrak hasil Lapis A. Naikkan versi mayor bila perubahan tidak kompatibel.",
+      "examples": ["0.1"]
+    },
+    "job_id": { "type": "string", "description": "ID job pada service Tim 1." },
+    "review_request_id": { "type": "string", "format": "uuid", "description": "ID pengajuan dari aplikasi Tim 2 yang dikirim saat membuat job." },
+    "ruleset_version": { "type": "string", "description": "Versi aturan Lapis A yang dipakai Tim 1." },
+    "diproses_pada": { "type": "string", "format": "date-time" },
+    "items": {
+      "type": "array",
+      "description": "Satu entri per item format yang diperiksa. Item yang tidak dapat diperiksa tetap dikirim dengan status 'Terjadi Kesalahan pada proses'.",
+      "items": {
+        "type": "object",
+        "required": ["item_code", "status", "alasan", "bukti"],
+        "additionalProperties": false,
+        "properties": {
+          "item_code": {
+            "type": "string",
+            "description": "Kode item checklist klien, misalnya 'I.S.1' atau 'III.K.1'. Aplikasi memetakan kode ini ke item checklist aktif melalui display_code.",
+            "examples": ["I.S.1"]
+          },
+          "dokumen": { "type": "string", "enum": ["TOR", "RAB", "TOR_RAB"] },
+          "status": {
+            "type": "string",
+            "enum": ["Sesuai", "Tidak Sesuai atau perlu revisi", "Terjadi Kesalahan pada proses"]
+          },
+          "alasan": { "type": "string", "description": "Penjelasan singkat yang aman ditampilkan ke ROCAN." },
+          "bukti": {
+            "type": "array",
+            "description": "Lokasi bukti pada JSON ekstraksi. Boleh kosong bila status menyatakan bagian tidak ditemukan.",
+            "items": {
+              "type": "object",
+              "required": ["dokumen", "halaman"],
+              "additionalProperties": false,
+              "properties": {
+                "dokumen": { "type": "string", "enum": ["TOR", "RAB"] },
+                "halaman": { "type": "integer", "minimum": 1, "description": "Nomor halaman fisik PDF (1-based), sama dengan skema ekstraksi." },
+                "id_blok": { "type": "string" },
+                "id_tabel": { "type": "string" },
+                "kutipan": { "type": "string", "description": "Kutipan verbatim dari halaman/blok yang dirujuk." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "peringatan": {
+      "type": "array",
+      "description": "WAJIB ADA (boleh kosong). Masalah yang memengaruhi validitas hasil Lapis A.",
+      "items": {
+        "type": "object",
+        "required": ["kode", "pesan"],
+        "properties": {
+          "kode": { "type": "string" },
+          "pesan": { "type": "string" },
+          "tingkat": { "type": "string", "enum": ["info", "peringatan", "kritis"] }
+        }
+      }
+    }
+  }
+}

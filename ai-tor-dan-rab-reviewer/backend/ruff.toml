@@ -1,0 +1,4 @@
+# Kode pihak ketiga tidak diubah di sini, jadi tidak ikut diperiksa. prompt_v84.py disalin apa adanya dari repo
+# adapter Tim B (teks prompt harus sama dengan data latih).
+extend-exclude = ["third_party", "app/services/review/prompt_v84.py"]
+

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeli | Asisten AI untuk review TOR dan RAB</title>
+  <meta name="description" content="Jeli membantu ROCAN dan Satker memeriksa TOR dan RAB: kelengkapan, kualitas, kesesuaian, dan kepatuhan BAS/SBM, lengkap dengan halaman dan kutipan sebagai bukti." />
+  <meta name="theme-color" content="#1f95e3" />
+  <meta property="og:title" content="Jeli | Asisten AI untuk review TOR dan RAB" />
+  <meta property="og:description" content="Setiap temuan ada buktinya. Keputusan akhir tetap di tangan ROCAN." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- boot.js kecil dan sinkron: menandai kunjungan ulang sebelum paint agar loader tidak berkedip -->
+  <script src="/boot.js"></script>
+  <noscript><link rel="stylesheet" href="/noscript.css" /></noscript>
+</head>
+<body>
+  <a class="skip" href="#isi">Lewati ke konten</a>
+
+  <!-- Loader: tampil sebentar pada kunjungan pertama. Tanpa JS atau bila macet, CSS menyingkirkannya sendiri. -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-in">
+      <img src="/logo-mark.svg" alt="" width="72" height="72" />
+      <span class="loader-count mono" id="loader-count">000</span>
+    </div>
+    <div class="loader-bar"><i id="loader-bar"></i></div>
+  </div>
+
+  <header class="top" id="top">
+    <div class="top-in">
+      <a class="brand" href="/" aria-label="Jeli, beranda" data-cursor>
+        <img src="/logo-mark.svg" alt="" width="34" height="34" />
+        <span>Jeli</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Utama">
+        <a href="#cara-kerja" data-cursor>Cara kerja</a>
+        <a href="#fitur" data-cursor>Fitur</a>
+        <a href="#hasil-uji" data-cursor>Hasil uji</a>
+        <a href="#kendali" data-cursor>Kendali</a>
+      </nav>
+      <a class="pill pill-sm" href="/masuk" data-cursor>Masuk</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Buka menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Jeli 3D menetap di sini selama halaman digulir; posisinya diatur oleh src/stage.js -->
+  <div class="stage" id="stage" aria-hidden="true"></div>
+
+  <main id="isi">
+    <!-- 01. HERO -->
+    <section class="hero" id="hero" data-stage="hero" aria-labelledby="judul">
+      <p class="hero-over mono"><span class="dot"></span> Komdigi × UGM — AITF Batch 2</p>
+      <h1 class="hero-mega" id="judul" data-split="chars">Jeli</h1>
+      <img class="hero-poster" id="poster" src="/jeli-poster.webp" alt="Jeli, maskot berbulu berwarna biru muda dengan tanduk dan tangan kuning" width="783" height="966" />
+      <div class="hero-foot">
+        <p class="hero-tag" data-split="words">Periksa TOR dan RAB. <br />Setiap temuan ada buktinya.</p>
+        <div class="hero-cta">
+          <a class="pill pill-lg" href="/masuk" data-cursor>Masuk ke aplikasi
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="pill pill-ghost" href="#cara-kerja" data-cursor>Lihat cara kerja</a>
+        </div>
+      </div>
+      <p class="hero-scroll mono" aria-hidden="true"><span></span> Gulir</p>
+    </section>
+
+    <!-- 02. PITA -->
+    <div class="marquee" data-stage="hero" aria-hidden="true">
+      <div class="marquee-track mono">
+        <span>TOR</span><i>✦</i><span>RAB</span><i>✦</i><span>BAS</span><i>✦</i><span>SBM</span><i>✦</i><span>Halaman</span><i>✦</i><span>Kutipan</span><i>✦</i><span>Bukti</span><i>✦</i>
+        <span>TOR</span><i>✦</i><span>RAB</span><i>✦</i><span>BAS</span><i>✦</i><span>SBM</span><i>✦</i><span>Halaman</span><i>✦</i><span>Kutipan</span><i>✦</i><span>Bukti</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- 03. MANIFESTO -->
+    <section class="manifesto" id="manifesto" data-stage="manifesto" aria-labelledby="h-manifesto">
+      <p class="label mono">01 / Tentang Jeli</p>
+      <h2 class="manifesto-text" id="h-manifesto" data-scrub>Jeli membaca setiap halaman TOR dan RAB, mencocokkannya dengan regulasi, lalu menunjukkan buktinya. Keputusan akhir tetap di tangan ROCAN.</h2>
+    </section>
+
+    <!-- 04. CARA KERJA (lengket, bercerita) -->
+    <section class="story" id="cara-kerja" data-stage="story" aria-labelledby="h-story">
+      <div class="story-pin">
+        <div class="story-copy">
+          <p class="label mono">02 / Cara kerja</p>
+          <h2 class="h2" id="h-story">Dari unggahan ke hasil final.</h2>
+          <ol class="steps" id="steps">
+            <li class="on" data-i="0"><span class="n mono">01</span><div><h3>Satker mengunggah</h3><p>Pilih RO dari Master RO, lalu unggah TOR dan RAB dalam bentuk PDF.</p></div></li>
+            <li data-i="1"><span class="n mono">02</span><div><h3>Jeli memeriksa</h3><p>Butir checklist dinilai otomatis: format, substansi terhadap dokumen acuan, tabel BAS dan SBM, serta kategori RO.</p></div></li>
+            <li data-i="2"><span class="n mono">03</span><div><h3>ROCAN memverifikasi</h3><p>Lihat bukti di setiap butir, lalu setujui atau koreksi dengan catatan.</p></div></li>
+            <li data-i="3"><span class="n mono">04</span><div><h3>Hasil final</h3><p>Satker menerima hasil. Hasil AI yang asli tetap tersimpan sebagai jejak audit.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="doc" id="doc" data-step="0" aria-hidden="true">
+          <div class="doc-bar mono"><i></i><i></i><i></i><span>TOR_Layanan_BMN.pdf</span><b class="doc-up">Terunggah</b></div>
+          <div class="doc-page">
+            <div class="ln l-title"></div>
+            <div class="ln w90"></div><div class="ln w75"></div><div class="ln w85"></div>
+            <div class="ln-hl"><div class="ln w80"></div><span class="hl"></span><em class="tag tag-bad mono">Hal. 4 · WHERE</em></div>
+            <div class="ln w70"></div><div class="ln w88"></div>
+            <div class="ln-hl"><div class="ln w60"></div><span class="hl hl-ok"></span><em class="tag tag-ok mono">Hal. 2 · Sesuai</em></div>
+            <div class="ln w82"></div><div class="ln w50"></div>
+            <span class="scan"></span>
+          </div>
+          <div class="verify">
+            <p class="mono">Verifikasi ROCAN</p>
+            <div class="vrow"><span class="chk"></span> II.A.1 disetujui</div>
+            <div class="vrow vrow-note"><span class="chk chk-note"></span> II.B.1 dikoreksi <small>catatan: lokasi ada di lampiran</small></div>
+          </div>
+          <div class="stamp mono">FINAL</div>
+          <p class="doc-foot mono">Hasil AI asli tersimpan · tidak bisa diubah</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. FITUR (bento tak seragam) -->
+    <section class="bento-sec" id="fitur" data-stage="fitur" aria-labelledby="h-fitur">
+      <div class="wrap">
+        <p class="label mono">03 / Fitur</p>
+        <h2 class="h2" id="h-fitur" data-split="words">Dibuat untuk pemeriksaan yang berulang dan harus konsisten.</h2>
+        <div class="bento">
+          <article class="bx b1 rv" data-cursor>
+            <p class="mono tagline">Bukti</p>
+            <h3>Setiap temuan menyebut halaman dan kutipan.</h3>
+            <p>ROCAN bisa memeriksa tanpa membaca ulang seluruh dokumen.</p>
+            <blockquote><p>“Kegiatan dilaksanakan secara bertahap sepanjang tahun anggaran …”</p><footer class="mono">TOR · halaman 4 · Strategi Pencapaian Keluaran</footer></blockquote>
+          </article>
+          <article class="bx b2 rv" data-cursor>
+            <p class="mono tagline">Dokumen acuan</p>
+            <h3>Dinilai terhadap regulasi.</h3>
+            <p>RPJMN, Renstra, PMK, dan dokumen lain yang dikelola ROCAN dicari otomatis saat review berjalan.</p>
+          </article>
+          <article class="bx b3 rv" data-cursor>
+            <p class="mono tagline">BAS dan SBM</p>
+            <h3>Hitungan yang selalu sama.</h3>
+            <p class="mono code-line"><b>521213</b> Honor Output Kegiatan <i>sesuai BAS</i></p>
+          </article>
+          <article class="bx b4 rv" data-cursor>
+            <p class="mono tagline">Kategori RO</p>
+            <h3>K1 sampai K4, beserta alasannya.</h3>
+            <div class="chips mono"><span>K1</span><span>K2</span><span class="hot">K3</span><span>K4</span></div>
+          </article>
+          <article class="bx b5 rv" data-cursor>
+            <p class="mono tagline">Kendali manusia</p>
+            <h3>Hasil AI hanyalah rekomendasi.</h3>
+            <p>ROCAN memverifikasi dan memfinalisasi. Hasil AI yang asli tidak bisa diubah.</p>
+          </article>
+          <article class="bx b6 rv" data-cursor>
+            <p class="mono tagline">Model sendiri</p>
+            <h3>Pasang di infrastruktur sendiri.</h3>
+            <p>Antarmuka kompatibel OpenAI: vLLM, Ollama, dan sejenisnya.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. HASIL UJI -->
+    <section class="results" id="hasil-uji" data-stage="hasil" aria-labelledby="h-uji">
+      <div class="wrap">
+        <p class="label mono">04 / Hasil uji awal</p>
+        <h2 class="h2" id="h-uji" data-split="words">Dibandingkan dengan reviu manual ROCAN.</h2>
+        <p class="results-sub">Empat pasang TOR dan RAB direview oleh Jeli dan oleh reviewer manusia, lalu 171 butir checklist dibandingkan satu per satu.</p>
+        <div class="big-nums">
+          <div class="bn"><strong class="mono" data-count="87.7" data-dec="1">87,7</strong><span class="unit mono">%</span><p>butir sama dengan reviu manual</p></div>
+          <div class="bn"><strong class="mono" data-count="85.7" data-dec="1">85,7</strong><span class="unit mono">%</span><p>temuan manual ikut ditemukan Jeli (18 dari 21)</p></div>
+          <div class="bn"><strong class="mono" data-count="31" data-dec="0">31</strong><span class="unit mono">dtk</span><p>rata-rata waktu proses per pengajuan</p></div>
+        </div>
+        <p class="honest rv"><strong>Cara membacanya.</strong> Jeli cenderung lebih ketat daripada reviewer: jarang melewatkan temuan, tetapi sebagian butir yang ia tandai dinilai sesuai oleh manusia (presisi 50%). Karena itu setiap temuan tetap diverifikasi ROCAN. Ujinya baru mencakup 4 dokumen, jadi angka ini indikatif.</p>
+      </div>
+    </section>
+
+    <!-- 07. KENDALI MANUSIA (daftar editorial) -->
+    <section class="rules" id="kendali" data-stage="kendali" aria-labelledby="h-kendali">
+      <div class="wrap">
+        <p class="label mono">05 / Kendali manusia</p>
+        <h2 class="h2" id="h-kendali" data-split="words">AI membantu, ROCAN memutuskan.</h2>
+        <ul class="rule-list">
+          <li class="rv" data-cursor><span class="n mono">A</span><h3>Rekomendasi, bukan putusan</h3><p>Status AI selalu ditandai belum diverifikasi sampai ROCAN memfinalisasi.</p></li>
+          <li class="rv" data-cursor><span class="n mono">B</span><h3>Hasil asli tidak bisa diubah</h3><p>Hasil AI disimpan terpisah dari hasil final yang diedit ROCAN.</p></li>
+          <li class="rv" data-cursor><span class="n mono">C</span><h3>Setiap koreksi tercatat</h3><p>Perbedaan dari hasil AI wajib disertai catatan, dan riwayatnya tersimpan.</p></li>
+          <li class="rv" data-cursor><span class="n mono">D</span><h3>Peran dibatasi</h3><p>Satker hanya melihat pengajuannya sendiri. ROCAN mengelola checklist, kategori, dan dokumen acuan.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08. CTA -->
+    <section class="cta" id="cta" data-stage="cta" aria-labelledby="h-cta">
+      <p class="label mono cta-label">06 / Mulai</p>
+      <h2 class="cta-mega" id="h-cta" data-split="chars">Coba <br />Jeli.</h2>
+      <p class="cta-sub">Masuk dengan akun Satker atau ROCAN yang sudah terdaftar.</p>
+      <a class="pill pill-lg" href="/masuk" data-cursor>Masuk ke aplikasi
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="brand brand-foot" href="/" aria-label="Jeli, beranda"><img src="/logo-mark.svg" alt="" width="30" height="30" /><span>Jeli</span></a>
+    <p>© 2026 Komdigi × UGM (AITF Batch 2). Hak cipta dilindungi. Jeli masih dalam pengembangan.</p>
+  </footer>
+
+  <div class="cursor hidden" id="cursor" aria-hidden="true"><i></i></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
