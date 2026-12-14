@@ -69,7 +69,7 @@ docker compose exec api python scripts/import_checklist.py --username rocan1
 | VLM (gambar di TOR) | `Qwen3VL` | `nugspuluh10.aitalent.web.id` |
 | Embedding (dokumen acuan) | `qwen3-embedding` | `emp4tblznugs.aitalent.web.id` |
 
-Untuk mengunggah dokumen acuan, isi `DOCLING_API_KEY` di `.env` dengan kunci dari admin Doclingo (BTD UGM). Setelah mengubah `.env`, jalankan `docker compose up -d api celery_worker` (`restart` tidak membaca ulang `.env`). Panduan lengkap, termasuk deploy ke VPS, ada di [`Panduan-Menjalankan-Jeli.pdf`](Panduan-Menjalankan-Jeli.pdf).
+Untuk mengunggah dokumen acuan, isi `DOCLING_API_KEY` di `.env` dengan kunci dari admin Doclingo (BTD UGM). Setelah mengubah `.env`, jalankan `docker compose up -d api celery_worker` (`restart` tidak membaca ulang `.env`). Panduan deploy ke VPS ada di [`ai-tor-dan-rab-reviewer/docs/deploy.md`](ai-tor-dan-rab-reviewer/docs/deploy.md).
 
 ## Menjalankan TIMA
 
