@@ -1,0 +1,11 @@
+# Rahasia: dibuat dari .env.example di tiap modul
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Video demo (besar)
+*.mp4
