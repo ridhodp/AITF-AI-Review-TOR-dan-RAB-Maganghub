@@ -1,8 +1,0 @@
-﻿cpt/regulations/adapter_cpt_indo_4b_13M/
-cpt/regulations/data_13M_seq1024_seed42/
-cpt/instruct/adapter_cpt_4b_instruct_merged/
-cpt/instruct/data_merged_seq1024_seed42/
-
-# sft - adapter >100MB & checkpoint training (optimizer state), simpan di Kaggle, bukan di git
-sft/final_adapter/
-sft/checkpoint-*/
