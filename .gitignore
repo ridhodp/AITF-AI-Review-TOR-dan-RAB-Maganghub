@@ -9,3 +9,7 @@ __pycache__/
 
 # Video demo (besar)
 *.mp4
+
+# Panduan lokal (tidak diunggah)
+/Panduan-*.pdf
+/Panduan-*.html
