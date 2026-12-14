@@ -49,18 +49,15 @@ sh siapkan-env.sh
 docker compose up --build -d
 ```
 
-Build pertama cukup lama karena image backend memuat PyTorch dan Docling. Setelah `docker compose ps` menunjukkan `api`, `frontend`, `postgres`, dan `redis` berstatus healthy, buat akun dan data awal:
+Build pertama cukup lama karena image backend memuat PyTorch dan Docling. Setelah `docker compose ps` menunjukkan `api`, `frontend`, `postgres`, dan `redis` berstatus healthy, isi data awal:
 
-```sh
-docker compose exec api python scripts/create_superadmin.py --username superadmin
-docker compose exec api python scripts/seed_master_ro_dummy.py
+```powershell
+powershell -ExecutionPolicy Bypass -File .\siapkan-data.ps1     # Linux / macOS: sh siapkan-data.sh
 ```
 
-Login di http://localhost:5173/masuk sebagai `superadmin`, buat akun ROCAN (misalnya `rocan1`) dan Satker di menu **Akun**, lalu isi checklist bawaan:
+Skrip ini membuat tiga akun dengan password acak (`superadmin`, `rocan1`, dan `satker1` di unit contoh 01/12), 3 Master RO contoh, checklist bawaan (39 pemeriksaan + 4 butir AI), dan isi kategori RO K1–K4. Password ditampilkan sekali dan disimpan di `akun-awal.txt` (tidak ikut ke Git). Skrip aman dijalankan ulang: data yang sudah ada dilewati.
 
-```sh
-docker compose exec api python scripts/import_checklist.py --username rocan1
-```
+Login di http://localhost:5173/masuk. Jeli siap dipakai: Satker mengajukan TOR dan RAB, AI mereview, ROCAN memverifikasi. Data yang diisi hanya data contoh; tidak ada dokumen TOR/RAB atau data pribadi di repo.
 
 | Pengaturan AI | Model | Server |
 |---|---|---|
