@@ -1,6 +1,7 @@
 # Rahasia: dibuat dari .env.example di tiap modul
 .env
 !.env.example
+akun-awal.txt
 
 # Python
 __pycache__/
