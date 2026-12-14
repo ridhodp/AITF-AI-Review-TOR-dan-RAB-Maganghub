@@ -68,30 +68,11 @@ Login di http://localhost:5173/masuk. Jeli siap dipakai: Satker mengajukan TOR d
 
 Untuk mengunggah dokumen acuan, isi `DOCLING_API_KEY` di `.env` dengan kunci dari admin Doclingo (BTD UGM). Setelah mengubah `.env`, jalankan `docker compose up -d api celery_worker` (`restart` tidak membaca ulang `.env`). Panduan deploy ke VPS ada di [`ai-tor-dan-rab-reviewer/docs/deploy.md`](ai-tor-dan-rab-reviewer/docs/deploy.md).
 
-## Menjalankan TIMA
-
-```powershell
-cd integrated_extractor-checklist-main
-copy .env.example .env          # Linux: cp .env.example .env
-docker compose up -d --build
-```
-
-Buka http://localhost:8001/. TIMA memakai port 8001 agar bisa jalan bersamaan dengan Jeli. Server penilai Tim A (`elevenugs11`) sedang tidak aktif, jadi butir I.M–I.R berstatus **Perlu Dicek** sampai server itu hidup lagi.
-
 ## Isi repository
 
-| Folder | Isi |
-|---|---|
-| [`ai-tor-dan-rab-reviewer`](ai-tor-dan-rab-reviewer) | Aplikasi utama Jeli: backend, frontend, landing page, dokumentasi, dan konfigurasi deploy |
-| [`integrated_extractor-checklist-main`](integrated_extractor-checklist-main) | Ekstraktor TOR/RAB terintegrasi dengan checklist engine |
-| [`tim-A-main`](tim-A-main) | Ekstraksi dokumen dan pemeriksaan kelengkapan format berbasis aturan PMK |
-| [`tim-B-sft-main`](tim-B-sft-main) | Ingestion, retrieval, evaluator LLM, dan SFT |
-| [`ingestion-data-acuan-main`](ingestion-data-acuan-main) | Pipeline ekstraksi dan pengindeksan dokumen acuan (versi lama) |
-| [`sintesa-data-tim-A-main`](sintesa-data-tim-A-main) | Dataset sintetis TOR untuk pelatihan dan evaluasi model |
+Repository ini hanya berisi aplikasi Jeli di folder [`ai-tor-dan-rab-reviewer`](ai-tor-dan-rab-reviewer): backend, frontend, landing page, dokumentasi, dan konfigurasi deploy. Modul ekstraksi dan checklist Tim A (TIMA) sudah tercakup di `backend/third_party/tima`, dan penilaian AI memakai server model AITF, jadi tidak ada folder lain yang dibutuhkan. Detail aplikasi ada di [`ai-tor-dan-rab-reviewer/README.md`](ai-tor-dan-rab-reviewer/README.md), panduan deploy di [`docs/deploy.md`](ai-tor-dan-rab-reviewer/docs/deploy.md).
 
-Bobot model `integrated_extractor-checklist-main/Model-Checklist-Engine/adapter_model.safetensors` (±132 MB) tidak disertakan karena ukurannya besar.
-
-File `.env` tidak disertakan karena berisi kata sandi. Buat dari `.env.example` di tiap modul seperti langkah di atas.
+File `.env` tidak disertakan karena berisi kata sandi; buat dengan `siapkan-env` seperti langkah di atas.
 
 ## Kredit
 
