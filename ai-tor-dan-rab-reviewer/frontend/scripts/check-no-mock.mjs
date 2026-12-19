@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const MARKER = '__MOCK_LAYER__'
+const MARKERS = ['__MOCK_LAYER__', '__DEMO_MODE__']
 const root = fileURLToPath(new URL('../dist/', import.meta.url))
 
 function files(dir) {
@@ -13,10 +13,10 @@ function files(dir) {
   })
 }
 
-const leaked = files(root).filter((path) => /\.(js|html)$/.test(path) && readFileSync(path, 'utf8').includes(MARKER))
+const leaked = files(root).filter((path) => /\.(js|html)$/.test(path) && MARKERS.some((marker) => readFileSync(path, 'utf8').includes(marker)))
 
 if (leaked.length) {
-  console.error(`Kode data contoh ikut ter-build (${MARKER}) di:\n${leaked.join('\n')}`)
+  console.error(`Kode data contoh atau mode demo ikut ter-build (${MARKERS.join(', ')}) di:\n${leaked.join('\n')}`)
   process.exit(1)
 }
 console.log('check-no-mock: build produksi bersih dari data contoh.')

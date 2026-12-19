@@ -4,6 +4,7 @@ import { errorMessage } from '../api/errors'
 import logo from '../assets/komdigi-logo-putih.png'
 import LoginIllustration from '../components/LoginIllustration'
 import PasswordField from '../components/PasswordField'
+import { DEMO_ACCOUNTS } from '../demo/accounts'
 import { homeFor, useAuth } from '../hooks/useAuth'
 import { usePageTitle } from '../hooks/usePageTitle'
 
@@ -21,19 +22,23 @@ export default function LoginPage() {
 
   if (user) return <Navigate to={homeFor(user.role)} replace />
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
+  async function signIn(username: string, password: string) {
     setError('')
     setPending(true)
     try {
-      await login(String(form.get('username')).trim(), String(form.get('password')))
+      await login(username, password)
       const signedIn = useAuth.getState().user
       if (signedIn) navigate(returnTo ?? homeFor(signedIn.role), { replace: true })
     } catch (err) {
       setError(errorMessage(err))
       setPending(false)
     }
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    void signIn(String(form.get('username')).trim(), String(form.get('password')))
   }
 
   return (
@@ -66,6 +71,20 @@ export default function LoginPage() {
         {error && <p className="pesan-error" role="alert">{error}</p>}
         <div><button className="button button-primary" disabled={pending}>Masuk</button></div>
         <p className="redup masuk-bantuan">Lupa kata sandi? Hubungi Super Admin di unit Anda.</p>
+        {import.meta.env.MODE === 'demo' && (
+          <div className="demo-akun">
+            <p><strong>Mode demo</strong>: pilih peran untuk masuk dengan data contoh.</p>
+            {DEMO_ACCOUNTS.map((account) => (
+              <button
+                key={account.role} type="button" className="button" disabled={pending}
+                onClick={() => void signIn(account.username, account.password)}
+              >
+                <span>Masuk sebagai {account.label}</span>
+                <small>{account.desc}</small>
+              </button>
+            ))}
+          </div>
+        )}
       </form>
     </main>
   )

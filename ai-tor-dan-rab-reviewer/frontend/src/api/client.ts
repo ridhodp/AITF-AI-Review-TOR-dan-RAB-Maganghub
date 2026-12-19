@@ -27,7 +27,8 @@ type RefreshSubscriber = { resolve: (accessToken: string) => void; reject: (erro
 
 // `npm run dev`: origin yang sama, vite.config.ts meneruskan /api ke backend.
 // Build lain memakai VITE_API_BASE_URL (image Docker mengosongkannya; nginx yang meneruskan).
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.MODE === 'development' ? '' : 'http://localhost:8000')
+// Mode demo portofolio juga memakai origin yang sama: jawabannya rekaman (src/demo), bukan backend.
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? (['development', 'demo'].includes(import.meta.env.MODE) ? '' : 'http://localhost:8000')
 
 // ─── Shared refresh state (singleton per modul) ──────────────────────────────
 
