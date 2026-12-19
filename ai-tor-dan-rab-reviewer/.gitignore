@@ -60,3 +60,4 @@ desktop.ini
 landing/shots/
 landing/*.log
 landing/.nginx-test/
+site/

@@ -15,6 +15,12 @@ async function start() {
     const { installMock } = await import('./api/mock')
     installMock(apiClient)
   }
+  // Mode demo portofolio (`vite build --mode demo`): jawaban API rekaman, tanpa backend.
+  if (import.meta.env.MODE === 'demo') {
+    const { installDemo } = await import('./demo/adapter')
+    await import('./demo/demo.css')
+    await installDemo(apiClient)
+  }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <QueryClientProvider client={queryClient}>
